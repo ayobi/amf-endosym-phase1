@@ -1,6 +1,7 @@
 # Phase 1 protocol: a survey of bacterial endosymbionts in public AMF sequencing data
 
-**Status:** DRAFT v0.3 (2026-12-01). Not locked. No survey reads have been fetched.
+**Status:** DRAFT v0.4 (2026-12-01). Not locked. No survey reads have been fetched.
+**Changes in v0.4:** a rule for community amplicons filed as RNA-Seq or WGS takes 76 runs out (2.1), so 735 runs are in the survey (`scripts/make_survey_runs.py` v0.2). `survey/units.tsv` made by `scripts/make_units.py` v0.1, with the hand tables `survey/labs.tsv`, `survey/synonyms.tsv` and `survey/overrides.tsv`, checked with `tests/check_units.py` (2.2). 2.3 corrected to Phase 0's rule: a total RNA run can be informative for "absent".
 **Changes in v0.3:** `survey/runs.tsv` and `survey/RUNS.md` made by `scripts/make_survey_runs.py` v0.1, checked with `tests/check_survey_runs.py` (2.1, section 6). Sections 2.5, 3 and 8 corrected: T1 only mapped the 10 JGI metatranscriptomes, so the survey runs their route too, and 666 runs are to be fetched, not 656.
 **Changes in v0.2:** the six choices v0.1 left open are settled (section 14). One differs from v0.1's pick: the known clades skip E5's lab part (4.3).
 **Builds on:** Phase 0 (github.com/ayobi/amf-endosym-phase0), locked as `protocol-v1-lock.3` (Zenodo concept DOI 10.5281/zenodo.24406915), with its deviations log, entries 1 to 19, as of commit 0d6a641. Phase 0 tested the caller on known cases: K1, K2 and K3 passed, and T4 sent the survey to raw reads.
@@ -35,29 +36,33 @@ The survey describes; it does not test ideas about host specificity or ecology (
 
 | Group | Runs | In the survey | Why |
 |---|---|---|---|
-| Shotgun DNA, short reads (genome, Hi-C, DNA metagenome) | 103 | yes | what Phase 0 tested |
+| Shotgun DNA, short reads (genome, Hi-C, DNA metagenome) | 81 | yes | what Phase 0 tested |
 | HiFi long reads | 9 | yes, mapped lineages only (4.1) | the caller's long-read mode (`-x map-hifi`, entry 4) |
-| RNA, short reads (not small RNA) | 699 | yes, presence only (2.3) | RNA can show presence, and for the known clades it counts toward "resident" |
+| RNA, short reads (not small RNA) | 645 | yes, presence only (2.3) | RNA can show presence, and for the known clades it counts toward "resident" |
 | RAD (reduced representation) | 605 | no: deferred | 2.4 |
 | Long reads not stated as HiFi (PacBio RS, RS II, Sequel and Sequel II; Oxford Nanopore) | 98 | no, unless the paper says HiFi (stage 1c) | the caller takes long reads only as HiFi (entry 13): read assignment needs 95% identity over 80% of the read (4.1), and no other long-read test exists (Phase 0, section 7) |
 | Single nucleus or whole-genome amplified | 668 | no | uninformative (Phase 0, section 2): sorting nuclei strips cytoplasmic bacteria |
 | Small RNA | 26 | no | uninformative (Phase 0, section 2) |
 | RNA, not short reads (one capillary run, one Nanopore run) | 2 | no | |
 | Amplicons | 2,674 | no | the caller never runs on amplicons (entry 13) |
-| Amplicons filed as WGS (PRJNA277029) | 23 | no | PCR amplicons of four fungal genes (entry 13, choice 3) |
+| Amplicons filed as WGS or RNA-Seq | 99 | no | 23 runs of PRJNA277029, PCR amplicons of four fungal genes (entry 13, choice 3); 76 community amplicons, by the rule below |
 | **Total** | **4,907** | | |
 
-So the survey calls from 811 runs. A long-read run counts as HiFi if its record or paper says so: the 9 HiFi runs say so in their library names. Grouping is done by a script, `scripts/make_survey_runs.py`, which writes `survey/runs.tsv` with each run's group and reason; it is committed before any survey reads are fetched.
+**Amplicons filed as other data.** A run that would be shotgun DNA, HiFi or RNA on short reads is an amplicon run if its SRA LibrarySelection is PCR or RT-PCR and it holds 100 Mbp or less. This takes out 76 runs in 18 projects, all of them community surveys: the 22 runs of SRP007004 (454 GS FLX, "Mycorrhizal legacies of plant invasion", MPG Operations), the 32 of PRJNA1202063 (AM fungal communities in the rhizosphere soil of sugarcane), and 22 runs of 10 to 53 Mbp in 16 small projects whose isolate fields say "soil fungi", "phyllosphere fungi" and the like (PRJNA796745, for one, is the phyllosphere fungi of *Reaumuria songarica*). Checked on NCBI on 2026-12-01. Larger runs with PCR selection, such as T3's Ottawa RNA runs, are real RNA-seq or shotgun libraries and stay.
 
-**2.2 Units.** Calls are per isolate or line, as in Phase 0 (section 2; B+ and B− are different lines). The survey has to name the unit of every run from metadata, so a script writes `survey/units.tsv` from the inventory and the SRA run tables, with hand corrections in `survey/overrides.tsv`, each with a reason (as Phase 0, 3.2). For every run it gives the unit, the isolate (for E5), the lab (for E5), the year (for E1) and the RNA prep, with the source of each value. It is committed before any survey reads are fetched, because the calls depend on which runs share a unit.
-- *Isolate names* come from the isolate or strain fields, then from the sample or library name where the paper's naming is clear. Names match after removing spaces, hyphens and case, so "DAOM-197198" and "DAOM197198" are one isolate, but only within one genus: *Geosiphon pyriformis* "uo1" and *Paraglomus occultum* "Uo1" are two isolates. Matching within a genus, not a species, keeps renamed species together: the run filed as *Rhizophagus intraradices* C2 (PRJNA209037) joins *R. irregularis* C2. Old genus names are first mapped to current ones from NCBI Taxonomy's synonyms. Any other synonym needs a source (NCBI's own organism name, such as "DAOM 181602=DAOM 197198", a culture collection record or a paper) and goes in `survey/synonyms.tsv`.
-- *Lines.* Differently named lines of one isolate are separate units, and related isolates for E5: B+ and B−, or lines such as A1ssp1 and A1ssp2. A run whose line is not stated is its own unit ("BEG34, line not stated"), not pooled with a named line.
+So the survey calls from 735 runs. A long-read run counts as HiFi if its record or paper says so: the 9 HiFi runs say so in their library names. Grouping is done by a script, `scripts/make_survey_runs.py`, which writes `survey/runs.tsv` with each run's group and reason; it is committed before any survey reads are fetched.
+
+**2.2 Units.** Calls are per isolate or line, as in Phase 0 (section 2; B+ and B− are different lines). The survey has to name the unit of every run from metadata, so `scripts/make_units.py` writes `survey/units.tsv` from the inventory and the SRA run tables, with hand corrections in `survey/overrides.tsv`, each with a reason (as Phase 0, 3.2). For every run it gives the unit, the isolate (for E5), the lab (for E5), the year (for E1) and the RNA prep, with the source of each value. It is committed before any survey reads are fetched, because the calls depend on which runs share a unit.
+- *Phase 0's runs* keep Phase 0's unit, isolate, lab and RNA prep. Survey runs of the same isolate and line join a Phase 0 unit, except the units that are not one line of a culture: the BEG34 runs whose line is not stated (HiFi, JGI), and T3's two outside sets.
+- *Isolate names* come from an override, else the isolate or strain fields (the inventory's isolate_hint), else the strain part of the organism name ("Glomus sp. acp3"). The organism's own words and a leading "isolate" come off. A name that describes a sample rather than a culture ("soil fungi", "multiple set 1", "peptide treated") means no isolate. Names match after removing spaces, hyphens and case, so "DAOM-197198" and "DAOM197198" are one isolate, but only within one genus: *Geosiphon pyriformis* "uo1" and *Paraglomus occultum* "Uo1" are two isolates. Matching within a genus, not a species, keeps renamed species together: the run filed as *Rhizophagus intraradices* C2 (PRJNA209037) joins *R. irregularis* C2. Old genus names are first mapped to current ones from NCBI Taxonomy's synonyms. Any other synonym needs a source (NCBI's own organism name, such as "DAOM 181602=DAOM 197198", a culture collection record or a paper) and goes in `survey/synonyms.tsv`.
+- *Lines.* Differently named lines of one isolate are separate units, and related isolates for E5: B+ and B−, from an override or the inventory's pair hint. A run whose line is not stated is not pooled with a named line.
 - *No isolate name.* The run's BioSample is its unit (field roots, spore metagenomes, "fungus metagenome" records). Its calls mean "in the AMF of this sample", and the report says so.
-- *Lab.* The SRA center name, mapped to one lab per research group in `survey/labs.tsv` (for example, "UNIVERSITY OF OTTAWA" and "OTTAWA UNIVERSITY" are one lab). For GEO submissions, the lab comes from the GEO series or the paper.
+- *Lab.* The SRA center name, mapped to one lab per research group in `survey/labs.tsv` (for example, "UNIVERSITY OF OTTAWA" and "OTTAWA UNIVERSITY" are one lab). For GEO submissions, the lab comes from the GEO series or the paper; until it is looked up, each GEO BioProject is a lab of its own and is flagged.
 - *Year.* The BioSample collection year; a missing date counts as the same year (entry 9).
-- *RNA prep.* As entry 9: an RNA run is total RNA only if its paper or SRA record says the library was made without poly-A selection. Any other RNA run counts as poly-A.
+- *RNA prep.* As entry 9: an RNA run is total RNA only if its paper or SRA record says the library was made without poly-A selection. From the SRA record: LibrarySelection PolyA or Oligo-dT is poly-A; Inverse rRNA (rRNA removed) is total RNA; anything else states no prep and counts as poly-A.
+- *Result* (`survey/UNITS.md`): 735 runs in 78 units, 58 of a named isolate or line (47 isolates) and 20 of one BioSample. The labs of the 8 GEO submissions were looked up on 2026-12-01, in their GEO and SRA records and papers (`survey/overrides.tsv`): 5 are the Roux lab at LRSV Toulouse, as is the "UNIVERSITY TOULOUSE III" submission (`survey/labs.tsv`). `UNITS.md` lists what stage 1c must still settle: 6 isolates seen in more than one lab (such as DAOM 197198, in 12), and names that may be lines of another isolate (Sc2a, Sc2d and Sc2e beside Sc2; DAOM 197198w beside DAOM 197198).
 
-**2.3 RNA runs.** As in Phase 0 (entries 7 and 9): the SSU route only; never informative for "absent"; not used for E1 or E2; activity evidence (E3) only from total RNA. They count toward the known-clade rule (present in 2 or more runs of the line, 4.1 step 3).
+**2.3 RNA runs.** As in Phase 0 (entries 7 and 9): the SSU route only, and never used for E1 or E2. A poly-A run (and a run that states no prep) is never informative for "absent" and is not activity evidence (E3). A total RNA run follows the power rule like a DNA run, so it can be informative for "absent" (Phase 0 4.1; `call_lineages.py`), and it is activity evidence. RNA runs count toward the known-clade rule (present in 2 or more runs of the line, 4.1 step 3). Of the survey's 645 RNA runs, 2 are total RNA by their SRA records, 178 are poly-A by their GEO or SRA records or by Phase 0's reading of their papers (entry 9), and 465 state no prep.
 
 **2.4 RAD runs.** A RAD library samples DNA at restriction sites, so a lineage's read fraction depends on how many sites its genome has as well as on its titer, and t was set on shotgun DNA. Phase 0 deferred its RAD test (`controls.tsv`, RIRR_DDRAD_PANEL), whose positives are A2 and LPA8. The inventory's RAD runs name 54 isolates, and neither A2 nor LPA8 is among them; 30 runs (PRJEB39082) name none. With no RAD positive, nothing can check a RAD call. So RAD is deferred: its runs are not fetched (section 14, choice 2).
 
@@ -67,7 +72,7 @@ So the survey calls from 811 runs. A long-read run counts as HiFi if its record 
 
 - **Raw reads**, as T4 decided (`t4/T4.md`: Logan missed 2 of 19 positive runs, over the 10% limit).
 - **Short reads:** the first 20,000,000 spots of each run, fetched as in entry 5 (`fastq-dump --split-files --skip-technical --gzip -X 20000000`, sra-tools 3.4.1). **HiFi:** the first 1,000,000 reads (entry 9).
-- **To fetch:** 666 runs, the 656 that Phase 0 did not process and the 10 it only mapped: about 1.9 Tbp, or 0.9 TB as SRA stores it (`survey/RUNS.md`). RNA is most of it (602 runs, about 1.7 Tbp). RAD would add 295 Gbp.
+- **To fetch:** 590 runs, the 580 that Phase 0 did not process and the 10 it only mapped: about 1.9 Tbp, or 0.9 TB as SRA stores it (`survey/RUNS.md`). RNA is most of it (548 runs, about 1.7 Tbp). RAD would add 295 Gbp.
 - **Storage.** A run's reads are deleted once its outputs are written and checked. Only the outputs are kept.
 
 ## 4. Per-run steps and calls
@@ -92,7 +97,7 @@ What this costs: the fungal reads of hosts with no assembly are not counted as f
 **4.3 Calls.** Phase 0's rule (4.1, with entries 9 and 10), the survey's list of known clades (entry 16: GTDB's CGIF01 counts as CaMg/MRE), and one change to E5, below. The survey's caller uses Phase 0's `call_lineages.py` v0.3 with `SURVEY_CLADE_GENERA`; the E5 change lives in the survey's own code, and Phase 0's files stay unchanged. Per unit, pooling those of its runs that pass the host check (section 5). E5 is judged over all the survey's units of the same lab; as in entry 9, only named fungal isolates count as unrelated isolates.
 
 **E5 and the known clades** (section 14, choice 4). E5's lab part does not apply to the known clades (E6: CaGg, CaMg/MRE and *Mycoavidus*). Its organelle and cross-talk parts still do. Kit-contaminant genera, other known genera and novel lineages keep the whole of E5.
-- *Why.* Under Phase 0's rule, a lineage present at a similar level in 2 or more unrelated isolates of the same lab fails E5 and is called contaminant, before the known-clade step. E5's lab part is there to catch contamination from kits and labs. But MRE are expected in many AMF, and CaGg in Gigasporaceae (section 1), so a lab that cultures several carrying isolates would see a known clade called contaminant because it is common. In the survey, the Ottawa lab's runs alone name 24 isolates in 13 genera.
+- *Why.* Under Phase 0's rule, a lineage present at a similar level in 2 or more unrelated isolates of the same lab fails E5 and is called contaminant, before the known-clade step. E5's lab part is there to catch contamination from kits and labs. But MRE are expected in many AMF, and CaGg in Gigasporaceae (section 1), so a lab that cultures several carrying isolates would see a known clade called contaminant because it is common. In the survey, the Ottawa lab's runs alone name 23 isolates in 13 genera (`survey/units.tsv`).
 - *What it changes in Phase 0.* Nothing. No known-clade call in T1 to T5 is "contaminant" (`entry16/both_ways.tsv`), so E5 never failed for a known clade there, and T3's lab kit spike (*Ralstonia*, a kit genus) keeps the whole of E5. Stage 1b checks this: the survey's caller must give entry 16's survey-list calls exactly.
 - *Both ways.* The report also gives every known-clade call under Phase 0's whole E5, side by side, as entry 16 did for its two lists.
 
@@ -119,7 +124,7 @@ So that a survey stopped early is not a chosen subset, the order is fixed now:
 1. Shotgun DNA, then HiFi, by BioProject and then run accession (a run with no BioProject goes by its SRA Study).
 2. RNA runs, BioProject by BioProject, in a random order of BioProjects (Python's `random.Random(1).shuffle` on the sorted list), and by run accession within one.
 
-`survey/runs.tsv` numbers the 811 runs in this order.
+`survey/runs.tsv` numbers the 735 runs in this order.
 
 A unit is called once all its survey runs are processed. If the survey stops early, the report gives the units that were called and lists the rest as not processed.
 
@@ -127,13 +132,13 @@ A unit is called once all its survey runs are processed. If the survey stops ear
 
 - **Stage 1a, the host check on known hosts.** Run on every Phase 0 run whose host is known. Expected to pass: the shotgun and RNA runs of *G. margarita* BEG34 (B+ and B−, the *Lotus* roots they colonized included), *D. epigaea*, A2, LPA8 and the Ottawa set. Expected to fail: the 3 non-mycorrhizal *Lotus* root runs (plant only); SRR25463646 (patient sample filed as *Oehlia diaphana*); SRR34318875 (spider gut filed as *R. irregularis*); and *L. elongata* AD073's DNA run from T5 (Mortierellomycota, not AMF). Not scored: T3's two outside sets (PRJNA943439 and PRJNA1203428), whose samples mix the fungus with bacteria grown beside it. It also counts the SILVA 144 records the three names match, and checks that they hold *Gigaspora*, *Rhizophagus* and *Diversispora*, the genera of Phase 0's AMF hosts. **Passes if** every expected-pass run passes or is unchecked, and no expected-fail run passes. If it does not pass, the rule in section 5 is revised before the lock.
 - **Stage 1b, the same numbers as Phase 0.** The survey script runs, from scratch, on three Phase 0 runs (one shotgun, one RNA and the HiFi run). It must give exactly the per-run counts and levels in Phase 0's committed tables (`t1/levels_entry10.tsv`, `t3/levels.tsv`). Then the caller, given Phase 0's per-run outputs and its unit tables, must give exactly the survey-list calls in `entry16/both_ways.tsv`. This checks that the survey runs Phase 0's method and nothing else. It also times each step, which shows how long the survey will take.
-- **Stage 1c, the units.** `survey/runs.tsv`, `survey/units.tsv`, `survey/synonyms.tsv`, `survey/labs.tsv` and `survey/overrides.tsv` are committed. Every survey run has a unit, a lab and a year, and every flagged run has a decision. The papers of the 3 PacBio Sequel and Sequel II runs not stated as HiFi are checked; a run whose paper says HiFi joins the survey.
+- **Stage 1c, the units.** `survey/runs.tsv`, `survey/units.tsv`, `survey/synonyms.tsv`, `survey/labs.tsv` and `survey/overrides.tsv` are committed. Every survey run has a unit, a lab and a year, and every item in `survey/UNITS.md`'s list has a decision. The papers of the 3 PacBio Sequel and Sequel II runs not stated as HiFi are checked; a run whose paper says HiFi joins the survey.
 
 ## 8. What would change the plan
 
 The survey has no kill criteria: Phase 0's tests were its gate. These change the plan:
 - Stage 1a or 1b fails: revise and repeat before the lock.
-- Stage 1b shows the 602 RNA runs to fetch would take too long: RNA runs use the first 5,000,000 spots instead (section 14, choice 6). RNA runs show presence only, and "present" is a read fraction (n ≥ N = t × total reads), so a smaller sample loses little. Otherwise they keep 20,000,000, as in Phase 0. If the fallback is used, it is chosen before any new RNA run is fetched, and recorded in the deviations log.
+- Stage 1b shows the 548 RNA runs to fetch would take too long: RNA runs use the first 5,000,000 spots instead (section 14, choice 6). RNA runs show presence only, and "present" is a read fraction (n ≥ N = t × total reads), so a smaller sample loses little. Otherwise they keep 20,000,000, as in Phase 0. If the fallback is used, it is chosen before any new RNA run is fetched, and recorded in the deviations log.
 
 ## 9. Reporting
 
@@ -153,7 +158,7 @@ Viruses (a later module; Phase 0, section 7). RAD runs (deferred, 2.4). Long rea
 
 - [x] The choices v0.1 left open settled (section 14), 2026-12-01
 - [x] `survey/runs.tsv` made by `scripts/make_survey_runs.py` v0.1 and committed with v0.3 (2026-12-01)
-- [ ] Stage 1c: the unit tables committed
+- [ ] Stage 1c: the unit tables committed (`survey/units.tsv` v0.1 made 2026-12-01), and `UNITS.md`'s list settled
 - [ ] Stage 1a passed; its report committed
 - [ ] Stage 1b passed; its report committed
 - [ ] Phase 0 added as the git submodule `phase0/`, pinned at commit 0d6a641; its scripts, `env/*.lock.yml` and `references/DATABASES.md` used unchanged
@@ -174,6 +179,7 @@ Viruses (a later module; Phase 0, section 7). RAD runs (deferred, 2.4). Long rea
 | Known clades | CaGg, CaMg/MRE (*Moeniiplasma*, and GTDB's CGIF01), *Mycoavidus* (entry 16); they skip E5's lab part (4.3) |
 | Host check | Pieces of 60 bp or more; pass: a ≥ 10 and a ≥ f/10; fail: e ≥ 100 and not pass; otherwise unchecked (section 5) |
 | Order | Shotgun DNA and HiFi, then RNA by BioProject in a random order, seed 1 (section 6) |
+| Amplicons filed as other data | SRA LibrarySelection PCR or RT-PCR, and at most 100 Mbp (2.1) |
 
 ## 14. Choices settled before the lock
 

@@ -1,0 +1,17 @@
+center	lab	source
+UNIVERSITY OF OTTAWA	Ottawa	Phase 0 t3/runs.tsv (lab of the Ottawa set)
+OTTAWA UNIVERSITY	Ottawa	Phase 0 t1/runs.tsv (BEG34 Hi-C and HiFi runs, PRJNA1364746)
+UNIVERISTY OF OTTAWA	Ottawa	the University of Ottawa, as SRA spells its center name for PRJNA209037 and PRJNA209039
+UNIVERSITY OF LAUSANNE	Lausanne	the University of Lausanne
+EPFL	Lausanne	Phase 0 t2/runs.tsv (A2 and LPA8, PRJNA670049)
+CNR	Torino	Phase 0 t1/runs.tsv (BEG34 genome and spore RNA runs)
+CORNELL UNIVERSITY	Ithaca	Phase 0 t2/runs.tsv (D. epigaea S1)
+CHINA AGRICULTURAL UNIVERSITY	China Agricultural University	Phase 0 t3/runs.tsv
+UCLOUVAIN	UCLouvain	Phase 0 t3/runs.tsv
+JGI	JGI	Phase 0 t1/runs.tsv
+NIBB	NIBB	the National Institute for Basic Biology, Japan
+National Institute for Basic Biology, Japan	NIBB	the same institute's full name (PRJDB2721)
+THE ENERGY AND RESOURCES INSTITUTE (TERI)	TERI	The Energy and Resources Institute, India
+THE ENERGY AND RESOURCES INSTITUTE	TERI	the same institute without its acronym (PRJNA792808)
+LRSV	LRSV Toulouse	the Laboratoire de Recherche en Sciences Végétales (UMR 5546, University of Toulouse and CNRS), by its acronym
+UNIVERSITY TOULOUSE III	LRSV Toulouse	SRA submitter record of PRJNA209330 (SRA091506): contact Christophe Roux, lab "LRSV-Laboratoire de Recherche en Sciences Végétales"

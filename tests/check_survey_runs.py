@@ -1,9 +1,10 @@
-"""Check scripts/make_survey_runs.py v0.1 (PROTOCOL.md sections 2.1, 2.5, 3 and 6).
+"""Check scripts/make_survey_runs.py v0.2 (PROTOCOL.md sections 2.1, 2.5, 3 and 6).
 
 Part 1, synthetic inventory. Every group rule: shotgun DNA on short reads (WGS, Hi-C, a DNA metagenome with no
 BioProject); HiFi from a Revio and from "HiFi" in a library name; a Sequel II run and a Nanopore run not stated
 as HiFi; RNA on short reads, small RNA, RNA on long reads; RAD; single nucleus; amplicons; PRJNA277029's runs
-as amplicons whatever their class; an excluded run left out. Phase 0's runs: reused in full when the route
+as amplicons whatever their class; runs of the survey's groups with PCR or RT-PCR selection and at most
+100 Mbp as amplicons, but not larger ones, other selections, or runs of other groups; an excluded run left out. Phase 0's runs: reused in full when the route
 matches, mapping only when Phase 0's route was none, fetched otherwise; the read caps (20,000,000 spots,
 1,000,000 HiFi reads) and the scaled bases and bytes. The order of section 6: shotgun DNA, then HiFi, by
 BioProject and accession in natural order, then RNA by BioProject in random.Random(1).shuffle order, then the
@@ -12,8 +13,9 @@ a run that Phase 0 had as another kind, a Phase 0 route the survey does not use,
 missing from the run tables, a missing Phase 0 run list.
 
 Part 2, Phase 0's real inventory (phase0/, the submodule, if present): the group counts are those of
-PROTOCOL.md's table in 2.1, 811 runs are in the survey, 145 reuse Phase 0's outputs in full and the 10 that
-Phase 0 mapped only are T1's JGI metatranscriptomes; the committed survey/runs.tsv is what the script makes now.
+PROTOCOL.md's table in 2.1, 735 runs are in the survey, 145 reuse Phase 0's outputs in full and the 10 that
+Phase 0 mapped only are T1's JGI metatranscriptomes; 76 runs fall to the amplicon rule; the committed
+survey/runs.tsv is what the script makes now.
 
 Needs only Python.
 """
@@ -45,7 +47,7 @@ INV_COLS = ["run", "bioproject", "biosample", "experiment", "organism", "strateg
             "platform", "instrument", "bases", "library_name", "sample_name", "center", "release", "input_file",
             "found_in", "data_class", "platform_group", "rna_prep", "amplicon_target", "screen_value", "reason", "role",
             "review_flag", "override_note", "culture_hint", "isolate_hint", "pair_hint"]
-TAB_COLS = ["Run", "Bases", "AvgSpotLen", "Bytes", "SRA Study", "Library Name"]
+TAB_COLS = ["Run", "Bases", "AvgSpotLen", "Bytes", "SRA Study", "Library Name", "LibrarySelection"]
 P0_COLS = ["run", "unit", "control_id", "scored", "kind", "platform", "prep", "layout", "bioproject", "year", "lab",
            "isolate", "route"]
 
@@ -70,13 +72,21 @@ CASES = [
     ("SRR42", "PRJNA15", "amplicon", "short", "", "MiSeq", "16S", 50_000, 600, "screen", "SRP16"),
     ("SRR43", "PRJNA277029", "wgs_short", "short", "", "HiSeq 2500", "A1 ARP gene", 1_000, 300, "screen", "SRP17"),
     ("SRR44", "PRJNA16", "wgs_short", "short", "", "HiSeq 2500", "x", 1_000, 300, "excluded", "SRP18"),
+    ("SRR50", "PRJNA20", "rna", "short", "unknown", "NovaSeq 6000", "soil", 60_000, 500, "screen", "SRP20"),
+    ("SRR51", "PRJNA21", "rna", "short", "unknown", "HiSeq 2500", "big", 2_000_000, 300, "screen", "SRP21"),
+    ("SRR52", "PRJNA22", "wgs_short", "short", "", "454 GS FLX", "mg", 20_000, 400, "screen", "SRP22"),
+    ("SRR53", "PRJNA23", "rad_reduced", "short", "", "HiSeq 2500", "rad2", 100_000, 200, "screen", "SRP23"),
+    ("SRR54", "PRJNA24", "rna", "short", "unknown", "HiSeq 2500", "small", 100_000, 200, "screen", "SRP24"),
 ]
+SELECTION = {"SRR50": "PCR", "SRR51": "RT-PCR", "SRR52": "PCR", "SRR53": "PCR", "SRR54": "cDNA", "SRR30": "PCR"}
 EXPECT = {"SRR10": "shotgun DNA, short reads", "SRR9": "shotgun DNA, short reads", "SRR8": "shotgun DNA, short reads",
           "SRR20": "HiFi", "SRR21": "HiFi", "SRR22": "long reads not stated as HiFi",
           "SRR23": "long reads not stated as HiFi", "SRR30": "RNA, short reads", "SRR31": "RNA, short reads",
           "SRR32": "RNA, short reads", "SRR33": "RNA, short reads", "SRR34": "RNA, short reads",
           "SRR35": "small RNA", "SRR36": "RNA, not short reads", "SRR40": "RAD", "SRR41": "single nucleus or WGA",
-          "SRR42": "amplicon", "SRR43": "amplicon filed as WGS"}
+          "SRR42": "amplicon", "SRR43": "amplicon filed as WGS or RNA-Seq",
+          "SRR50": "amplicon filed as WGS or RNA-Seq", "SRR51": "RNA, short reads",
+          "SRR52": "amplicon filed as WGS or RNA-Seq", "SRR53": "RAD", "SRR54": "RNA, short reads"}
 # Phase 0's run lists: test, run, kind, platform, route
 PHASE0 = [("t1", "SRR21", "DNA", "hifi", "none"), ("t1", "SRR30", "RNA", "short", "none"),
           ("t1", "SRR9", "DNA", "short", "ssu+singlem"), ("t3", "SRR9", "DNA", "short", "ssu+singlem"),
@@ -100,7 +110,8 @@ def write_phase0(d, cases=CASES, phase0=PHASE0, drop_from_tables=()):
         if run in drop_from_tables:
             continue
         tables["ABC"[i % 3]].append({"Run": run, "Bases": str(spots * length), "AvgSpotLen": str(length),
-                                     "Bytes": str(spots * length // 2), "SRA Study": study, "Library Name": lib})
+                                     "Bytes": str(spots * length // 2), "SRA Study": study, "Library Name": lib,
+                                     "LibrarySelection": SELECTION.get(run, "RANDOM")})
     for k, rows in tables.items():
         with open(d / "inventory" / f"SraRunTable_{k}.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=TAB_COLS)
@@ -138,7 +149,8 @@ def refused(name, expect, **kw):
 
 # ===================================================================== part 1 ===
 
-check(S.__version__ == "0.1", "make_survey_runs.py is v0.1")
+check(S.__version__ == "0.2", "make_survey_runs.py is v0.2")
+check(S.AMPLICON_SELECTIONS == {"PCR", "RT-PCR"} and S.AMPLICON_MAX_BASES == 100_000_000, "the amplicon rule (2.1)")
 check([g for g, inside, _ in S.GROUPS if inside] == ["shotgun DNA, short reads", "HiFi", "RNA, short reads"],
       "the survey's groups are shotgun DNA, HiFi and RNA on short reads (2.1)")
 check(S.SHORT_SPOTS == 20_000_000 and S.HIFI_READS == 1_000_000, "the read caps of Phase 0 entries 5 and 9")
@@ -179,10 +191,11 @@ try:
     check(rows[:len(survey)] == survey, "the survey's runs come first")
     check([r["run"] for r in survey[:5]] == ["SRR9", "SRR10", "SRR8", "SRR20", "SRR21"],
           "shotgun DNA by BioProject and natural accession (no BioProject sorts by its SRA Study), then HiFi")
-    projects = sorted({"PRJNA7", "PRJNA8", "PRJNA9", "PRJNA10"})
+    rna = {"PRJNA7": ["SRR30", "SRR31"], "PRJNA8": ["SRR32"], "PRJNA9": ["SRR33"], "PRJNA10": ["SRR34"],
+           "PRJNA21": ["SRR51"], "PRJNA24": ["SRR54"]}
+    projects = sorted(rna)
     random.Random(1).shuffle(projects)
-    want = [run for p in projects for run in {"PRJNA7": ["SRR30", "SRR31"], "PRJNA8": ["SRR32"],
-                                               "PRJNA9": ["SRR33"], "PRJNA10": ["SRR34"]}[p]]
+    want = [run for p in projects for run in rna[p]]
     check([r["run"] for r in survey[5:]] == want, "RNA by BioProject in random.Random(1).shuffle order")
     check([r["group"] for r in rows[len(survey):]] ==
           [g for g, inside, _ in S.GROUPS if not inside for r in rows if r["group"] == g and r["in_survey"] == "no"],
@@ -192,10 +205,14 @@ try:
     back = list(csv.DictReader(io.StringIO(tsv1.decode()), delimiter="\t"))
     check([r["run"] for r in back] == [r["run"] for r in rows] and list(back[0]) == S.COLS, "runs.tsv as built")
     md = md1.decode()
-    check("| **Total** | **18** | | **10** | |" in md, "RUNS.md: totals")
+    check("| **Total** | **23** | | **12** | |" in md, "RUNS.md: totals")
+    check("- 2: " + S.AMPLICON_RULE in md and "- 1: " + S.AMPLICON_AS_WGS["PRJNA277029"] in md,
+          "RUNS.md: the amplicons filed as WGS or RNA-Seq, by reason")
+    check(by["SRR50"]["why"] == S.AMPLICON_RULE and by["SRR43"]["why"] == S.AMPLICON_AS_WGS["PRJNA277029"],
+          "each amplicon run says why")
     check("| shotgun DNA, short reads | 3 | 1 (and 1 run with none) | yes |" in md, "RUNS.md: no BioProject counted")
-    check("| RNA, short reads | 5 | 4 | yes |" in md, "RUNS.md: RNA's BioProjects")
-    check("| RNA, short reads | 5 | 1 | 1 | 4 |" in md, "RUNS.md: reuse and fetch for RNA")
+    check("| RNA, short reads | 7 | 6 | yes |" in md, "RUNS.md: RNA's BioProjects")
+    check("| RNA, short reads | 7 | 1 | 1 | 6 |" in md, "RUNS.md: reuse and fetch for RNA")
     make(tmp / "p0", tmp / "out")
     check((tmp / "out" / "runs.tsv").read_bytes() == tsv1 and (tmp / "out" / "RUNS.md").read_bytes() == md1,
           "a rerun gives the same files")
@@ -239,7 +256,7 @@ if real:
                     "long reads not stated as HiFi": "Long reads not stated as HiFi",
                     "single nucleus or WGA": "Single nucleus", "small RNA": "Small RNA",
                     "RNA, not short reads": "RNA, not short reads", "amplicon": "Amplicons |",
-                    "amplicon filed as WGS": "Amplicons filed as WGS"}
+                    "amplicon filed as WGS or RNA-Seq": "Amplicons filed as WGS or RNA-Seq"}
         text = (root / "PROTOCOL.md").read_text()
         for g, label in protocol.items():
             m = re.search(r"^\| " + re.escape(label.rstrip(" |")) + r"[^|]*\| ([\d,]+) \|", text, re.M)
@@ -247,12 +264,13 @@ if real:
                   f"PROTOCOL.md 2.1 gives {g} as {m.group(1) if m else 'nothing'}; the inventory has {n[g]}")
         check(len(rows) == 4907 and sum(n.values()) == 4907, "the 4,907 screen runs")
         survey = [r for r in rows if r["in_survey"] == "yes"]
-        check(len(survey) == 811, "811 runs in the survey")
+        check(len(survey) == 735, "735 runs in the survey")
+        check(sum(1 for r in rows if r["why"] == S.AMPLICON_RULE) == 76, "76 runs fall to the amplicon rule")
         reuse = Counter(r["reuse"] for r in survey)
         check(reuse["full"] == 145 and reuse["mapping"] == 10, f"Phase 0's outputs: {dict(reuse)}")
         jgi = {f"SRR624969{i}" for i in (8, 9)} | {"SRR6249700", "SRR6249701"} | {f"SRR900209{i}" for i in range(4, 10)}
         check({r["run"] for r in survey if r["reuse"] == "mapping"} == jgi, "the mapped-only runs are T1's JGI runs")
-        check(sum(1 for r in survey if r["fetch_spots"]) == 666, "666 runs to fetch")
+        check(sum(1 for r in survey if r["fetch_spots"]) == 590, "590 runs to fetch")
         committed = root / "survey" / "runs.tsv"
         if committed.exists():
             check(committed.read_bytes() == (tmp / "runs.tsv").read_bytes(),

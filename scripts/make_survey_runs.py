@@ -17,7 +17,10 @@ Groups, in this order (PROTOCOL.md 2.1):
   small RNA                      rna with rna_prep small_rna                           no
   RNA, not short reads           rna on long or other platforms                        no
   amplicon                       amplicon                                              no
-  amplicon filed as WGS          PRJNA277029 (Phase 0 entry 13, choice 3), any class   no
+  amplicon filed as WGS or       PRJNA277029 (Phase 0 entry 13, choice 3), any class;  no
+  RNA-Seq                        and any run that would be shotgun DNA, HiFi or RNA
+                                 on short reads but whose SRA LibrarySelection is PCR
+                                 or RT-PCR and that holds 100 Mbp or less
 
 For each run in the survey:
   phase0_tests, phase0_route  the Phase 0 tests that processed it with the full index, and their route
@@ -50,11 +53,15 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-__version__ = "0.1"
+__version__ = "0.2"
 
 SHORT_SPOTS = 20_000_000   # Phase 0 entry 5
 HIFI_READS = 1_000_000     # Phase 0 entry 9
 AMPLICON_AS_WGS = {"PRJNA277029": "PCR amplicons of four fungal genes (Phase 0 entry 13, choice 3)"}
+AMPLICON_SELECTIONS = {"PCR", "RT-PCR"}   # with at most AMPLICON_MAX_BASES: community amplicons (PROTOCOL.md 2.1)
+AMPLICON_MAX_BASES = 100_000_000
+AMPLICON_RULE = ("PCR or RT-PCR selection and at most 100 Mbp: community amplicons filed as RNA-Seq or WGS "
+                 "(PROTOCOL.md 2.1)")
 DNA_CLASSES = {"wgs_short", "hic", "dna_metagenome", "wgs_long"}
 
 GROUPS = [  # group, in the survey, why (PROTOCOL.md 2.1)
@@ -67,7 +74,7 @@ GROUPS = [  # group, in the survey, why (PROTOCOL.md 2.1)
     ("small RNA", False, "uninformative (Phase 0 section 2)"),
     ("RNA, not short reads", False, "neither short reads nor HiFi"),
     ("amplicon", False, "the caller never runs on amplicons (Phase 0 entry 13)"),
-    ("amplicon filed as WGS", False, AMPLICON_AS_WGS["PRJNA277029"]),
+    ("amplicon filed as WGS or RNA-Seq", False, "amplicons filed as WGS or RNA-Seq (PROTOCOL.md 2.1)"),
 ]
 GROUP_INFO = {g: (inside, why) for g, inside, why in GROUPS}
 WANTED_ROUTE = {"shotgun DNA, short reads": "ssu+singlem", "HiFi": "none", "RNA, short reads": "ssu"}
@@ -75,7 +82,7 @@ PHASE0_KIND = {"shotgun DNA, short reads": ("DNA", "short"), "HiFi": ("DNA", "hi
 PHASE0_TESTS = ["t1", "t2", "t3", "t5"]
 
 COLS = ["order", "run", "group", "in_survey", "why", "bioproject", "study", "biosample", "organism", "data_class",
-        "platform_group", "platform", "instrument", "library_name", "layout", "spots", "bases", "bytes",
+        "platform_group", "platform", "instrument", "library_name", "selection", "layout", "spots", "bases", "bytes",
         "phase0_tests", "phase0_route", "reuse", "fetch_spots", "fetch_bases", "fetch_bytes"]
 
 
@@ -86,10 +93,19 @@ def acc_key(acc):
 
 
 def group_of(r):
-    """The group of one inventory row (runs_tagged.tsv columns plus library_name); stops on a row that fits none."""
-    dc, pg = r["data_class"], r["platform_group"]
+    """(group, why) of one inventory row (runs_tagged.tsv columns plus library_name, selection and bases);
+    stops on a row that fits no group."""
     if r["bioproject"] in AMPLICON_AS_WGS:
-        return "amplicon filed as WGS"
+        return "amplicon filed as WGS or RNA-Seq", AMPLICON_AS_WGS[r["bioproject"]]
+    g = base_group(r)
+    if (GROUP_INFO[g][0] and r["selection"] in AMPLICON_SELECTIONS and int(r["bases"]) <= AMPLICON_MAX_BASES):
+        return "amplicon filed as WGS or RNA-Seq", AMPLICON_RULE
+    return g, GROUP_INFO[g][1]
+
+
+def base_group(r):
+    """The group from the inventory's labels alone."""
+    dc, pg = r["data_class"], r["platform_group"]
     if dc == "amplicon":
         return "amplicon"
     if dc == "single_nucleus_wga":
@@ -153,9 +169,10 @@ def build(phase0):
         if run not in tables:
             raise ValueError(f"{run}: not in the SRA run tables")
         st = tables[run]
-        r = dict(r, library_name=st.get("Library Name", ""))
-        g = group_of(r)
-        inside, why = GROUP_INFO[g]
+        r = dict(r, library_name=st.get("Library Name", ""), selection=st.get("LibrarySelection", ""),
+                 bases=st["Bases"])
+        g, why = group_of(r)
+        inside = GROUP_INFO[g][0]
         bases, length = int(st["Bases"]), float(st["AvgSpotLen"])
         if bases <= 0 or length <= 0:
             raise ValueError(f"{run}: no bases or spot length in the run tables")
@@ -165,7 +182,7 @@ def build(phase0):
                "bioproject": r["bioproject"], "study": st.get("SRA Study", ""), "biosample": r["biosample"],
                "organism": r["organism"], "data_class": r["data_class"], "platform_group": r["platform_group"],
                "platform": r["platform"], "instrument": r["instrument"], "library_name": r["library_name"],
-               "layout": r["layout"], "spots": spots, "bases": bases, "bytes": nbytes,
+               "selection": r["selection"], "layout": r["layout"], "spots": spots, "bases": bases, "bytes": nbytes,
                "phase0_tests": "", "phase0_route": "", "reuse": "", "fetch_spots": 0, "fetch_bases": 0,
                "fetch_bytes": 0}
         if run in done:
@@ -243,6 +260,9 @@ def summary(rows, phase0, inputs):
         lines.append(f"| {g} | {len(rs):,} | {bps} | {'yes' if inside else 'no'} | {why} |")
     survey = [r for r in rows if r["in_survey"] == "yes"]
     lines.append(f"| **Total** | **{len(rows):,}** | | **{len(survey):,}** | |")
+    why = Counter(r["why"] for r in rows if r["group"] == "amplicon filed as WGS or RNA-Seq")
+    lines += ["", "Amplicons filed as WGS or RNA-Seq, by reason:", ""]
+    lines += [f"- {n:,}: {w}" for w, n in sorted(why.items(), key=lambda x: -x[1])]
     lines += ["", "## Phase 0's outputs and what to fetch", "",
               "| Group | Runs | Reused in full | Mapped only in Phase 0 | To fetch | Gbp to fetch | TB as SRA stores it |",
               "|---|---|---|---|---|---|---|"]

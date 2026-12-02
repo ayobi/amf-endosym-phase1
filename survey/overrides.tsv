@@ -1,0 +1,21 @@
+accession	field	value	reason
+PRJNA1279835	isolate	DAOM197198	the strain field names the isolate (DAOM197198); the isolate field holds the treatment ("peptide treated", "mock treated")
+PRJEB52540	isolate	{sample_prefix}	the isolate is the sample name before its first underscore ("Sc2a_Con_rep1" is Sc2a; the project also holds C2, Sc2, Sc2d, Sc2e, X35, X36 and X39)
+PRJEB39188	isolate	Sc2	Phase 0 controls.tsv (RIRR_DDRAD_PANEL note, 2026-11-20): "RNA-seq of Sc2 single spore lines"
+PRJEB39188	line	{biosample}	the records do not name the lines, so each of the 6 BioSamples is a line
+PRJNA357003	isolate	none	the isolate field says "multiple set 1" to "multiple set 4": pooled isolates, not one
+PRJNA268659	isolate	none	the isolate field says "multiple": pooled isolates, not one
+PRJNA274445	lab	LRSV Toulouse	GEO sample GSM1600623: contact Christophe Roux, Plant Science Laboratory, joint unit University of Toulouse/CNRS 5546 (LRSV)
+PRJNA281451	lab	LRSV Toulouse	GEO sample GSM1657748: contact Christophe Roux, LRSV (UMR 5546)
+PRJNA281453	lab	LRSV Toulouse	GEO sample GSM1658250: contact Christophe Roux, LRSV (UMR 5546)
+PRJNA281452	lab	LRSV Toulouse	SRA study SRP057300, "An ancient symbiotic fungal gene network revealed by comparative transcriptomics": libraries made at the GeT platform in Toulouse with the Roux lab's protocol, word for word
+PRJNA281454	lab	LRSV Toulouse	SRA study SRP057298, the G. rosea part of the same comparative transcriptomics series, same protocol
+PRJNA389248	lab	Wageningen (Laboratory of Molecular Biology)	SRA study SRP108590 is Zeng et al. 2018, Plant J 94:411-425, "Host- and stage-dependent secretome of the arbuscular mycorrhizal fungus Rhizophagus irregularis" (Laboratory of Molecular Biology, Wageningen University)
+PRJNA575690	lab	University of Basel	SRA study SRP224085 is Calabrese et al. 2019, Front Plant Sci 10:1617 (first affiliation: University of Basel)
+PRJNA722321	lab	University of Cambridge (Miska and Paszkowski labs)	SRA study SRP315050 is Dallaire et al. 2021, Genome Res 31:2290-2302 (Gurdon Institute and Crop Science Centre, University of Cambridge)
+PRJNA274445	prep	poly-A	GEO sample GSM1600623: "mRNA were isolated with polyT beads"
+PRJNA281451	prep	poly-A	GEO sample GSM1657748: "mRNA were isolated with polyT beads"
+PRJNA281452	prep	poly-A	SRA record of SRP057300: "mRNA were isolated with polyT beads"
+PRJNA281453	prep	poly-A	GEO sample GSM1658250: "mRNA were isolated with polyT beads"
+PRJNA281454	prep	poly-A	SRA record of SRP057298: "mRNA were isolated with polyT beads"
+PRJNA722321	prep	poly-A	SRA record of SRP315050: "Paired-end polyA+ RNA-libraries"
