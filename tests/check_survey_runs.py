@@ -1,0 +1,269 @@
+"""Check scripts/make_survey_runs.py v0.1 (PROTOCOL.md sections 2.1, 2.5, 3 and 6).
+
+Part 1, synthetic inventory. Every group rule: shotgun DNA on short reads (WGS, Hi-C, a DNA metagenome with no
+BioProject); HiFi from a Revio and from "HiFi" in a library name; a Sequel II run and a Nanopore run not stated
+as HiFi; RNA on short reads, small RNA, RNA on long reads; RAD; single nucleus; amplicons; PRJNA277029's runs
+as amplicons whatever their class; an excluded run left out. Phase 0's runs: reused in full when the route
+matches, mapping only when Phase 0's route was none, fetched otherwise; the read caps (20,000,000 spots,
+1,000,000 HiFi reads) and the scaled bases and bytes. The order of section 6: shotgun DNA, then HiFi, by
+BioProject and accession in natural order, then RNA by BioProject in random.Random(1).shuffle order, then the
+runs not in the survey with no order number. A rerun gives the same files. Refusals: a class no rule takes,
+a run that Phase 0 had as another kind, a Phase 0 route the survey does not use, two routes for one run, a run
+missing from the run tables, a missing Phase 0 run list.
+
+Part 2, Phase 0's real inventory (phase0/, the submodule, if present): the group counts are those of
+PROTOCOL.md's table in 2.1, 811 runs are in the survey, 145 reuse Phase 0's outputs in full and the 10 that
+Phase 0 mapped only are T1's JGI metatranscriptomes; the committed survey/runs.tsv is what the script makes now.
+
+Needs only Python.
+"""
+import contextlib
+import csv
+import io
+import random
+import re
+import shutil
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+root = here.parent
+sys.path.insert(0, str(root / "scripts"))
+import make_survey_runs as S  # noqa: E402
+
+fails = []
+
+
+def check(cond, msg):
+    if not cond:
+        fails.append(msg)
+
+
+INV_COLS = ["run", "bioproject", "biosample", "experiment", "organism", "strategy", "source", "selection", "layout",
+            "platform", "instrument", "bases", "library_name", "sample_name", "center", "release", "input_file",
+            "found_in", "data_class", "platform_group", "rna_prep", "amplicon_target", "screen_value", "reason", "role",
+            "review_flag", "override_note", "culture_hint", "isolate_hint", "pair_hint"]
+TAB_COLS = ["Run", "Bases", "AvgSpotLen", "Bytes", "SRA Study", "Library Name"]
+P0_COLS = ["run", "unit", "control_id", "scored", "kind", "platform", "prep", "layout", "bioproject", "year", "lab",
+           "isolate", "route"]
+
+# run, bioproject, data_class, platform_group, rna_prep, instrument, library, spots, spot length, role, study
+CASES = [
+    ("SRR10", "PRJNA1", "wgs_short", "short", "", "NovaSeq 6000", "lib", 30_000_000, 300, "screen", "SRP1"),
+    ("SRR9", "PRJNA1", "hic", "short", "", "NextSeq 500", "hic", 5_000_000, 300, "screen", "SRP1"),
+    ("SRR8", "", "dna_metagenome", "short", "", "HiSeq 2500", "mg", 1_000_000, 200, "screen", "SRP9"),
+    ("SRR20", "PRJNA5", "wgs_long", "long", "", "Revio", "G.margaritaHifi", 2_000_000, 15_000, "screen", "SRP5"),
+    ("SRR21", "PRJNA5", "wgs_long", "long", "", "Sequel II", "HiFiA4Rhiir", 500_000, 12_000, "screen", "SRP5"),
+    ("SRR22", "PRJNA6", "wgs_long", "long", "", "Sequel II", "C3_Seq_1", 300_000, 4_500, "screen", "SRP6"),
+    ("SRR23", "PRJNA6", "wgs_long", "long", "", "MinION", "ont", 300_000, 9_000, "screen", "SRP6"),
+    ("SRR30", "PRJNA7", "rna", "short", "unknown", "HiSeq 2500", "r1", 25_000_000, 200, "screen", "SRP7"),
+    ("SRR31", "PRJNA7", "rna", "short", "polyA", "HiSeq 2500", "r2", 10_000_000, 200, "screen", "SRP7"),
+    ("SRR32", "PRJNA8", "rna", "short", "unknown", "HiSeq 2500", "r3", 10_000_000, 100, "screen", "SRP8"),
+    ("SRR33", "PRJNA9", "rna", "short", "unknown", "NovaSeq 6000", "r4", 10_000_000, 300, "screen", "SRP10"),
+    ("SRR34", "PRJNA10", "rna", "short", "unknown", "NovaSeq 6000", "r5", 1_000_000, 300, "screen", "SRP11"),
+    ("SRR35", "PRJNA11", "rna", "short", "small_rna", "HiSeq 2500", "s", 1_000_000, 50, "screen", "SRP12"),
+    ("SRR36", "PRJNA12", "rna", "long", "unknown", "MinION", "o", 100_000, 1_000, "screen", "SRP13"),
+    ("SRR40", "PRJNA13", "rad_reduced", "short", "", "HiSeq 2500", "rad", 2_000_000, 200, "screen", "SRP14"),
+    ("SRR41", "PRJNA14", "single_nucleus_wga", "short", "", "HiSeq 2500", "sn", 2_000_000, 200, "screen", "SRP15"),
+    ("SRR42", "PRJNA15", "amplicon", "short", "", "MiSeq", "16S", 50_000, 600, "screen", "SRP16"),
+    ("SRR43", "PRJNA277029", "wgs_short", "short", "", "HiSeq 2500", "A1 ARP gene", 1_000, 300, "screen", "SRP17"),
+    ("SRR44", "PRJNA16", "wgs_short", "short", "", "HiSeq 2500", "x", 1_000, 300, "excluded", "SRP18"),
+]
+EXPECT = {"SRR10": "shotgun DNA, short reads", "SRR9": "shotgun DNA, short reads", "SRR8": "shotgun DNA, short reads",
+          "SRR20": "HiFi", "SRR21": "HiFi", "SRR22": "long reads not stated as HiFi",
+          "SRR23": "long reads not stated as HiFi", "SRR30": "RNA, short reads", "SRR31": "RNA, short reads",
+          "SRR32": "RNA, short reads", "SRR33": "RNA, short reads", "SRR34": "RNA, short reads",
+          "SRR35": "small RNA", "SRR36": "RNA, not short reads", "SRR40": "RAD", "SRR41": "single nucleus or WGA",
+          "SRR42": "amplicon", "SRR43": "amplicon filed as WGS"}
+# Phase 0's run lists: test, run, kind, platform, route
+PHASE0 = [("t1", "SRR21", "DNA", "hifi", "none"), ("t1", "SRR30", "RNA", "short", "none"),
+          ("t1", "SRR9", "DNA", "short", "ssu+singlem"), ("t3", "SRR9", "DNA", "short", "ssu+singlem"),
+          ("t3", "SRR31", "RNA", "short", "ssu"), ("t2", "SRR77", "DNA", "short", "ssu+singlem"),
+          ("t5", "SRR78", "RNA", "short", "ssu")]
+
+
+def write_phase0(d, cases=CASES, phase0=PHASE0, drop_from_tables=()):
+    (d / "inventory").mkdir(parents=True)
+    with open(d / "inventory" / "runs_tagged.tsv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=INV_COLS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        for run, bp, dc, pg, prep, inst, lib, spots, length, role, study in cases:
+            row = {c: "" for c in INV_COLS}
+            row.update(run=run, bioproject=bp, biosample="SAMN" + run[3:], organism="Rhizophagus irregularis",
+                       layout="PAIRED", platform="ILLUMINA", instrument=inst, bases=str(spots * length),
+                       library_name=lib, data_class=dc, platform_group=pg, rna_prep=prep, role=role)
+            w.writerow(row)
+    tables = {"A": [], "B": [], "C": []}
+    for i, (run, bp, dc, pg, prep, inst, lib, spots, length, role, study) in enumerate(cases):
+        if run in drop_from_tables:
+            continue
+        tables["ABC"[i % 3]].append({"Run": run, "Bases": str(spots * length), "AvgSpotLen": str(length),
+                                     "Bytes": str(spots * length // 2), "SRA Study": study, "Library Name": lib})
+    for k, rows in tables.items():
+        with open(d / "inventory" / f"SraRunTable_{k}.csv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=TAB_COLS)
+            w.writeheader()
+            w.writerows(rows)
+    for t in S.PHASE0_TESTS:
+        (d / t).mkdir()
+        with open(d / t / "runs.tsv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=P0_COLS, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            for test, run, kind, platform, route in phase0:
+                if test == t:
+                    w.writerow({**{c: "" for c in P0_COLS}, "run": run, "kind": kind, "platform": platform,
+                                "route": route})
+
+
+def make(d, out):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return S.main(["--phase0", str(d), "--out", str(out)])
+
+
+def refused(name, expect, **kw):
+    t = Path(tempfile.mkdtemp())
+    try:
+        write_phase0(t / "p0", **kw)
+        try:
+            make(t / "p0", t / "out")
+            fails.append(f"refusal, {name}: the script went on")
+        except (ValueError, FileNotFoundError) as e:
+            check(expect in str(e), f"refusal, {name}: message {e!r} does not say {expect!r}")
+            check(not (t / "out" / "runs.tsv").exists(), f"refusal, {name}: something was written")
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
+# ===================================================================== part 1 ===
+
+check(S.__version__ == "0.1", "make_survey_runs.py is v0.1")
+check([g for g, inside, _ in S.GROUPS if inside] == ["shotgun DNA, short reads", "HiFi", "RNA, short reads"],
+      "the survey's groups are shotgun DNA, HiFi and RNA on short reads (2.1)")
+check(S.SHORT_SPOTS == 20_000_000 and S.HIFI_READS == 1_000_000, "the read caps of Phase 0 entries 5 and 9")
+check(sorted(["SRR10", "SRR9", "SRR100", "ERR2"], key=S.acc_key) == ["ERR2", "SRR9", "SRR10", "SRR100"],
+      "accessions in natural order")
+
+tmp = Path(tempfile.mkdtemp())
+try:
+    write_phase0(tmp / "p0")
+    rows = make(tmp / "p0", tmp / "out")
+    by = {r["run"]: r for r in rows}
+    check("SRR44" not in by, "an excluded run is left out")
+    check(len(rows) == len(CASES) - 1, "every screen run is in the table once")
+    for run, g in EXPECT.items():
+        check(by[run]["group"] == g, f"{run}: group {by[run]['group']!r}, expected {g!r}")
+        inside = g in ("shotgun DNA, short reads", "HiFi", "RNA, short reads")
+        check(by[run]["in_survey"] == ("yes" if inside else "no"), f"{run}: in_survey")
+        check(bool(by[run]["order"]) == inside, f"{run}: an order number only for the survey's runs")
+    # Phase 0's outputs
+    check(by["SRR9"]["reuse"] == "full" and by["SRR9"]["phase0_tests"] == "t1;t3", "Hi-C run reused in full")
+    check(by["SRR21"]["reuse"] == "full" and by["SRR21"]["phase0_route"] == "none", "HiFi run mapped only: full")
+    check(by["SRR30"]["reuse"] == "mapping", "an RNA run Phase 0 only mapped: mapping")
+    check(by["SRR31"]["reuse"] == "full", "an RNA run with the SSU route: full")
+    check(by["SRR10"]["reuse"] == "" and by["SRR10"]["phase0_tests"] == "", "a new run")
+    # what to fetch
+    check(by["SRR10"]["fetch_spots"] == 20_000_000 and by["SRR10"]["fetch_bases"] == 6_000_000_000
+          and by["SRR10"]["fetch_bytes"] == 3_000_000_000, "a short-read run is capped at 20,000,000 spots")
+    check(by["SRR8"]["fetch_spots"] == 1_000_000 and by["SRR8"]["fetch_bases"] == 200_000_000,
+          "a run under the cap is fetched whole")
+    check(by["SRR20"]["fetch_spots"] == 1_000_000 and by["SRR20"]["fetch_bases"] == 15_000_000_000,
+          "a HiFi run is capped at 1,000,000 reads")
+    check(by["SRR30"]["fetch_spots"] == 20_000_000, "a mapping-only run is fetched again")
+    check(by["SRR9"]["fetch_spots"] == 0 and by["SRR21"]["fetch_spots"] == 0, "runs reused in full are not fetched")
+    check(all(r["fetch_spots"] == 0 for r in rows if r["in_survey"] == "no"), "nothing outside the survey is fetched")
+    # order (section 6)
+    survey = [r for r in rows if r["in_survey"] == "yes"]
+    check([r["order"] for r in survey] == list(range(1, len(survey) + 1)), "order numbers 1 to n, in table order")
+    check(rows[:len(survey)] == survey, "the survey's runs come first")
+    check([r["run"] for r in survey[:5]] == ["SRR9", "SRR10", "SRR8", "SRR20", "SRR21"],
+          "shotgun DNA by BioProject and natural accession (no BioProject sorts by its SRA Study), then HiFi")
+    projects = sorted({"PRJNA7", "PRJNA8", "PRJNA9", "PRJNA10"})
+    random.Random(1).shuffle(projects)
+    want = [run for p in projects for run in {"PRJNA7": ["SRR30", "SRR31"], "PRJNA8": ["SRR32"],
+                                               "PRJNA9": ["SRR33"], "PRJNA10": ["SRR34"]}[p]]
+    check([r["run"] for r in survey[5:]] == want, "RNA by BioProject in random.Random(1).shuffle order")
+    check([r["group"] for r in rows[len(survey):]] ==
+          [g for g, inside, _ in S.GROUPS if not inside for r in rows if r["group"] == g and r["in_survey"] == "no"],
+          "the runs not in the survey follow, by group")
+    # files, and a rerun
+    tsv1, md1 = (tmp / "out" / "runs.tsv").read_bytes(), (tmp / "out" / "RUNS.md").read_bytes()
+    back = list(csv.DictReader(io.StringIO(tsv1.decode()), delimiter="\t"))
+    check([r["run"] for r in back] == [r["run"] for r in rows] and list(back[0]) == S.COLS, "runs.tsv as built")
+    md = md1.decode()
+    check("| **Total** | **18** | | **10** | |" in md, "RUNS.md: totals")
+    check("| shotgun DNA, short reads | 3 | 1 (and 1 run with none) | yes |" in md, "RUNS.md: no BioProject counted")
+    check("| RNA, short reads | 5 | 4 | yes |" in md, "RUNS.md: RNA's BioProjects")
+    check("| RNA, short reads | 5 | 1 | 1 | 4 |" in md, "RUNS.md: reuse and fetch for RNA")
+    make(tmp / "p0", tmp / "out")
+    check((tmp / "out" / "runs.tsv").read_bytes() == tsv1 and (tmp / "out" / "RUNS.md").read_bytes() == md1,
+          "a rerun gives the same files")
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
+other = [c for c in CASES if c[0] != "SRR10"] + [("SRR10", "PRJNA1", "other", "short", "", "x", "l", 10, 100,
+                                                    "screen", "SRP1")]
+refused("a class no rule takes", "no group for data_class 'other'", cases=other)
+refused("another kind in Phase 0", "Phase 0's t1 has it as RNA short",
+        phase0=PHASE0 + [("t1", "SRR10", "RNA", "short", "ssu")])
+refused("a route the survey does not use", "is not the survey's ssu",
+        phase0=[p for p in PHASE0 if p[1] != "SRR31"] + [("t3", "SRR31", "RNA", "short", "ssu+singlem")])
+refused("two routes for one run", "different routes",
+        phase0=[p for p in PHASE0 if p[1] != "SRR9"] + [("t1", "SRR9", "DNA", "short", "ssu+singlem"),
+                                                        ("t3", "SRR9", "DNA", "short", "none")])
+refused("a run missing from the run tables", "SRR33: not in the SRA run tables", drop_from_tables=("SRR33",))
+t = Path(tempfile.mkdtemp())
+try:
+    write_phase0(t / "p0")
+    (t / "p0" / "t5" / "runs.tsv").unlink()
+    try:
+        make(t / "p0", t / "out")
+        fails.append("refusal, a missing run list: the script went on")
+    except FileNotFoundError as e:
+        check("t5/runs.tsv is missing" in str(e), f"refusal, a missing run list: {e!r}")
+finally:
+    shutil.rmtree(t, ignore_errors=True)
+
+# ===================================================================== part 2 ===
+
+phase0 = root / "phase0"
+real = (phase0 / "inventory" / "runs_tagged.tsv").exists()
+if real:
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        rows = make(phase0, tmp)
+        n = Counter(r["group"] for r in rows)
+        protocol = {"shotgun DNA, short reads": "Shotgun DNA, short reads", "HiFi": "HiFi long reads",
+                    "RNA, short reads": "RNA, short reads", "RAD": "RAD",
+                    "long reads not stated as HiFi": "Long reads not stated as HiFi",
+                    "single nucleus or WGA": "Single nucleus", "small RNA": "Small RNA",
+                    "RNA, not short reads": "RNA, not short reads", "amplicon": "Amplicons |",
+                    "amplicon filed as WGS": "Amplicons filed as WGS"}
+        text = (root / "PROTOCOL.md").read_text()
+        for g, label in protocol.items():
+            m = re.search(r"^\| " + re.escape(label.rstrip(" |")) + r"[^|]*\| ([\d,]+) \|", text, re.M)
+            check(m is not None and int(m.group(1).replace(",", "")) == n[g],
+                  f"PROTOCOL.md 2.1 gives {g} as {m.group(1) if m else 'nothing'}; the inventory has {n[g]}")
+        check(len(rows) == 4907 and sum(n.values()) == 4907, "the 4,907 screen runs")
+        survey = [r for r in rows if r["in_survey"] == "yes"]
+        check(len(survey) == 811, "811 runs in the survey")
+        reuse = Counter(r["reuse"] for r in survey)
+        check(reuse["full"] == 145 and reuse["mapping"] == 10, f"Phase 0's outputs: {dict(reuse)}")
+        jgi = {f"SRR624969{i}" for i in (8, 9)} | {"SRR6249700", "SRR6249701"} | {f"SRR900209{i}" for i in range(4, 10)}
+        check({r["run"] for r in survey if r["reuse"] == "mapping"} == jgi, "the mapped-only runs are T1's JGI runs")
+        check(sum(1 for r in survey if r["fetch_spots"]) == 666, "666 runs to fetch")
+        committed = root / "survey" / "runs.tsv"
+        if committed.exists():
+            check(committed.read_bytes() == (tmp / "runs.tsv").read_bytes(),
+                  "the committed survey/runs.tsv is what the script makes now")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+if fails:
+    print("FAIL")
+    for f in fails:
+        print("  -", f)
+    sys.exit(1)
+print("PASS: check_survey_runs (every group rule, Phase 0's outputs, the caps, the order, refusals"
+      + ("; and Phase 0's inventory against PROTOCOL.md 2.1)" if real else "; phase0/ not found, so part 2 skipped)"))
