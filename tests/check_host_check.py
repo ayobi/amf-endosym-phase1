@@ -17,6 +17,7 @@ import contextlib
 import shutil
 import sys
 import tempfile
+import types
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
@@ -235,8 +236,51 @@ else:
     for run in ("SRR25463646", "SRR34318875"):
         check(run in text, f"PROTOCOL.md section 7 names {run}")
 
+# =================================================================== part 3 ===
+# scripts/run_stage1a.py: the parts that need no reads, no SSUplex and no VSEARCH
+R1A = None
+if (root / "phase0" / "scripts" / "run_t1.py").exists():
+    spec1a = importlib.util.spec_from_file_location("run_stage1a", root / "scripts" / "run_stage1a.py")
+    R1A = importlib.util.module_from_spec(spec1a)
+    spec1a.loader.exec_module(R1A)
+    check(R1A.__version__ == "0.1", "run_stage1a.py is v0.1")
+    p0 = R1A.phase0_modules(root / "phase0")
+    check(p0.T.SPOTS == {"short": 20_000_000, "hifi": 1_000_000},
+          "the spot caps come from Phase 0's run_t1.py, not from a copy here")
+
+    t = Path(tempfile.mkdtemp())
+    try:
+        fq = t / "x_1.fastq"
+        fq.write_bytes(b"@READ1 extra words\nACGTACGT\n+\nIIIIIIII\n"
+                       b"@READ2\n\n+\n\n"
+                       b"@READ3 more\nTTTT\n+\nIIII\n")
+        n = R1A.write_fasta(fq, t / "x.fasta", p0)
+        check(n == 3, f"write_fasta counts every read, zero-length ones included ({n})")
+        check((t / "x.fasta").read_text() == ">READ1\nACGTACGT\n>READ3\nTTTT\n",
+              "write_fasta names a read by its first word and leaves out a read of length 0")
+
+        # pieces_of does not fetch when the pieces are already written
+        work = t / "work"
+        (work / "pieces").mkdir(parents=True)
+        (work / "pieces" / "SRRX.fasta").write_text(">p\nACGT\n")
+        (work / "pieces" / "SRRX.ssuplex.json").write_text('{"run": "SRRX", "reads": 7, "per_origin": {}}')
+        boom = types.SimpleNamespace(
+            T=types.SimpleNamespace(SPOTS=p0.T.SPOTS,
+                                    fetch=lambda *a, **k: (_ for _ in ()).throw(AssertionError("fetched"))),
+            AR=p0.AR, DB=p0.DB, M=p0.M)
+        args = types.SimpleNamespace(work=work, keep_reads=False)
+        try:
+            got = R1A.pieces_of("SRRX", {"platform": "short"}, args, boom)
+            check(got["reads"] == 7, "pieces_of reads the summary again instead of fetching the run twice")
+        except AssertionError:
+            fails.append("pieces_of fetched a run whose pieces were already written")
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+else:
+    print("part 3 skipped: no phase0/ checkout", file=sys.stderr)
+
 # ==============================================================================
 print("\n".join(f"FAIL: {x}" for x in fails) if fails else
       "PASS: check_host_check (the rule at every edge, the genus, the SILVA names, stage 1a scoring; "
-      "and the committed expected list against Phase 0)")
+      "the committed expected list against Phase 0; and run_stage1a's read handling)")
 sys.exit(1 if fails else 0)

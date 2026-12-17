@@ -16,6 +16,7 @@ Which public AMF isolates and lines carry bacterial endosymbionts, and which bac
 | `survey/lines.tsv`, `survey/isolates.tsv`, `survey/regroup.tsv` | The hand-made tables from stage 1c: names that are a line of another isolate, isolates confirmed as one culture shared between labs, and runs whose SRA labels do not say what the run holds |
 | `survey/DECISIONS.md` | Stage 1c: every item on the units list, what was decided, the source, and what it changes |
 | `scripts/host_check.py` | The host identity check of `PROTOCOL.md` section 5: places a run's eukaryotic SSU pieces against SILVA and says pass, fail or unchecked |
+| `scripts/run_stage1a.py` | Stage 1a end to end: fetch each run, cut its SSU pieces, delete its reads, run the host check, score it |
 | `survey/expected_hosts.tsv` | The 133 runs stage 1a scores the check on, each with what is expected of it and why |
 | `survey/units.tsv` | Every survey run's unit, isolate, line, lab, year and RNA prep, with where each came from and what is still to check |
 | `survey/UNITS.md` | The units, the labs, isolates seen in more than one lab, and what stage 1c settled |
