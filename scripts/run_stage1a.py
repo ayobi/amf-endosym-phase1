@@ -14,6 +14,10 @@ the pieces are cut exactly as Phase 0 cuts them. Two things differ, both on purp
   step 1, so the FASTA is written here, with Phase 0's reader (`assign_reads.records`) and Phase 0's rule for
   a read's name (`run_stage0a_m.first_word`). SSUplex's own summary still has to account for every read.
 
+**Watching it.** Every step prints as it starts and as it ends, because a run can take a long time and
+silence says nothing. A run's own summary line comes after its four steps, and the last line of all sums the
+time by step.
+
 **Threads.** `--threads` reaches SSUplex and VSEARCH, which both take it, and nothing else: `fastq-dump`
 takes no thread count, and writing the FASTA is one Python loop over the reads. So more threads shorten the
 SSUplex step alone. Each run prints how long its fetch, FASTA, SSUplex and placement took, and the last line
@@ -104,7 +108,15 @@ def pieces_of(run, want, args, p0):
     reads = args.work / "reads"
     reads.mkdir(parents=True, exist_ok=True)
     t_fetch = time.time()
-    info, fetched = p0.T.fetch(run, reads, p0.T.SPOTS[want["platform"]], args)
+    cap = p0.T.SPOTS[want["platform"]]
+    if (reads / run / "fetch.json").exists():
+        print(f"  {run}: reads already there, no fetch", flush=True)
+    else:
+        print(f"  {run}: fetching, up to {cap:,} spots", flush=True)
+    info, fetched = p0.T.fetch(run, reads, cap, args)
+    print(f"  {run}: fetched {info['spots']:,} spots, {len(info['files'])} file(s), "
+          f"{sum(info['bytes'].values()) / 1e9:.2f} GB, in {time.time() - t_fetch:.0f}s"
+          + ("" if fetched else " (already there)"), flush=True)
     rdir = args.work / "pieces" / f"{run}.work"
     shutil.rmtree(rdir, ignore_errors=True)
     rdir.mkdir(parents=True)
@@ -115,8 +127,10 @@ def pieces_of(run, want, args, p0):
             stem = name.split(".")[0]
             fa = rdir / f"{stem}.fasta"
             t0 = time.time()
+            print(f"  {run}: reading {name} as FASTA", flush=True)
             n = write_fasta(reads / run / name, fa, p0)
             spent["fasta"] += time.time() - t0
+            print(f"  {run}: SSUplex on {n:,} reads of {name}", flush=True)
             total += n
             cmd = [str(x) for x in p0.M.ssuplex_cmd(fa, rdir / stem, args, args.db_manifest)]
             t0 = time.time()
@@ -125,6 +139,7 @@ def pieces_of(run, want, args, p0):
                 log.flush()
                 r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
             spent["ssuplex"] += time.time() - t0
+            print(f"  {run}: SSUplex done on {name} in {time.time() - t0:.0f}s", flush=True)
             if r.returncode != 0:
                 raise RuntimeError(f"{run}: SSUplex failed on {name} (exit {r.returncode}); "
                                    f"see {rdir / (stem + '.ssuplex.log')}")
@@ -145,8 +160,11 @@ def pieces_of(run, want, args, p0):
                                            indent=1) + "\n")
     finally:
         shutil.rmtree(rdir, ignore_errors=True)
-        if not args.keep_reads:
-            shutil.rmtree(reads / run, ignore_errors=True)
+    if not args.keep_reads:
+        # Only once the pieces and the summary are written. In a finally this throws the fetch away on any
+        # failure, which cost a 1.7 GB download when SSUplex was not on PATH (2026-12-17).
+        shutil.rmtree(reads / run, ignore_errors=True)
+        print(f"  {run}: reads deleted", flush=True)
     return json.loads(summary.read_text())
 
 
@@ -166,6 +184,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     p0 = phase0_modules(a.phase0)
+    missing_tools = [(f, t) for f, t in (("--fastq-dump", a.fastq_dump), ("--ssuplex", a.ssuplex),
+                                         ("--vsearch", a.vsearch)) if shutil.which(t) is None]
+    if missing_tools:
+        raise SystemExit("not on PATH: " + ", ".join(f"{t} ({f})" for f, t in missing_tools)
+                         + "\nPhase 0 pins all three in its conda environment: conda activate phase0-reads")
     a.db_manifest = json.loads((a.db / "manifest.json").read_text())
     silva = json.loads((a.db / "silva" / "manifest.json").read_text())
     a.silva, a.taxonomy = Path(silva["fasta"]), Path(silva["taxonomy"])
@@ -190,6 +213,8 @@ def main(argv=None):
         run, t1 = w["run"], time.time()
         s = pieces_of(run, w, a, p0)
         t_place = time.time()
+        print(f"  {run}: placing {s['per_origin'].get(PIECES, 0):,} eukaryotic pieces against SILVA",
+              flush=True)
         row = H.check_run(run, a.work / "pieces" / f"{run}.fasta", place)
         t = dict(s.get("seconds") or {}, place=round(time.time() - t_place, 1))
         print(f"[{i}/{len(want)}] {run}: {row['verdict']} (a {row['amf']}, f {row['fungal']}, e "

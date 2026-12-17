@@ -274,6 +274,62 @@ if (root / "phase0" / "scripts" / "run_t1.py").exists():
             check(got["reads"] == 7, "pieces_of reads the summary again instead of fetching the run twice")
         except AssertionError:
             fails.append("pieces_of fetched a run whose pieces were already written")
+
+        # A failing SSUplex must leave the reads where they are, so the retry does not fetch them again
+        work2 = t / "work2"
+        (work2 / "pieces").mkdir(parents=True)
+        reads2 = work2 / "reads" / "SRRY"
+
+        def fake_fetch(run, reads_dir, spots, args, _r=reads2):
+            _r.mkdir(parents=True, exist_ok=True)
+            (_r / "SRRY_1.fastq").write_bytes(b"@READ1\nACGT\n+\nIIII\n")
+            (_r / "fetch.json").write_text('{"run": "SRRY", "spots": 1}')
+            return {"run": "SRRY", "spots": 1, "files": ["SRRY_1.fastq"],
+                    "bytes": {"SRRY_1.fastq": 30}}, True
+
+        broken = types.SimpleNamespace(
+            T=types.SimpleNamespace(SPOTS=p0.T.SPOTS, fetch=fake_fetch), AR=p0.AR, DB=p0.DB,
+            M=types.SimpleNamespace(first_word=p0.M.first_word,
+                                    ssuplex_cmd=lambda fa, prefix, args, db: ["false"]))
+        args2 = types.SimpleNamespace(work=work2, keep_reads=False, db_manifest={}, ssuplex="false", threads=1)
+        try:
+            R1A.pieces_of("SRRY", {"platform": "short"}, args2, broken)
+            fails.append("pieces_of did not fail when SSUplex failed")
+        except RuntimeError:
+            check((reads2 / "fetch.json").exists(),
+                  "a failing SSUplex leaves the reads on disk, so the retry does not fetch them again")
+            check(not (work2 / "pieces" / "SRRY.fasta").exists(),
+                  "and writes no pieces file for the run that failed")
+
+        # The success path: the pieces are written, and the reads go only when --keep-reads is off
+        def fake_ok(fa, prefix, args, db):
+            return ["sh", "-c", f"printf 'total input reads: 1\\nPer-origin counts:\\neukaryota 1\\n' "
+                                f"> '{prefix}.summary.txt'; printf '>p\\nACGT\\n' > '{prefix}.{R1A.PIECES}.fasta'"]
+
+        for keep in (True, False):
+            w = t / f"work_keep_{keep}"
+            (w / "pieces").mkdir(parents=True)
+            r = w / "reads" / "SRRZ"
+
+            def fetch_z(run, reads_dir, spots, args, _r=r):
+                _r.mkdir(parents=True, exist_ok=True)
+                (_r / "SRRZ_1.fastq").write_bytes(b"@READ1\nACGT\n+\nIIII\n")
+                (_r / "fetch.json").write_text('{"run": "SRRZ", "spots": 1}')
+                return {"run": "SRRZ", "spots": 1, "files": ["SRRZ_1.fastq"],
+                        "bytes": {"SRRZ_1.fastq": 30}}, True
+
+            good = types.SimpleNamespace(
+                T=types.SimpleNamespace(SPOTS=p0.T.SPOTS, fetch=fetch_z), AR=p0.AR, DB=p0.DB,
+                M=types.SimpleNamespace(first_word=p0.M.first_word, ssuplex_cmd=fake_ok))
+            got = R1A.pieces_of("SRRZ", {"platform": "short"},
+                                types.SimpleNamespace(work=w, keep_reads=keep, db_manifest={},
+                                                      ssuplex="sh", threads=1), good)
+            check(got["per_origin"] == {"eukaryota": 1} and got["reads"] == 1,
+                  f"pieces_of returns SSUplex's counts (--keep-reads {keep})")
+            check((w / "pieces" / "SRRZ.fasta").read_text() == ">p\nACGT\n",
+                  f"and writes the run's pieces (--keep-reads {keep})")
+            check((r / "fetch.json").exists() is keep,
+                  f"the reads are {'kept' if keep else 'deleted'} with --keep-reads {keep}")
     finally:
         shutil.rmtree(t, ignore_errors=True)
 else:

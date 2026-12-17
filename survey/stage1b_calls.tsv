@@ -1,0 +1,680 @@
+test	part	unit	lineage	source	category	call	basis	entry16_category	entry16_call	entry16_basis	e5_lab_changed	agrees
+T1	all runs	BEG34 B+	CaGg	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 7 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 7 runs	no	yes
+T1	all runs	BEG34 HiFi	CaGg	mapped	known endosymbiont clade	unresolved	signal, but no rule above applies	known endosymbiont clade	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 JGI MT	CaGg	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	no	yes
+T1	all runs	BEG34 JGI EM	CaGg	mapped	known endosymbiont clade	unresolved	signal, but no rule above applies	known endosymbiont clade	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B+	Bradyrhizobium	mapped	kit-contaminant genus	absent	all 4 informative runs absent	kit-contaminant genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 JGI EM	Bradyrhizobium	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T1	all runs	BEG34 JGI EM	Herbaspirillum	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T1	all runs	BEG34 B+	Pseudomonas	mapped	kit-contaminant genus	absent	all 4 informative runs absent	kit-contaminant genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 JGI MT	Pseudomonas	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T1	all runs	BEG34 JGI EM	Sphingomonas	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T1	all runs	BEG34 JGI MT	Stenotrophomonas	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T1	all runs	BEG34 B+	Acinetobacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Acinetobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Actinomyces (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Actinomyces (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Aeromonas (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Alicyclobacillus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Aliineobacillus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Aquipseudomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B-	Aquipseudomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B+	Azospirillum (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Bdellovibrio (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Brevibacillus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	Lotus plant-only roots	Brevibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B+	Burkholderia-Caballeronia-Paraburkholderia (route)	route	kit-contaminant genus	absent	all 4 informative runs absent	kit-contaminant genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	CGIF01 (route)	route	known endosymbiont clade	unresolved	signal, but no rule above applies	known endosymbiont clade	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B+	Caulifigura (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Cephaloticoccus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	Lotus plant-only roots	Cohnella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B+	Corynebacterium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Corynebacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Cutibacterium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Cutibacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Desertibaculum (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Emticicia (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Escherichia-Shigella (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Flavobacterium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Frigoriglobus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Fusicatenibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B+	Glomeribacter (route)	route	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T1	all runs	BEG34 B+	Gordoniibacillus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Kaistella (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Klebsiella (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Kuafuhalomonas (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Lentzea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B-	Lichenibacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Limnoglobus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Methylobacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Microbacterium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Nannocystis (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Neoroseomonas (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Obscuribacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Obscuribacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Onobrychidicola (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Paenibacillus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Paludibaculum (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Panacibacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Paracoccus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Pararhizobium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Pedomicrobium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Phototrophicus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Planctopirus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Porphyromonas (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Protochlamydia (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Pseudoclavibacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Pseudomonas (route)	route	kit-contaminant genus	absent	all 4 informative runs absent	kit-contaminant genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Pseudomonas (route)	route	kit-contaminant genus	absent	all 1 informative runs absent	kit-contaminant genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Psychrobacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	SH3-11 (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	SM1A02 (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	SM1A02 (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Sandaracinus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Solibacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Spencerbrownia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	BEG34 B+	Streptococcus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B-	Streptococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T1	all runs	Lotus plant-only roots	Streptococcus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B+	Thauera (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B+	Urbifossiella (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	novel (SSU)	route	novel	absent	all 4 informative runs absent	novel	absent	all 4 informative runs absent	no	yes
+T1	all runs	BEG34 B+	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T1	all runs	BEG34 B-	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	CaMg/MRE	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 6 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 6 runs	no	yes
+T2	kept_in	R. irregularis A2	CaMg/MRE	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T2	kept_in	Rhizophagus sp. LPA8	CaMg/MRE	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	no	yes
+T2	kept_in	R. irregularis A2	0-14-0-20-44-26 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Aliineobacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Allobosea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Aquipseudomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	BJHL01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Bacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Bradyrhizobium (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T2	kept_in	D. epigaea S1	Brevundimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	CALRGL01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	CAVPHZ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	CGIF01 (route)	route	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T2	kept_in	Rhizophagus sp. LPA8	CGIF01 (route)	route	known endosymbiont clade	unresolved	signal, but no rule above applies	known endosymbiont clade	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Devosia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Ferruginibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Flavihumibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	G963455285 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Hepatoplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	Rhizophagus sp. LPA8	Hepatoplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Hydrogenophaga (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Lautropia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Lentzea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Mesorhizobium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Microbacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Microcoleus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	Rhizophagus sp. LPA8	Niallia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Nocardioides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Nostoc (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Paenibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Pelomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Pelosinus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Phytoplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Pseudomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T2	kept_in	D. epigaea S1	Pseudoxanthomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Roseateles (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Sandaracinobacteroides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Sphingomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T2	kept_in	D. epigaea S1	Sphingopyxis (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Sphingorhabdus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Streptomyces (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Treponema (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	UBA2336 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	UBA7672 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	Vitreimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	novel (SSU)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T2	kept_in	D. epigaea S1	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	Alloprevotella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAJAUT01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CALDUY01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	CAYLNH01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	CAYNKT01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	CAYSOG01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAYUIG01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAYXMN01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAYZIP01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	Calescibacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	Chloroherpeton (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	DAOOPL01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	DT-50 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	DYFA01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Faecalibacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	Fuerstiella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	GCA-2728135 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	GWA2-46-9 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	HRBIN36 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Hodgkinia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	JABAAI01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JADLCM01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	JAGGZP01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAKPCP01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	JALHVH01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	JAPPQH01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAUYLU01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Leucobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	M55B111 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	MWDF01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Pir4 lineage (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	RUG11198 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	Raineya (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	S016-54 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	TMED8 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	UBA929 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	UM-FILTER-42-10 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	XYB2-FULL-45-11 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	0-14-0-20-44-26 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	AG-414-E02 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Acidithrix (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Acinetobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Actinomarina (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Aliineobacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Alistipes (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Allobosea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Aquipseudomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	BJHL01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	BNWE01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Bacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Bodonicaedibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Bradyrhizobium (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T2	held_out	D. epigaea S1	Brevundimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAG-269 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAG-273 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAILQE01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAJMSU01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CALRGL01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAMSXY01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAMUJQ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAVPHZ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAYFQP01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAYICL01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAYQVA01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAZBAY01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAZJYT01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CAZWUV01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	CGIF01 (route)	route	known endosymbiont clade	resident	known endosymbiont clade, present in 6 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 6 runs	no	yes
+T2	held_out	R. irregularis A2	CGIF01 (route)	route	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T2	held_out	Rhizophagus sp. LPA8	CGIF01 (route)	route	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	no	yes
+T2	held_out	D. epigaea S1	CSSED10-83 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Caccovivens (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	DASYPQ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	DUQW01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Devosia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Ferruginibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Flavihumibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	G963455285 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	G963455285 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Hepatoplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Hominicoprocola (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Hydrogenophaga (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAAEQD01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAAYGG01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	JAAYQA01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAAYUH01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JACPCR01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAFGCJ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAGGUH01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAHJRV01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAHJSO01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAJQAP01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JALWZV01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAMWDI01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAOADS01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAQVSJ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JAYUTB01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	JBBINE01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	JBBTUQ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Lautropia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Lentzea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	Litorimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	MWH-TA3 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	MarineAlpha5-Bin12 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Mesorhizobium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Microbacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Microcoleus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Nemesobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	Niallia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Nocardioides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Nostoc (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Oceaniglobus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Onthovivens (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	PFEM01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Paenibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Paracoccus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Pelagibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Pelomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Pelosinus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Phytoplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	Phytoplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Priestia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Pseudomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T2	held_out	D. epigaea S1	Pseudoxanthomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	RUG11867 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	RUG11867 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	RUG11872 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Roseateles (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	SZUA-430 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Sandaracinobacteroides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Sphingomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T2	held_out	D. epigaea S1	Sphingopyxis (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Sphingorhabdus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Spiroplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Streptomyces (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Telluria (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	Telluria (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Thermotoga (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Treponema (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	UBA2336 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	UBA7672 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	UM-FILTER-50-9 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	UMGS1611 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Ureaplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	Vitreimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	WFZT01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	WLND01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	novel (SSU)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	novel (SSU)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	novel (SSU)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	D. epigaea S1	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	R. irregularis A2	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T2	held_out	Rhizophagus sp. LPA8	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis SL1	Aquabacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Aquabacterium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Brucella (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Cognatishimia (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Ensifer-Sinorhizobium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Fuscibacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis SL1	Gordoniibacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Gordoniibacillus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Hypericibacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Lapillicoccus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A4	Leptospira (route)	route	other known genus	absent	all 5 informative runs absent	other known genus	absent	all 5 informative runs absent	no	yes
+T3	ottawa	R. irregularis SL1	Leptospira (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Leptospira (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Leptospira (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Limnoglobus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Limnoglobus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Mesorhizobium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Metarhizobium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A4	Pararhizobium (route)	route	other known genus	absent	all 5 informative runs absent	other known genus	absent	all 5 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Pararhizobium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Peteryoungia (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Phreatobacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Rhizobium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A4	Schlesneria (route)	route	other known genus	absent	all 5 informative runs absent	other known genus	absent	all 5 informative runs absent	no	yes
+T3	ottawa	R. irregularis SL1	Schlesneria (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Schlesneria (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Schlesneria (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis B3	UBA7916 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis C2	UBA7916 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A5	Urbifossiella (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Urbifossiella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A1	Ureibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A5	Usitatibacter (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Usitatibacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Xaviernesmea (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Agrobacterium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	BEG34 B-	Aquipseudomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A5	Thiocapsa (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Thiocapsa (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis DAOM 197198	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis C2	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A1	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A4	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis SL1	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A5	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	BEG34 B-	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A5	Bradyrhizobium	mapped	kit-contaminant genus	absent	all 4 informative runs absent	kit-contaminant genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Sphingomonas	mapped	kit-contaminant genus	absent	all 4 informative runs absent	kit-contaminant genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis C2	Caulobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	ottawa	R. irregularis A5	Devosia (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A4	Methylobacterium (route)	route	other known genus	absent	all 5 informative runs absent	other known genus	absent	all 5 informative runs absent	no	yes
+T3	ottawa	R. irregularis SL1	Methylobacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Methylobacterium (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Methylobacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	Microbacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis SL1	Pseudomonas (route)	route	kit-contaminant genus	absent	all 1 informative runs absent	kit-contaminant genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Pseudomonas (route)	route	kit-contaminant genus	absent	all 4 informative runs absent	kit-contaminant genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis SL1	Streptococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	Streptococcus (route)	route	other known genus	absent	all 4 informative runs absent	other known genus	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis A4	novel (SSU)	route	novel	absent	all 5 informative runs absent	novel	absent	all 5 informative runs absent	no	yes
+T3	ottawa	R. irregularis SL1	novel (SSU)	route	novel	absent	all 1 informative runs absent	novel	absent	all 1 informative runs absent	no	yes
+T3	ottawa	R. irregularis A5	novel (SSU)	route	novel	absent	all 4 informative runs absent	novel	absent	all 4 informative runs absent	no	yes
+T3	ottawa	R. irregularis G1	novel (SSU)	route	novel	absent	all 1 informative runs absent	novel	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Actinacidiphila (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Actinocorallia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Actinomadura (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Actinomarinicola (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Aerococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Anaerofustis (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Aquipseudomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Arthrobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Brachybacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Brevibacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Buttiauxella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	CATQHW01 (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	CL500-29 marine group (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Cacconaster+Candidatus Coprenecus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Campylobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Cellulomonas (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Chryseotalea (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Clavibacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Clostridium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Crystallibacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Curtobacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Denitrificimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Desulfatiglans (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Desulfomarina (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Desulfosporosinus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Ectobacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Ezakiella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Faucicola (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Frankia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Gaopeijia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Glutamicibacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Haloimpatiens (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Hydrogenedens (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Isoptericola (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	JAAYCI01 (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Jeotgalibaca (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Kitasatospora (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Lacticaseibacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Lactiplantibacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Lentilactobacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Leucobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Leuconostoc (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Levilactobacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Ligilactobacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Limosilactobacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Mangrovactinospora (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Megasphaera (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Metabacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Metalliresistens (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Micromonospora (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Mongoliitalea (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Neobacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Nocardia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Nostocoides (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Paeniglutamicibacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Paraglaciecola (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Pararhodospirillum (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Pediococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Planktophila (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Planobispora (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Priestia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Promicromonospora (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Pseudonocardia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Rhodoluna (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Saccharomonospora (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Saccharopolyspora (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Sebekia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Specibacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Streptacidiphilus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Streptantibioticus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Streptosporangium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Thiocapsa (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Undibacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	CaGg	mapped	known endosymbiont clade	absent	all 2 informative runs absent	known endosymbiont clade	absent	all 2 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Pseudomonas	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Acinetobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Aeromonas (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Agrococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Aliineobacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Bacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Bosea (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Citricoccus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Citrobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Corynebacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Cutibacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Enterococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Erwinia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Escherichia-Shigella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Fusicatenibacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Klebsiella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Kocuria (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Lawsonella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Leclercia-Silvania-Enterobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Microbacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Micrococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Mycobacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Nocardioides (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Paracoccus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Pseudarthrobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Pseudomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Rhodococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Rothia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Salmonella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Staphylococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Streptococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Streptomyces (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	Vibrio (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	hyphosphere	MUCL 43194 hyphosphere	novel (SSU)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Ralstonia	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Sphingomonas	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Acinetobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Agrococcus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Aliineobacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Aquipuribacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Arcobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Aurantibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Bacteroides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Brevundimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Caulobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Citrobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Cloacibacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Corynebacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Cutibacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Deinococcus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Dietzia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Escherichia-Shigella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Fontibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Hafnia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Humisphaera (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Klebsiella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Kocuria (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Latescibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Leclercia-Silvania-Enterobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Methylobacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Methylomirabilis (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Micrococcus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Moraxella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Nocardioides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Paenibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Paracoccus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Pseudomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	RB41 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Rahnella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Rouxiella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Salmonella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Serratia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Shewanella-Parashewanella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Sphingomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Staphylococcus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Stenotrophomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Streptococcus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Thermanaerothrix (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	Vibrio (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T3	added_bacterium	MUCL 43194 added bacterium	novel (SSU)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T4	T1 full	BEG34 B+	Caulifigura (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Cephaloticoccus (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	Lotus plant-only roots	Cohnella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T1 full	BEG34 B+	Emticicia (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Glomeribacter (route)	route	known endosymbiont clade	resident	known endosymbiont clade, present in 2 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 2 runs	no	yes
+T4	T1 full	BEG34 B+	Kuafuhalomonas (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Limnoglobus (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Obscuribacter (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B-	Obscuribacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Onobrychidicola (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Paludibaculum (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Pedomicrobium (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Protochlamydia (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Pseudoclavibacter (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Urbifossiella (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	CaGg	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T4	T1 full	BEG34 JGI MT	CaGg	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T4	T1 full	BEG34 JGI EM	CaGg	mapped	known endosymbiont clade	unresolved	signal, but no rule above applies	known endosymbiont clade	unresolved	signal, but no rule above applies	no	yes
+T4	T1 full	BEG34 B+	Pseudomonas	mapped	kit-contaminant genus	absent	all 3 informative runs absent	kit-contaminant genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Acinetobacter (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Corynebacterium (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Desertibaculum (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Lentzea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T1 full	BEG34 B-	Methylobacterium (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T4	T1 full	BEG34 B-	Nitrospira (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Paracoccus (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Planctopirus (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Pseudomonas (route)	route	kit-contaminant genus	absent	all 3 informative runs absent	kit-contaminant genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	SH3-11 (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	SM1A02 (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B-	SM1A02 (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T4	T1 full	BEG34 B-	Sandaracinus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T4	T1 full	BEG34 B+	Streptococcus (route)	route	other known genus	absent	all 3 informative runs absent	other known genus	absent	all 3 informative runs absent	no	yes
+T4	T1 full	BEG34 B-	Streptococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T4	T1 full	Lotus plant-only roots	Streptococcus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	CaMg/MRE	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 6 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 6 runs	no	yes
+T4	T2 kept_in	R. irregularis A2	CaMg/MRE	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T4	T2 kept_in	Rhizophagus sp. LPA8	CaMg/MRE	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	no	yes
+T4	T2 kept_in	D. epigaea S1	Hepatoplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	R. irregularis A2	0-14-0-20-44-26 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Allobosea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Aquipseudomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	BJHL01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	Rhizophagus sp. LPA8	CGIF01 (route)	route	known endosymbiont clade	unresolved	signal, but no rule above applies	known endosymbiont clade	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Lentzea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Microbacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Microcoleus-Tychonema (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	Rhizophagus sp. LPA8	Niallia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Nocardioides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Nostoc (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Paenibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Pelomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Pelosinus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Pseudoxanthomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Roseateles (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Sandaracinobacteroides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Sphingomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T4	T2 kept_in	D. epigaea S1	Sphingopyxis (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Sphingorhabdus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Streptomyces (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	Vitreimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 kept_in	D. epigaea S1	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	0-14-0-20-44-26 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	02-FULL-45-10c (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	2-12-FULL-37-7b (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Allobosea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	Alloprevotella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Aquipseudomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	BJHL01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	BPHB01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Bodonicaedibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	CAJQGY01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	CAWUKT01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	CAYSOG01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	CAYXNZ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	CAZDFJ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	CAZMQW01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	CGIF01 (route)	route	known endosymbiont clade	unresolved	signal, but no rule above applies	known endosymbiont clade	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	CGIF01 (route)	route	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	CGIF01 (route)	route	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 3 runs	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	Calescibacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	Chloroherpeton (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	DATEUG01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	DYLA01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	G963677705 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	GCA-2728135 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	GCA-2728135 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	JAAYUH01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JABXJZ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JAGGZP01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JAHDFB01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JAHISY01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JAHRAO01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JAJYKS01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JALHVH01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JAQVET01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	JBBILO01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JBBILO01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JBBTUQ01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	JBFFZF01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Lentzea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Leucobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Microbacterium (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Microcoleus-Tychonema (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Microcystis (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	Niallia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Nocardioides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Nostoc (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	Ozemobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Paenibacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Paracoccus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Pelomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Pelosinus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	Phytoplasma (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Pir4 lineage (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Pseudoxanthomonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	RUG11867 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	RUG11867 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Roseateles (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	SIG200 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Sandaracinobacteroides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Sphingomonas (route)	route	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T4	T2 held_out	D. epigaea S1	Sphingopyxis (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Sphingorhabdus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Streptomyces (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	TMED8 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Treponema (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	UBA729 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	UMGS2070 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	Vitreimonas (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	WRMH01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	novel (SSU)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	D. epigaea S1	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	R. irregularis A2	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T4	T2 held_out	Rhizophagus sp. LPA8	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Mycoavidus	mapped	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	known endosymbiont clade	resident	known endosymbiont clade, present in 4 runs	no	yes
+T5	all runs	AD073 wild type	Pseudomonas	mapped	kit-contaminant genus	absent	all 1 informative runs absent	kit-contaminant genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Pseudomonas	mapped	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	kit-contaminant genus	contaminant	kit-contaminant genus without both E1 and E2	no	yes
+T5	all runs	AD073 wild type	01-FULL-45-10b (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	2-01-FULL-38-21 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Aliineobacillus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Aliineobacillus (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Burkholderia-Caballeronia-Paraburkholderia (route)	route	kit-contaminant genus	absent	all 1 informative runs absent	kit-contaminant genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 wild type	CG2-30-60-27 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	CGIF01 (route)	route	known endosymbiont clade	unresolved	signal, but no rule above applies	known endosymbiont clade	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Citrobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Cronobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	DRYD01 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	E44-bin32 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Edwardsiella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Edwardsiella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Enterobacter--other+Klebsiella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Enterobacter--other+Klebsiella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Escherichia-Shigella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Escherichia-Shigella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Fusicatenibacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Fusicatenibacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	G963667145 (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Hepatoplasma (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 wild type	Klebsiella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Klebsiella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Kosakonia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Kosakonia (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Leclercia-Silvania-Enterobacter (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Leclercia-Silvania-Enterobacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 cured	Levinea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Mycoavidus (route)	route	known endosymbiont clade	absent	all 1 informative runs absent	known endosymbiont clade	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 wild type	Pantoea (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Pantoea (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Pelagilacustribacter (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Ruminococcoides (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Salmonella (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	Salmonella (route)	route	other known genus	unresolved	signal, but no rule above applies	other known genus	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	Serratia (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 wild type	Staphylococcus (route)	route	other known genus	absent	all 1 informative runs absent	other known genus	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 wild type	novel (SSU)	route	novel	absent	all 1 informative runs absent	novel	absent	all 1 informative runs absent	no	yes
+T5	all runs	AD073 cured	novel (SSU)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
+T5	all runs	AD073 wild type	novel (SingleM)	route	novel	unresolved	signal, but no rule above applies	novel	unresolved	signal, but no rule above applies	no	yes
