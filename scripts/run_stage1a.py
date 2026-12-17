@@ -14,6 +14,11 @@ the pieces are cut exactly as Phase 0 cuts them. Two things differ, both on purp
   step 1, so the FASTA is written here, with Phase 0's reader (`assign_reads.records`) and Phase 0's rule for
   a read's name (`run_stage0a_m.first_word`). SSUplex's own summary still has to account for every read.
 
+**Threads.** `--threads` reaches SSUplex and VSEARCH, which both take it, and nothing else: `fastq-dump`
+takes no thread count, and writing the FASTA is one Python loop over the reads. So more threads shorten the
+SSUplex step alone. Each run prints how long its fetch, FASTA, SSUplex and placement took, and the last line
+sums them by step, which says whether more threads would help before anyone changes anything.
+
 **Disk.** A run's reads and FASTA go as soon as its pieces are written, as section 3 says, so one run's reads
 are on disk at a time; the largest run here is about 20 million spots. What stays is small: the pieces, the
 SSUplex summary and the host-check row. `--keep-reads` keeps them, which is what stage 1b will want for the
@@ -98,22 +103,28 @@ def pieces_of(run, want, args, p0):
         return json.loads(summary.read_text())
     reads = args.work / "reads"
     reads.mkdir(parents=True, exist_ok=True)
+    t_fetch = time.time()
     info, fetched = p0.T.fetch(run, reads, p0.T.SPOTS[want["platform"]], args)
     rdir = args.work / "pieces" / f"{run}.work"
     shutil.rmtree(rdir, ignore_errors=True)
     rdir.mkdir(parents=True)
     per_origin, total, parts = {}, 0, []
+    spent = {"fetch": time.time() - t_fetch, "fasta": 0.0, "ssuplex": 0.0}
     try:
         for name in info["files"]:
             stem = name.split(".")[0]
             fa = rdir / f"{stem}.fasta"
+            t0 = time.time()
             n = write_fasta(reads / run / name, fa, p0)
+            spent["fasta"] += time.time() - t0
             total += n
             cmd = [str(x) for x in p0.M.ssuplex_cmd(fa, rdir / stem, args, args.db_manifest)]
+            t0 = time.time()
             with open(rdir / f"{stem}.ssuplex.log", "w") as log:
                 log.write("$ " + " ".join(cmd) + "\n")
                 log.flush()
                 r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+            spent["ssuplex"] += time.time() - t0
             if r.returncode != 0:
                 raise RuntimeError(f"{run}: SSUplex failed on {name} (exit {r.returncode}); "
                                    f"see {rdir / (stem + '.ssuplex.log')}")
@@ -129,7 +140,9 @@ def pieces_of(run, want, args, p0):
         tmp.write_text("".join(parts))
         os.replace(tmp, out)
         H.write_atomic(summary, json.dumps({"run": run, "reads": total, "per_origin": per_origin,
-                                            "fetched_now": fetched}, indent=1) + "\n")
+                                            "fetched_now": fetched,
+                                            "seconds": {k: round(v, 1) for k, v in spent.items()}},
+                                           indent=1) + "\n")
     finally:
         shutil.rmtree(rdir, ignore_errors=True)
         if not args.keep_reads:
@@ -172,15 +185,20 @@ def main(argv=None):
                                   threads=a.threads)
     (a.work / "host").mkdir(exist_ok=True)
 
-    rows, t0 = [], time.time()
+    rows, clock, t0 = [], {}, time.time()
     for i, w in enumerate(want, 1):
         run, t1 = w["run"], time.time()
         s = pieces_of(run, w, a, p0)
+        t_place = time.time()
         row = H.check_run(run, a.work / "pieces" / f"{run}.fasta", place)
-        rows.append(row)
+        t = dict(s.get("seconds") or {}, place=round(time.time() - t_place, 1))
         print(f"[{i}/{len(want)}] {run}: {row['verdict']} (a {row['amf']}, f {row['fungal']}, e "
               f"{row['placed']}; {s['per_origin'].get(PIECES, 0):,} eukaryotic pieces of {s['reads']:,} "
-              f"reads) {time.time() - t1:.0f}s", flush=True)
+              f"reads) {time.time() - t1:.0f}s total: "
+              + ", ".join(f"{k} {v:.0f}s" for k, v in t.items() if v), flush=True)
+        rows.append(row)
+        for k, v in t.items():
+            clock[k] = clock.get(k, 0.0) + v
 
     rows.sort(key=lambda r: r["run"])
     if a.only:
@@ -197,6 +215,9 @@ def main(argv=None):
                             [str(a.silva), str(a.taxonomy), str(a.survey / EXPECTED)]))
     verdicts = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("pass", "fail", "unchecked")}
     print(f"\n{len(rows)} runs in {(time.time() - t0) / 60:.0f} min: {verdicts}\n"
+          f"time by step, over the runs done now: "
+          + ", ".join(f"{k} {v / 60:.0f} min" for k, v in sorted(clock.items(), key=lambda x: -x[1]) if v)
+          + f"\n"
           f"-> {a.out / 'host_check.tsv'} and {a.out / 'HOST_CHECK.md'} (its last line says whether "
           f"stage 1a passes)")
     return rows
