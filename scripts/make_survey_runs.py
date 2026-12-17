@@ -21,6 +21,12 @@ Groups, in this order (PROTOCOL.md 2.1):
   RNA-Seq                        and any run that would be shotgun DNA, HiFi or RNA
                                  on short reads but whose SRA LibrarySelection is PCR
                                  or RT-PCR and that holds 100 Mbp or less
+  not AMF material               the sample is not the fungus: a bacterial culture    no
+                                 filed under an AMF name (survey/regroup.tsv)
+
+survey/regroup.tsv moves named runs, BioSamples or BioProjects to another group, each with its source: the
+SRA labels of a few runs do not say what the run holds, and stage 1c read their records and papers
+(survey/DECISIONS.md). It is read before every other rule.
 
 For each run in the survey:
   phase0_tests, phase0_route  the Phase 0 tests that processed it with the full index, and their route
@@ -40,7 +46,7 @@ Writes survey/runs.tsv (every screen run: the survey's runs in order, then the r
 Nothing else is read or written. Needs only Python.
 
 Usage:
-  python scripts/make_survey_runs.py [--phase0 phase0] [--out survey]
+  python scripts/make_survey_runs.py [--phase0 phase0] [--survey survey] [--out survey]
 """
 
 import argparse
@@ -53,7 +59,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-__version__ = "0.2"
+__version__ = "0.3"
 
 SHORT_SPOTS = 20_000_000   # Phase 0 entry 5
 HIFI_READS = 1_000_000     # Phase 0 entry 9
@@ -75,6 +81,7 @@ GROUPS = [  # group, in the survey, why (PROTOCOL.md 2.1)
     ("RNA, not short reads", False, "neither short reads nor HiFi"),
     ("amplicon", False, "the caller never runs on amplicons (Phase 0 entry 13)"),
     ("amplicon filed as WGS or RNA-Seq", False, "amplicons filed as WGS or RNA-Seq (PROTOCOL.md 2.1)"),
+    ("not AMF material", False, "the sample is not the fungus (PROTOCOL.md 2.1, stage 1c)"),
 ]
 GROUP_INFO = {g: (inside, why) for g, inside, why in GROUPS}
 WANTED_ROUTE = {"shotgun DNA, short reads": "ssu+singlem", "HiFi": "none", "RNA, short reads": "ssu"}
@@ -92,9 +99,13 @@ def acc_key(acc):
     return (m.group(1), int(m.group(2)), "") if m else (acc, 0, acc)
 
 
-def group_of(r):
+def group_of(r, regroup=None):
     """(group, why) of one inventory row (runs_tagged.tsv columns plus library_name, selection and bases);
-    stops on a row that fits no group."""
+    stops on a row that fits no group. regroup is {accession: (group, source)} from survey/regroup.tsv, by
+    run, BioSample or BioProject, and comes before every other rule."""
+    for acc in (r["run"], r["biosample"], r["bioproject"]):
+        if regroup and acc in regroup:
+            return regroup[acc]
     if r["bioproject"] in AMPLICON_AS_WGS:
         return "amplicon filed as WGS or RNA-Seq", AMPLICON_AS_WGS[r["bioproject"]]
     g = base_group(r)
@@ -156,11 +167,28 @@ def phase0_runs(phase0):
     return out
 
 
-def build(phase0):
+def read_regroup(survey):
+    """{accession: (group, source)} from survey/regroup.tsv; stops on an unknown group or a missing source.
+    A folder without the file regroups nothing, which is what the synthetic tests use."""
+    out = {}
+    if not (survey / "regroup.tsv").exists():
+        return out
+    for r in read_tsv(survey / "regroup.tsv"):
+        if r["group"] not in GROUP_INFO:
+            raise ValueError(f"regroup.tsv: unknown group {r['group']!r} for {r['accession']}")
+        if not r["source"].strip():
+            raise ValueError(f"regroup.tsv: {r['accession']} has no source")
+        out[r["accession"]] = (r["group"], r["source"])
+    return out
+
+
+def build(phase0, survey):
     """The survey's runs table: a list of dicts with COLS, in the order of PROTOCOL.md section 6."""
     inv = phase0 / "inventory"
     tables = run_tables(inv)
     done = phase0_runs(phase0)
+    regroup = read_regroup(survey)
+    used = set()
     rows = []
     for r in read_tsv(inv / "runs_tagged.tsv"):
         if r["role"] != "screen":
@@ -171,7 +199,8 @@ def build(phase0):
         st = tables[run]
         r = dict(r, library_name=st.get("Library Name", ""), selection=st.get("LibrarySelection", ""),
                  bases=st["Bases"])
-        g, why = group_of(r)
+        g, why = group_of(r, regroup)
+        used.update({r["run"], r["biosample"], r["bioproject"]} & set(regroup))
         inside = GROUP_INFO[g][0]
         bases, length = int(st["Bases"]), float(st["AvgSpotLen"])
         if bases <= 0 or length <= 0:
@@ -209,6 +238,8 @@ def build(phase0):
             row["fetch_bases"] = round(bases * n / spots)
             row["fetch_bytes"] = round(nbytes * n / spots)
         rows.append(row)
+    if set(regroup) - used:
+        raise ValueError(f"regroup.tsv: no screen run matches {sorted(set(regroup) - used)}")
     return order(rows)
 
 
@@ -237,6 +268,12 @@ def order(rows):
     return survey + rest
 
 
+def regroup_sources(rows):
+    """(group, source) of the rows whose group came from survey/regroup.tsv: their why is not a group's own."""
+    own = {why for _, _, why in GROUPS} | {AMPLICON_RULE} | set(AMPLICON_AS_WGS.values())
+    return {(r["group"], r["why"]) for r in rows if r["why"] not in own}
+
+
 def summary(rows, phase0, inputs):
     """RUNS.md."""
     def gbp(x):
@@ -263,6 +300,10 @@ def summary(rows, phase0, inputs):
     why = Counter(r["why"] for r in rows if r["group"] == "amplicon filed as WGS or RNA-Seq")
     lines += ["", "Amplicons filed as WGS or RNA-Seq, by reason:", ""]
     lines += [f"- {n:,}: {w}" for w, n in sorted(why.items(), key=lambda x: -x[1])]
+    hand = Counter((r["group"], r["why"]) for r in rows if r["why"] in {s for _, s in regroup_sources(rows)})
+    if hand:
+        lines += ["", "Moved to another group by `survey/regroup.tsv` (stage 1c):", ""]
+        lines += [f"- {n:,} to **{g}**: {w}" for (g, w), n in sorted(hand.items(), key=lambda x: -x[1])]
     lines += ["", "## Phase 0's outputs and what to fetch", "",
               "| Group | Runs | Reused in full | Mapped only in Phase 0 | To fetch | Gbp to fetch | TB as SRA stores it |",
               "|---|---|---|---|---|---|---|"]
@@ -314,9 +355,10 @@ def main(argv=None):
     here = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--phase0", type=Path, default=here / "phase0", help="Phase 0's repository (the submodule)")
+    ap.add_argument("--survey", type=Path, default=here / "survey", help="folder with the hand table regroup.tsv")
     ap.add_argument("--out", type=Path, default=here / "survey", help="folder for runs.tsv and RUNS.md")
     a = ap.parse_args(argv)
-    rows = build(a.phase0)
+    rows = build(a.phase0, a.survey)
     names = [f"inventory/{x}" for x in ("runs_tagged.tsv", "SraRunTable_A.csv", "SraRunTable_B.csv",
                                          "SraRunTable_C.csv")] + [f"{t}/runs.tsv" for t in PHASE0_TESTS]
     inputs = [(n, md5(a.phase0 / n)) for n in names]

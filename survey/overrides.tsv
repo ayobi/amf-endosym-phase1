@@ -1,8 +1,12 @@
 accession	field	value	reason
 PRJNA1279835	isolate	DAOM197198	the strain field names the isolate (DAOM197198); the isolate field holds the treatment ("peptide treated", "mock treated")
 PRJEB52540	isolate	{sample_prefix}	the isolate is the sample name before its first underscore ("Sc2a_Con_rep1" is Sc2a; the project also holds C2, Sc2, Sc2d, Sc2e, X35, X36 and X39)
-PRJEB39188	isolate	Sc2	Phase 0 controls.tsv (RIRR_DDRAD_PANEL note, 2026-11-20): "RNA-seq of Sc2 single spore lines"
-PRJEB39188	line	{biosample}	the records do not name the lines, so each of the 6 BioSamples is a line
+PRJEB39188	isolate	Sc2	ENA project record PRJEB39188: "RNA-sequencing on the R. irregularis dikaryon strain Sc2 and five of its single spore lines"; its 6 BioSamples are Sc2 and Sc2a to Sc2e, and the SRA run tables carry only the BioSample accessions, so the lines are set per BioSample below (stage 1c)
+SAMEA7035194	line	a	ENA sample record: BioSample SAMEA7035194 of PRJEB39188 is Sc2a, the a line of Sc2 (stage 1c)
+SAMEA7035195	line	b	ENA sample record: BioSample SAMEA7035195 of PRJEB39188 is Sc2b (stage 1c)
+SAMEA7035196	line	c	ENA sample record: BioSample SAMEA7035196 of PRJEB39188 is Sc2c (stage 1c)
+SAMEA7035197	line	d	ENA sample record: BioSample SAMEA7035197 of PRJEB39188 is Sc2d (stage 1c)
+SAMEA7035198	line	e	ENA sample record: BioSample SAMEA7035198 of PRJEB39188 is Sc2e (stage 1c)
 PRJNA357003	isolate	none	the isolate field says "multiple set 1" to "multiple set 4": pooled isolates, not one
 PRJNA268659	isolate	none	the isolate field says "multiple": pooled isolates, not one
 PRJNA274445	lab	LRSV Toulouse	GEO sample GSM1600623: contact Christophe Roux, Plant Science Laboratory, joint unit University of Toulouse/CNRS 5546 (LRSV)

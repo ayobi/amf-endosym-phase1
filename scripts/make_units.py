@@ -8,6 +8,10 @@ submodule phase0/, Phase 0's run lists (t1/, t2/, t3/ runs.tsv), and three hand-
   survey/overrides.tsv  corrections by BioProject, BioSample or run (fields isolate, line, lab or prep), with a
                         reason; a line value may be {sample_prefix} (the sample name before its first
                         underscore) or {biosample} (the BioSample accession)
+  survey/lines.tsv      a name that is a line of another isolate, within a genus, with a source: the name is
+                        replaced by that isolate and line (Sc2a -> isolate Sc2, line a), so the two share an
+                        isolate for E5 but stay separate units and get their own calls
+  survey/isolates.tsv   isolates that stage 1c confirmed are one culture shared between labs, with a source
 
 Rules (PROTOCOL.md 2.2):
   Phase 0's runs   keep Phase 0's unit, isolate grouping, lab and RNA prep. Phase 0's units that are not one
@@ -19,7 +23,7 @@ Rules (PROTOCOL.md 2.2):
                    "peptide treated") means no isolate. Names match after removing spaces, hyphens,
                    underscores, dots and case, within one genus only, and through survey/synonyms.tsv and the
                    "A=B" form of NCBI organism names.
-  line             an override; else B+ or B- from the inventory's pair_hint; else none.
+  line             an override; else B+ or B- from the inventory's pair_hint; else survey/lines.tsv; else none.
   no isolate       the run's BioSample is its unit, and its isolate is "none" (not a fungal isolate for E5).
   lab              Phase 0's for its runs; else an override; else survey/labs.tsv; else the SRA center name.
                    GEO submissions get "GEO <BioProject>" and a flag, until their lab is looked up.
@@ -45,7 +49,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-__version__ = "0.1"
+__version__ = "0.2"
 
 # Phase 0's units of inventory runs: genus, isolate, line, and whether survey runs may join them
 PHASE0_UNITS = {
@@ -196,6 +200,18 @@ def build(phase0, survey):
         return syn.setdefault(genus, Synonyms({k for g, k in preferred if g == genus}))
     for r in read_tsv(survey / "synonyms.tsv"):
         syn_of(r["genus"]).join(key(r["same_as"]), key(r["name"]))
+    sub = {}  # (genus, key of the name) -> (isolate, line, source), from lines.tsv
+    for r in read_tsv(survey / "lines.tsv"):
+        if not r["source"].strip():
+            raise ValueError(f"lines.tsv: {r['name']} has no source")
+        if not r["line"].strip():
+            raise ValueError(f"lines.tsv: {r['name']} has no line")
+        sub[(r["genus"], key(r["name"]))] = (r["isolate"], r["line"], r["source"])
+    shared = {}  # (genus, key of the isolate) -> source, from isolates.tsv
+    for r in read_tsv(survey / "isolates.tsv"):
+        if not r["source"].strip():
+            raise ValueError(f"isolates.tsv: {r['isolate']} has no source")
+        shared[(r["genus"], key(r["isolate"]))] = r["source"]
 
     rows = []
     for r in runs:
@@ -239,6 +255,11 @@ def build(phase0, survey):
         else:
             raw, src = strain_part(organism), "organism name"
         name, same = clean_isolate(raw, organism)
+        sub_line = ""
+        if name and (genus, key(name)) in sub:
+            parent, sub_line, why = sub[(genus, key(name))]
+            src += f"; {name} is the {sub_line} line of {parent} (lines.tsv: {why})"
+            name = parent
         named_as = [x.strip() for x in strain_part(organism).split("=") if x.strip()]
         if name and len(named_as) > 1 and key(name) in {key(x) for x in named_as}:
             same = same + named_as  # the organism's 'A=B' name joins the isolate's other names
@@ -258,7 +279,7 @@ def build(phase0, survey):
         else:
             hints = [h.strip().lower() for h in (inv[run]["pair_hint"] if run in inv else "").split(";") if h.strip()]
             lines = {PAIR_LINE[h] for h in hints if h in PAIR_LINE}
-            line = lines.pop() if len(lines) == 1 else ""
+            line = lines.pop() if len(lines) == 1 else sub_line
         row.update(genus=genus, line=line)
         # lab
         center = t["Center Name"]
@@ -323,15 +344,17 @@ def build(phase0, survey):
             genus, shown = row["isolate"].split(" ", 1)
             named[(genus, key(shown))] = row["isolate"]
     for row in rows:
+        if row["isolate"] == "none":
+            continue
+        genus, shown = row["isolate"].split(" ", 1)
         if len(labs_of.get(row["isolate"], ())) > 1:
-            row["flags"].append("isolate seen in more than one lab: check that it is one isolate")
-        if row["isolate"] != "none":
-            genus, shown = row["isolate"].split(" ", 1)
-            k = key(shown)
-            base = named.get((genus, k[:-1])) if k[-1:].isalpha() and len(k) > 2 else None
-            if base:
-                row["flags"].append(f"named as {base} plus one letter: may be a line of it, or the same isolate; "
-                                    "no source says so, so they are kept apart")
+            row["flags"].append("one isolate shared between labs (isolates.tsv)" if (genus, key(shown)) in shared
+                                else "isolate seen in more than one lab: check that it is one isolate")
+        k = key(shown)
+        base = named.get((genus, k[:-1])) if k[-1:].isalpha() and len(k) > 2 else None
+        if base:
+            row["flags"].append(f"named as {base} plus one letter: may be a line of it, or the same isolate; "
+                                "no source says so, so they are kept apart")
     # checks
     unit_key = {}
     for row in rows:
@@ -396,11 +419,18 @@ def summary(rows):
     for r in rows:
         for f in filter(None, r["flags"].split(" | ")):
             flags[f][r["bioproject"] or "(no BioProject)"].append(r["run"])
-    lines += ["", "## To decide or check before the lock (stage 1c)", ""]
-    for f in sorted(flags, key=lambda f: (f.startswith("no isolate"), f)):
-        projects = flags[f]
-        n = sum(len(v) for v in projects.values())
-        lines.append(f"- **{f}**: {n} runs in " + ", ".join(f"{p} ({len(v)})" for p, v in sorted(projects.items())))
+    open_flags = [f for f in flags if "check" in f or "not looked up" in f]
+    for head, which in (("## Settled in stage 1c", [f for f in flags if f not in open_flags]),
+                        ("## Still to decide or check before the lock", open_flags)):
+        lines += ["", head, ""]
+        if not which:
+            lines.append("Nothing.")
+        for f in sorted(which, key=lambda f: (f.startswith("no isolate"), f)):
+            projects = flags[f]
+            n = sum(len(v) for v in projects.values())
+            lines.append(f"- **{f}**: {n} runs in "
+                         + ", ".join(f"{p} ({len(v)})" for p, v in sorted(projects.items())))
+    lines += ["", "The sources of every decision are in `survey/DECISIONS.md` and in the hand tables themselves."]
     return "\n".join(lines) + "\n"
 
 

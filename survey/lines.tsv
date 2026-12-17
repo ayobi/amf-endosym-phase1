@@ -1,0 +1,7 @@
+genus	name	isolate	line	source
+Rhizophagus	Sc2a	Sc2	a	ENA project record PRJEB39188 (University of Lausanne), its own description: "RNA-sequencing on the R. irregularis dikaryon strain Sc2 and five of its single spore lines (SSLs). These single spore lines were produced from the culturing of a unique spore of the parental strain (Sc2)." Its six BioSamples are Sc2 and Sc2a to Sc2e. Checked on ENA 2026-12-16 (stage 1c)
+Rhizophagus	Sc2b	Sc2	b	Same record, PRJEB39188 (stage 1c)
+Rhizophagus	Sc2c	Sc2	c	Same record, PRJEB39188 (stage 1c)
+Rhizophagus	Sc2d	Sc2	d	Same record, PRJEB39188 (stage 1c)
+Rhizophagus	Sc2e	Sc2	e	Same record, PRJEB39188 (stage 1c)
+Rhizophagus	DAOM197198w	DAOM 197198	w	Lin et al. 2014, PLoS Genetics 10(1):e1004078, doi:10.1371/journal.pgen.1004078: they sequenced single nuclei of "an R. irregularis line isolated from the reference strain DAOM197198 (designated DAOM197198w)". The line is kept at Wageningen; PRJNA389248's BioSamples give its strain as DAOM197198w (stage 1c)

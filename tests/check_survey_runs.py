@@ -1,4 +1,4 @@
-"""Check scripts/make_survey_runs.py v0.2 (PROTOCOL.md sections 2.1, 2.5, 3 and 6).
+"""Check scripts/make_survey_runs.py v0.3 (PROTOCOL.md sections 2.1, 2.5, 3 and 6).
 
 Part 1, synthetic inventory. Every group rule: shotgun DNA on short reads (WGS, Hi-C, a DNA metagenome with no
 BioProject); HiFi from a Revio and from "HiFi" in a library name; a Sequel II run and a Nanopore run not stated
@@ -13,8 +13,9 @@ a run that Phase 0 had as another kind, a Phase 0 route the survey does not use,
 missing from the run tables, a missing Phase 0 run list.
 
 Part 2, Phase 0's real inventory (phase0/, the submodule, if present): the group counts are those of
-PROTOCOL.md's table in 2.1, 735 runs are in the survey, 145 reuse Phase 0's outputs in full and the 10 that
-Phase 0 mapped only are T1's JGI metatranscriptomes; 76 runs fall to the amplicon rule; the committed
+PROTOCOL.md's table in 2.1, 704 runs are in the survey, 143 reuse Phase 0's outputs in full and the 10 that
+Phase 0 mapped only are T1's JGI metatranscriptomes; 76 runs fall to the amplicon rule and survey/regroup.tsv
+takes out 31 more; the committed
 survey/runs.tsv is what the script makes now.
 
 Needs only Python.
@@ -128,9 +129,11 @@ def write_phase0(d, cases=CASES, phase0=PHASE0, drop_from_tables=()):
                                 "route": route})
 
 
-def make(d, out):
+def make(d, out, survey=None):
+    """Run the script. survey is the folder of hand tables; by default the output folder, which has none."""
+    out.mkdir(parents=True, exist_ok=True)
     with contextlib.redirect_stdout(io.StringIO()):
-        return S.main(["--phase0", str(d), "--out", str(out)])
+        return S.main(["--phase0", str(d), "--survey", str(survey or out), "--out", str(out)])
 
 
 def refused(name, expect, **kw):
@@ -149,7 +152,7 @@ def refused(name, expect, **kw):
 
 # ===================================================================== part 1 ===
 
-check(S.__version__ == "0.2", "make_survey_runs.py is v0.2")
+check(S.__version__ == "0.3", "make_survey_runs.py is v0.3")
 check(S.AMPLICON_SELECTIONS == {"PCR", "RT-PCR"} and S.AMPLICON_MAX_BASES == 100_000_000, "the amplicon rule (2.1)")
 check([g for g, inside, _ in S.GROUPS if inside] == ["shotgun DNA, short reads", "HiFi", "RNA, short reads"],
       "the survey's groups are shotgun DNA, HiFi and RNA on short reads (2.1)")
@@ -242,6 +245,47 @@ try:
 finally:
     shutil.rmtree(t, ignore_errors=True)
 
+# regroup.tsv: a hand table moves named runs, BioSamples and BioProjects, and every line must be used
+t = Path(tempfile.mkdtemp())
+try:
+    write_phase0(t / "p0")
+    hand = t / "hand"
+    hand.mkdir()
+    (hand / "regroup.tsv").write_text(
+        "accession\tgroup\tsource\n"
+        "SRR10\tnot AMF material\tits paper says the sample is a bacterial culture\n"
+        f"{by['SRR31']['biosample']}\tsingle nucleus or WGA\tthe project record says the DNA was amplified\n"
+        "PRJNA7\tamplicon\tthe project record says every library is an amplicon\n")
+    rows2 = make(t / "p0", t / "out", survey=hand)
+    by2 = {r["run"]: r for r in rows2}
+    check(by2["SRR10"]["group"] == "not AMF material" and by2["SRR10"]["in_survey"] == "no",
+          "regroup.tsv moves a run by its accession, and it leaves the survey")
+    check("bacterial culture" in by2["SRR10"]["why"], "the run's why is regroup.tsv's source")
+    check(by2["SRR31"]["group"] == "single nucleus or WGA", "regroup.tsv moves a run by its BioSample")
+    check(by2["SRR30"]["group"] == "amplicon" and by2["SRR31"]["group"] == "single nucleus or WGA",
+          "a BioSample line beats the BioProject line for that run, and the project line moves the rest")
+    check(by2["SRR9"]["group"] == "shotgun DNA, short reads", "a run no line names is untouched")
+finally:
+    shutil.rmtree(t, ignore_errors=True)
+
+for name, line, expect in (
+        ("an unknown group", "SRR10\tfungal material\tbecause", "unknown group"),
+        ("no source", "SRR10\tamplicon\t", "has no source"),
+        ("an accession no screen run has", "SRR999999\tamplicon\tbecause", "no screen run matches")):
+    t = Path(tempfile.mkdtemp())
+    try:
+        write_phase0(t / "p0")
+        hand = t / "hand"
+        hand.mkdir()
+        (hand / "regroup.tsv").write_text("accession\tgroup\tsource\n" + line + "\n")
+        try:
+            make(t / "p0", t / "out", survey=hand)
+            fails.append(f"refusal, regroup.tsv with {name}: the script went on")
+        except ValueError as e:
+            check(expect in str(e), f"refusal, regroup.tsv with {name}: message {e!r} does not say {expect!r}")
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
 # ===================================================================== part 2 ===
 
 phase0 = root / "phase0"
@@ -249,14 +293,15 @@ real = (phase0 / "inventory" / "runs_tagged.tsv").exists()
 if real:
     tmp = Path(tempfile.mkdtemp())
     try:
-        rows = make(phase0, tmp)
+        rows = make(phase0, tmp, survey=root / "survey")
         n = Counter(r["group"] for r in rows)
         protocol = {"shotgun DNA, short reads": "Shotgun DNA, short reads", "HiFi": "HiFi long reads",
                     "RNA, short reads": "RNA, short reads", "RAD": "RAD",
                     "long reads not stated as HiFi": "Long reads not stated as HiFi",
                     "single nucleus or WGA": "Single nucleus", "small RNA": "Small RNA",
                     "RNA, not short reads": "RNA, not short reads", "amplicon": "Amplicons |",
-                    "amplicon filed as WGS or RNA-Seq": "Amplicons filed as WGS or RNA-Seq"}
+                    "amplicon filed as WGS or RNA-Seq": "Amplicons filed as WGS or RNA-Seq",
+                    "not AMF material": "Not AMF material"}
         text = (root / "PROTOCOL.md").read_text()
         for g, label in protocol.items():
             m = re.search(r"^\| " + re.escape(label.rstrip(" |")) + r"[^|]*\| ([\d,]+) \|", text, re.M)
@@ -264,13 +309,19 @@ if real:
                   f"PROTOCOL.md 2.1 gives {g} as {m.group(1) if m else 'nothing'}; the inventory has {n[g]}")
         check(len(rows) == 4907 and sum(n.values()) == 4907, "the 4,907 screen runs")
         survey = [r for r in rows if r["in_survey"] == "yes"]
-        check(len(survey) == 735, "735 runs in the survey")
+        check(len(survey) == 704, "704 runs in the survey")
         check(sum(1 for r in rows if r["why"] == S.AMPLICON_RULE) == 76, "76 runs fall to the amplicon rule")
         reuse = Counter(r["reuse"] for r in survey)
-        check(reuse["full"] == 145 and reuse["mapping"] == 10, f"Phase 0's outputs: {dict(reuse)}")
+        check(reuse["full"] == 143 and reuse["mapping"] == 10, f"Phase 0's outputs: {dict(reuse)}")
         jgi = {f"SRR624969{i}" for i in (8, 9)} | {"SRR6249700", "SRR6249701"} | {f"SRR900209{i}" for i in range(4, 10)}
         check({r["run"] for r in survey if r["reuse"] == "mapping"} == jgi, "the mapped-only runs are T1's JGI runs")
-        check(sum(1 for r in survey if r["fetch_spots"]) == 590, "590 runs to fetch")
+        check(sum(1 for r in survey if r["fetch_spots"]) == 561, "561 runs to fetch")
+        hand = [r for r in rows if r["group"] == "not AMF material"]
+        check({r["run"] for r in hand} == {"SRR23819454", "SRR23819455", "SRR23819564", "SRR23819565"},
+              "the 4 runs out as not AMF material are PRJNA943439's two bacterial genomes")
+        wga = [r for r in rows if r["bioproject"] == "PRJEB11767"]
+        check(len(wga) == 29 and {r["group"] for r in wga} == {"single nucleus or WGA"},
+              "PRJEB11767's 29 runs are out as whole-genome amplified")
         committed = root / "survey" / "runs.tsv"
         if committed.exists():
             check(committed.read_bytes() == (tmp / "runs.tsv").read_bytes(),

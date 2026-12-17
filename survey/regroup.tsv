@@ -1,0 +1,6 @@
+accession	group	source
+PRJEB11767	single nucleus or WGA	ENA project record PRJEB11767 (University of Tartu), its own description: DNA from three spores per replicate, "subjected to whole genome amplification with the REPLI-g Mini kit (Qiagen)", then sequenced on a HiSeq2000. The 29 runs are filed as RNA-Seq but their library source is GENOMIC, so the inventory read them as RNA. Checked on ENA 2026-12-16 (stage 1c)
+SRR23819454	not AMF material	The run's library is named H2_PE400. Microbiome 12:83 (2024), doi:10.1186/s40168-024-01811-2, the paper of PRJNA943439, sequenced the genomes of two hyphosphere bacteria, Pseudomonas sp. H2 and Streptomyces sp. D1: this is a bacterial culture, not the fungus. Its BioSample carries the project's one organism name, Rhizophagus irregularis (stage 1c)
+SRR23819455	not AMF material	The Sequel run of the same Pseudomonas sp. H2 genome (library H2), one of the three PacBio runs stage 1c had to check. Nothing in the record or the paper says HiFi (stage 1c)
+SRR23819564	not AMF material	The run's library is named D1_PE400: the genome of Streptomyces sp. D1, the other bacterium of Microbiome 12:83 (2024). A bacterial culture, not the fungus (stage 1c)
+SRR23819565	not AMF material	The Sequel run of the same Streptomyces sp. D1 genome (library D1). Nothing in the record or the paper says HiFi (stage 1c)

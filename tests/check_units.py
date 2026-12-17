@@ -1,4 +1,4 @@
-"""Check scripts/make_units.py v0.1 (PROTOCOL.md 2.2 and 2.3).
+"""Check scripts/make_units.py v0.2 (PROTOCOL.md 2.2 and 2.3).
 
 Part 1, synthetic runs. Phase 0's runs keep their unit, lab and prep, and their isolates map one to one;
 survey runs join an open Phase 0 unit of the same isolate and line (by a synonym, the "A=B" form of an
@@ -99,9 +99,11 @@ OVERRIDES = [("PRJNA13", "isolate", "{sample_prefix}", "sample names"),
              ("PRJNA15", "isolate", "Sc2", "a note"), ("PRJNA15", "line", "{biosample}", "lines not named"),
              ("PRJNA16", "lab", "Somewhere lab", "a paper"), ("SRR18", "prep", "total RNA", "the paper says so"),
              ("SRR21", "line", "hyphosphere set (T3)", "a closed unit's line, to see that it stays closed")]
+LINES = [("Rhizophagus", "Sc2a", "Sc2", "a", "the project record calls it a single spore line of Sc2")]
+ISOLATES = [("Rhizophagus", "C2", "one isolate, sent from Lausanne to Ottawa")]
 
 
-def write(d, runs=RUNS, phase0=PHASE0, overrides=OVERRIDES, drop=()):
+def write(d, runs=RUNS, phase0=PHASE0, overrides=OVERRIDES, lines=LINES, isolates=ISOLATES, drop=()):
     p0, sv = d / "phase0", d / "survey"
     (p0 / "inventory").mkdir(parents=True)
     sv.mkdir()
@@ -133,6 +135,10 @@ def write(d, runs=RUNS, phase0=PHASE0, overrides=OVERRIDES, drop=()):
         [dict(zip(["genus", "name", "same_as", "source"], x)) for x in SYNONYMS])
     tsv(sv / "overrides.tsv", ["accession", "field", "value", "reason"],
         [dict(zip(["accession", "field", "value", "reason"], x)) for x in overrides])
+    tsv(sv / "lines.tsv", ["genus", "name", "isolate", "line", "source"],
+        [dict(zip(["genus", "name", "isolate", "line", "source"], x)) for x in lines])
+    tsv(sv / "isolates.tsv", ["genus", "isolate", "source"],
+        [dict(zip(["genus", "isolate", "source"], x)) for x in isolates])
 
 
 def make(d):
@@ -156,7 +162,7 @@ def refused(name, expect, **kw):
 
 # ===================================================================== part 1 ===
 
-check(U.__version__ == "0.1", "make_units.py is v0.1")
+check(U.__version__ == "0.2", "make_units.py is v0.2")
 check(U.key("DAOM-197198") == U.key("daom 197198") == "DAOM197198", "names match without spaces, hyphens or case")
 check(U.strain_part("Glomus sp. acp3") == "acp3" and U.strain_part("Rhizophagus cf. irregularis MUCL 46240")
       == "MUCL 46240" and U.strain_part("Rhizophagus irregularis") == "" and U.strain_part("fungus metagenome") == "",
@@ -198,8 +204,13 @@ try:
           "'soil fungi' is no isolate")
     check(by["SRR11"]["unit"] == "Glomus sp. acp3", "the strain part of 'Glomus sp. acp3'")
     check(by["SRR12"]["isolate"] == "Rhizophagus MUCL 46240", "the strain part of a cf. name")
-    check(by["SRR13"]["isolate"] == "Rhizophagus Sc2a" and by["SRR14"]["isolate"] == "Rhizophagus Sc2",
-          "isolate from {sample_prefix}")
+    check(by["SRR13"]["isolate"] == "Rhizophagus Sc2" and by["SRR14"]["isolate"] == "Rhizophagus Sc2",
+          "isolate from {sample_prefix}, then lines.tsv folds Sc2a into Sc2")
+    check(by["SRR13"]["line"] == "a" and by["SRR14"]["line"] == "",
+          "lines.tsv gives Sc2a the line a and leaves the parent without one")
+    check(by["SRR13"]["unit"] != by["SRR14"]["unit"],
+          "a line of an isolate keeps its own unit, so it is called on its own")
+    check("single spore line of Sc2" in by["SRR13"]["isolate_from"], "lines.tsv's source is recorded")
     check(by["SRR15"]["unit"] == "R. irregularis Sc2 SAMN15" and by["SRR15"]["line"] == "SAMN15",
           "line from {biosample}")
     check(by["SRR16"]["lab"] == "Somewhere lab" and by["SRR16"]["isolate"] == "Rhizophagus MUCL 43194",
@@ -214,10 +225,12 @@ try:
     check(by["SRR1"]["year"] == "1999" and by["SRR3"]["year"] == "" and by["SRR2"]["year"] == "2014",
           "years from Collection_Date")
     # flags
-    check("more than one lab" in by["SRR2"]["flags"] and "more than one lab" in by["SRR1"]["flags"],
-          "C2 is seen in two labs")
-    check("plus one letter" in by["SRR13"]["flags"] and "plus one letter" not in by["SRR14"]["flags"],
-          "Sc2a is flagged as perhaps a line of Sc2")
+    check("shared between labs" in by["SRR2"]["flags"] and "shared between labs" in by["SRR1"]["flags"],
+          "C2 is in two labs and isolates.tsv says it is one culture")
+    check("more than one lab" in by["SRR3"]["flags"] and "shared between labs" not in by["SRR3"]["flags"],
+          "DAOM 197198 is in two labs and no source says it is one, so it still asks for a check")
+    check("plus one letter" not in by["SRR13"]["flags"],
+          "Sc2a is not flagged as perhaps a line: lines.tsv settled it")
     # kinds
     check((by["SRR17"]["kind"], by["SRR17"]["platform"], by["SRR17"]["route"]) == ("DNA", "hifi", "none")
           and by["SRR2"]["route"] == "ssu" and by["SRR6"]["route"] == "ssu+singlem", "kind, platform and route")
@@ -226,7 +239,8 @@ try:
           tsv1.decode().split("\n")[0].split("\t") == U.COLS, "units.tsv columns")
     md = md1.decode()
     check("| Rhizophagus C2 | Lausanne, Ottawa |" in md, "UNITS.md: isolates in more than one lab")
-    check("## To decide or check before the lock (stage 1c)" in md and "GEO submission" in md, "UNITS.md: flags")
+    check("## Settled in stage 1c" in md and "## Still to decide or check before the lock" in md
+          and "GEO submission" in md, "UNITS.md: the settled and the open flags, in their own sections")
     make(tmp)
     check((tmp / "survey" / "units.tsv").read_bytes() == tsv1 and (tmp / "survey" / "UNITS.md").read_bytes() == md1,
           "a rerun gives the same files")
@@ -251,7 +265,7 @@ if real:
     try:
         sv = tmp / "survey"
         sv.mkdir()
-        for f in ("runs.tsv", "labs.tsv", "synonyms.tsv", "overrides.tsv"):
+        for f in ("runs.tsv", "labs.tsv", "synonyms.tsv", "overrides.tsv", "lines.tsv", "isolates.tsv"):
             shutil.copy(root / "survey" / f, sv / f)
         with contextlib.redirect_stdout(io.StringIO()):
             rows = U.main(["--phase0", str(root / "phase0"), "--survey", str(sv)])
@@ -262,7 +276,7 @@ if real:
             for r in csv.DictReader(open(root / "phase0" / t / "runs.tsv"), delimiter="\t"):
                 p0.setdefault(r["run"], r)
         mine = [r for r in rows if r["run"] in p0]
-        check(len(mine) == 155, f"Phase 0's 155 survey runs ({len(mine)})")
+        check(len(mine) == 153, f"Phase 0's 153 survey runs ({len(mine)}); 2 more are out as bacterial cultures")
         check(all(r["unit"] == p0[r["run"]]["unit"] and r["lab"] == p0[r["run"]]["lab"] for r in mine),
               "Phase 0's runs keep their units and labs")
         pairs = defaultdict(set)
