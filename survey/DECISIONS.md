@@ -91,7 +91,7 @@ be checked.
   "PacBio SMRT Sequel2 subreads were generated at GenomeScan B.V." and assembles them with Flye's
   `--pacbio-raw`. Subreads, not HiFi, so the run stays out under the rule as written.
 - **SRR23819455** and **SRR23819565** (PRJNA943439, libraries H2 and D1). Not AMF at all: the paper of that
-  project, Microbiome 12:83 (2024), sequenced the genomes of two hyphosphere bacteria, *Pseudomonas* sp. H2
+  project, Jin et al. 2024, Microbiome 12:83, sequenced the genomes of two hyphosphere bacteria, *Pseudomonas* sp. H2
   and *Streptomyces* sp. D1. Neither record nor paper says HiFi either.
 
 ## 6. PRJNA943439: two bacterial genomes filed under the fungus
