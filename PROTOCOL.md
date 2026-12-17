@@ -1,13 +1,14 @@
 # Phase 1 protocol: a survey of bacterial endosymbionts in public AMF sequencing data
 
-**Status:** DRAFT v0.7 (2026-12-17). Not locked. No survey reads have been fetched.
+**Status:** DRAFT v0.8 (2026-12-17). Not locked. No survey reads have been fetched.
+**Changes in v0.8:** the Phase 0 pin moves off 0d6a641: its deviations log now runs to entry 20, which came out of Phase 1's own stage 1c, so the submodule is pinned at Phase 0's head at the lock (e188a24 today) rather than at a commit that contradicts `survey/regroup.tsv`.
 **Changes in v0.7:** the calls half of stage 1b is done (section 7): the survey's caller is `scripts/survey_caller.py`, and `scripts/run_stage1b.py` rebuilds every one of entry 16's 679 calls with signal from the per-run levels and gets the same category, call and basis. Mutating the caller showed that stage 1b cannot see the change to E5 at all, because E5's lab part decided no call in Phase 0; 4.3 now says so, and the change is tested on made-up records in `tests/check_stage1b.py`. `run_stage1a.py` checks that fastq-dump, SSUplex and VSEARCH are on PATH before it starts, and no longer deletes a run's reads when a step fails: both after a run died at the SSUplex step half an hour into a fetch, and the deletion in a `finally` threw the 1.7 GB away.
 **Changes in v0.6:** the host check of section 5 is written, as `scripts/host_check.py` with `tests/check_host_check.py`; `scripts/run_stage1a.py` runs it end to end, fetching each run, cutting its pieces with SSUplex and deleting its reads; and the runs it scores are listed in `survey/expected_hosts.tsv` (133 of them, with the spot cap each one takes). Two points section 5 left open are settled in writing it: a fungal piece count includes the AMF pieces, which is how `a >= f / 10` was meant; and the check reports the commonest genus of any kind beside the commonest AMF genus, because for a run that fails the useful thing is what the sample actually is. Stage 1a also scores the two bacterial runs stage 1c found, which it expects to come out unchecked with few placed pieces.
 **Changes in v0.5:** stage 1c is done (section 7, `survey/DECISIONS.md`). Every item on `survey/UNITS.md`'s list is settled, with its source in a hand table. Checking them found 31 runs that are not what their SRA labels say: PRJEB11767's 29 are whole-genome amplified DNA filed as RNA-Seq, and 2 of PRJNA943439's are bacterial cultures filed under the fungus. With those out the survey has 704 runs in 74 units (2.1, 2.2). Sc2a to Sc2e are lines of Sc2 and DAOM197198w is a line of DAOM 197198 (`survey/lines.tsv`); five isolates are confirmed as one culture shared between labs (`survey/isolates.tsv`).
 **Changes in v0.4:** a rule for community amplicons filed as RNA-Seq or WGS takes 76 runs out (2.1), so 735 runs are in the survey (`scripts/make_survey_runs.py` v0.2). `survey/units.tsv` made by `scripts/make_units.py` v0.1, with the hand tables `survey/labs.tsv`, `survey/synonyms.tsv` and `survey/overrides.tsv`, checked with `tests/check_units.py` (2.2). 2.3 corrected to Phase 0's rule: a total RNA run can be informative for "absent".
 **Changes in v0.3:** `survey/runs.tsv` and `survey/RUNS.md` made by `scripts/make_survey_runs.py` v0.1, checked with `tests/check_survey_runs.py` (2.1, section 6). Sections 2.5, 3 and 8 corrected: T1 only mapped the 10 JGI metatranscriptomes, so the survey runs their route too, and 666 runs are to be fetched, not 656.
 **Changes in v0.2:** the six choices v0.1 left open are settled (section 14). One differs from v0.1's pick: the known clades skip E5's lab part (4.3).
-**Builds on:** Phase 0 (github.com/ayobi/amf-endosym-phase0), locked as `protocol-v1-lock.3` (Zenodo concept DOI 10.5281/zenodo.24406915), with its deviations log, entries 1 to 19, as of commit 0d6a641. Phase 0 tested the caller on known cases: K1, K2 and K3 passed, and T4 sent the survey to raw reads.
+**Builds on:** Phase 0 (github.com/ayobi/amf-endosym-phase0), locked as `protocol-v1-lock.3` (Zenodo concept DOI 10.5281/zenodo.24406915), with its deviations log, entries 1 to 20, as of commit e188a24 (entry 20 came out of Phase 1's stage 1c: two T3 hyphosphere runs are bacterial cultures, 2.1). Phase 0 tested the caller on known cases: K1, K2 and K3 passed, and T4 sent the survey to raw reads.
 **After locking:** as in Phase 0, any change goes in the deviations log (section 12), with the date and the reason, before the step it affects runs.
 
 Section 14 records the choices settled before the lock, and the options not taken.
@@ -173,7 +174,7 @@ Viruses (a later module; Phase 0, section 7). RAD runs (deferred, 2.4). Long rea
 - [x] Stage 1c: the unit tables committed (`survey/units.tsv` v0.2 made 2026-12-16), and `UNITS.md`'s list settled, 2026-12-16 (`survey/DECISIONS.md`)
 - [ ] Stage 1a passed; `survey/HOST_CHECK.md` committed (the script and its test are written, v0.6)
 - [ ] Stage 1b passed; its report committed
-- [ ] Phase 0 added as the git submodule `phase0/`, pinned at commit 0d6a641; its scripts, `env/*.lock.yml` and `references/DATABASES.md` used unchanged
+- [ ] Phase 0 added as the git submodule `phase0/`, pinned at Phase 0's head at the lock (e188a24 as of 2026-12-17; it will move again if the manuscript's figure script is committed there first); its scripts, `env/*.lock.yml` and `references/DATABASES.md` used unchanged
 - [ ] Tag and Zenodo release
 
 ## 12. Deviations log
@@ -200,7 +201,7 @@ Settled by Aaron O'Brien on 2026-12-01, taking the options recommended after v0.
 
 | # | Choice | Settled | Not taken |
 |---|---|---|---|
-| 1 | Where Phase 1 lives | A new repository, `amf-endosym-phase1`, with Phase 0 as the git submodule `phase0/`, pinned at commit 0d6a641. Phase 0 keeps its own lock and Zenodo record | A folder in Phase 0's repository |
+| 1 | Where Phase 1 lives | A new repository, `amf-endosym-phase1`, with Phase 0 as the git submodule `phase0/`, pinned at Phase 0's head at the lock. Phase 0 keeps its own lock and Zenodo record | A folder in Phase 0's repository |
 | 2 | RAD runs (2.4) | Deferred: not fetched, since no RAD run is known to come from a positive isolate | Fetched, with levels reported and no calls |
 | 3 | References (4.2) | Phase 0's, unchanged | Add GTDB's four MRE genomes, or more AMF hosts; t and m would be measured again |
 | 4 | E5 and the known clades (4.3) | Known clades skip E5's lab part; Phase 0's whole E5 reported side by side | Phase 0's whole E5 (v0.1's pick) |

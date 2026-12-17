@@ -7,7 +7,7 @@ Which public AMF isolates and lines carry bacterial endosymbionts, and which bac
 | Path | What it holds |
 |---|---|
 | `PROTOCOL.md` | The survey's protocol (draft) |
-| `phase0/` | Phase 0's repository, a git submodule pinned at commit 0d6a641: its scripts, inventory, references list and environments, used unchanged |
+| `phase0/` | Phase 0's repository, a git submodule pinned at Phase 0's head at the lock (e188a24 as of 2026-12-17): its scripts, inventory, references list and environments, used unchanged |
 | `scripts/make_survey_runs.py` | Sorts the 4,907 runs of Phase 0's inventory into the groups of `PROTOCOL.md` 2.1, and writes `survey/runs.tsv` and `survey/RUNS.md` |
 | `survey/runs.tsv` | Every run: its group, whether it is in the survey and why, the Phase 0 outputs it reuses, what to fetch, and its place in the order of `PROTOCOL.md` section 6 (704 of the 4,907 are in the survey) |
 | `survey/RUNS.md` | The counts: groups, reuse, what to fetch, and the order of the RNA BioProjects |
