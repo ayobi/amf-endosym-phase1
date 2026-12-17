@@ -2,7 +2,7 @@
 
 Which public AMF isolates and lines carry bacterial endosymbionts, and which bacterial signals are only contaminants? Phase 0 ([ayobi/amf-endosym-phase0](https://github.com/ayobi/amf-endosym-phase0)) tested the caller on known cases. This repository holds the survey that runs it on the public data.
 
-**Status:** protocol draft v0.5 (`PROTOCOL.md`), not locked. No survey reads have been fetched. Stage 1c (the units) is done; stages 1a (the host check) and 1b (the same numbers as Phase 0) are still to run.
+**Status:** protocol draft v0.6 (`PROTOCOL.md`), not locked. No survey reads have been fetched. Stage 1c (the units) is done. The host check is written and tested; stage 1a runs it on Phase 0's runs, and stage 1b (the same numbers as Phase 0) follows.
 
 | Path | What it holds |
 |---|---|
@@ -15,6 +15,8 @@ Which public AMF isolates and lines carry bacterial endosymbionts, and which bac
 | `survey/labs.tsv`, `survey/synonyms.tsv`, `survey/overrides.tsv` | The hand-made tables behind the units: SRA center names to labs, isolate names that are one isolate, and corrections by project, BioSample or run, each with its source or reason |
 | `survey/lines.tsv`, `survey/isolates.tsv`, `survey/regroup.tsv` | The hand-made tables from stage 1c: names that are a line of another isolate, isolates confirmed as one culture shared between labs, and runs whose SRA labels do not say what the run holds |
 | `survey/DECISIONS.md` | Stage 1c: every item on the units list, what was decided, the source, and what it changes |
+| `scripts/host_check.py` | The host identity check of `PROTOCOL.md` section 5: places a run's eukaryotic SSU pieces against SILVA and says pass, fail or unchecked |
+| `survey/expected_hosts.tsv` | The 133 runs stage 1a scores the check on, each with what is expected of it and why |
 | `survey/units.tsv` | Every survey run's unit, isolate, line, lab, year and RNA prep, with where each came from and what is still to check |
 | `survey/UNITS.md` | The units, the labs, isolates seen in more than one lab, and what stage 1c settled |
 | `tests/check_survey_runs.py` | Checks `make_survey_runs.py`, and that Phase 0's inventory gives the numbers in `PROTOCOL.md` 2.1. Needs only Python |
