@@ -49,6 +49,69 @@ __version__ = "0.1"
 # exact, and a rounded constant would reject the right numbers.
 T_PINNED, M_PINNED = 0.0009395525, 0.001403233296
 SUBDIRS = ("reads", "assign", "route", "split", "organelle", "sylph", "place")
+OUT_LEVELS, OUT_CALLS, OUT_MD = "levels.tsv", "calls.tsv", "SURVEY.md"
+# Phase 0's own columns, plus the three the survey adds so that a call changed by dropping E5's lab part
+# (4.3) is on the record next to Phase 0's own answer rather than only in a summary line.
+SURVEY_CALL_COLS = None          # filled from run_t1's at import, below
+
+
+SURVEY_CALL_COLS = list(T.CALL_COLS) + ["e5_changed", "phase0_call", "phase0_basis"]
+
+
+def write_outputs(out_dir, runs, levels, calls, meta, log=print):
+    """`survey/levels.tsv`, `survey/calls.tsv` and `survey/SURVEY.md`.
+
+    The columns and the formatting are Phase 0's (`run_t1.LEVEL_COLS`, `CALL_COLS`, `fmt`, `yn`), so a
+    survey levels table can be compared with Phase 0's row for row -- which is what stage 1b does. Three
+    columns are added to the calls, for 4.3's comparison with Phase 0's caller. Everything is written to
+    a .part first and moved into place, so a half-written table is never left behind.
+    """
+    def level_row(x):
+        v = {**x, "fungal_reads": x["fungal"], "informative": T.yn(x["informative"]),
+             "cross_talk": T.yn(x["cross_talk"]), "N": T.fmt(x["N"]), "fraction": T.fmt(x["fraction"]),
+             "sylph_ani": T.fmt(x["sylph_ani"], ".2f"), "spread": T.fmt(x["spread"], ".2f"),
+             "spread_cap": T.yn(x["spread_cap"])}
+        return "\t".join(str(v[c]) for c in T.LEVEL_COLS) + "\n"
+
+    def call_row(c):
+        return "\t".join(("yes" if c[k] else "no") if k in ("signal", "e1", "e2", "e5") else str(c[k])
+                          for k in SURVEY_CALL_COLS) + "\n"
+
+    out = {OUT_LEVELS: "\t".join(T.LEVEL_COLS) + "\n" + "".join(level_row(x) for x in levels),
+           OUT_CALLS: "\t".join(SURVEY_CALL_COLS) + "\n" + "".join(call_row(c) for c in calls)}
+
+    units = {r["unit"] for r in runs}
+    by_call = Counter(c["call"] for c in calls)
+    by_cat = Counter(c["category"] for c in calls)
+    changed = [c for c in calls if c["e5_changed"] == "yes"]
+    resident = [c for c in calls if c["call"] == "resident"]
+    md = ["# The survey", "",
+          f"Made by run_survey.py v{__version__} (call_lineages.py v{C.__version__}, "
+          f"survey_caller.py v{SC.__version__}) on {meta['made']}, with minimap2 {meta['minimap2']} and the "
+          f"full index (refs.fna md5 {meta['refs_md5']}).",
+          f"Rule: PROTOCOL.md 4.1, with the caller of 4.3. t = {meta['t']:.4g} and m = {meta['m']:.4g}, read "
+          "from Phase 0's `stage0a/fractions_entry10.tsv` and `stage0a/marker_share_entry10.tsv`.",
+          f"{len(runs)} runs in {len(units)} units, {meta['reused']} of them reusing Phase 0's per-run "
+          f"outputs (2.5); {len(levels)} level rows and {len(calls)} calls.", "",
+          "## Calls", "", "| Call | Units and lineages |", "| --- | --- |"]
+    md += [f"| {k} | {v} |" for k, v in sorted(by_call.items(), key=lambda kv: -kv[1])]
+    md += ["", "## Categories", "", "| Category | Calls |", "| --- | --- |"]
+    md += [f"| {k} | {v} |" for k, v in sorted(by_cat.items(), key=lambda kv: -kv[1])]
+    md += ["", "## Called resident", ""]
+    md += [f"- {c['unit']} - {c['lineage']} ({c['category']}): {c['basis']}" for c in resident] or ["None."]
+    md += ["", "## Where E5's lab part mattered (4.3)", ""]
+    md += [f"- {c['unit']} - {c['lineage']}: the survey calls it {c['call']} ({c['basis']}); Phase 0's caller "
+           f"would call it {c['phase0_call']} ({c['phase0_basis']})" for c in changed] or \
+          ["No call differs from Phase 0's caller."]
+    out[OUT_MD] = "\n".join(md) + "\n"
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, text in out.items():
+        part = out_dir / (name + ".part")
+        part.write_text(text)
+        part.replace(out_dir / name)
+        log(f"-> {out_dir / name}")
+    return out
 
 
 def read_sources(path):
@@ -312,6 +375,7 @@ def main(argv=None):
                     help="Phase 0's repository, which holds its committed outputs [REPO/phase0]")
     ap.add_argument("--refdir", default=None, help="[PHASE0_REPO/references]")
     ap.add_argument("--survey", type=Path, default=ROOT / "survey")
+    ap.add_argument("--out", type=Path, default=ROOT / "survey", help="where the tables go [REPO/survey]")
     ap.add_argument("--runs", nargs="*", default=None, help="only these runs")
     ap.add_argument("--dry-run", action="store_true", help="resolve and check, run no tool")
     ap.add_argument("--threads", type=int, default=8)
@@ -366,6 +430,9 @@ def main(argv=None):
     calls = survey_calls(levels, runs, joiner, data)
     changed = [c for c in calls if c["e5_changed"] == "yes"]
     print(f"{len(levels)} level rows, {len(calls)} calls, {len(changed)} where E5's lab part mattered")
+    meta = {"made": T.now(), "minimap2": ctx["minimap2"], "refs_md5": ctx["refs_md5"], "t": t, "m": m,
+            "reused": sum(1 for r in runs if r["run"] in sources)}
+    write_outputs(a.out, runs, levels, calls, meta)
     return levels, calls
 
 

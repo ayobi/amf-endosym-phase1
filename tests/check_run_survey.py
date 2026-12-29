@@ -151,6 +151,64 @@ with tempfile.TemporaryDirectory() as d:
        "a named profile that is not there gets none")
     ok(not RS.sylph_source(None, phase0, work, "SRR4"), "a run that is not reused gets none")
 
+print("\n7. the tables it writes")
+
+
+def level(run, unit, lineage, source="route", n=5, level_="present"):
+    return {"run": run, "unit": unit, "kind": "DNA", "prep": "dna", "bioproject": "P1", "lineage": lineage,
+            "source": source, "n": n, "N": 1.234567, "fraction": 0.00012345, "level": level_,
+            "informative": True, "cross_talk": False, "spread": 0.75, "spread_cap": False,
+            "reads": 1_000_000, "fungal": 500_000, "split_reads": 0, "sylph_ani": 98.7654}
+
+
+with tempfile.TemporaryDirectory() as d:
+    out = Path(d) / "survey"
+    lv = [level("SRR1", "U1", "CaGg", "mapped"), level("SRR2", "U2", "CaGg", "mapped", level_="absent")]
+    cl = [{"unit": "U1", "scored": "yes", "lineage": "CaGg", "source": "mapped", "category": "known",
+           "call": "resident", "basis": "E1 and E2 (DNA runs)", "signal": True, "informative_runs": 1,
+           "present_runs": 1, "low_runs": 0, "e1": True, "e2": True, "e5": True, "members": "",
+           "placements": "", "e5_changed": "yes", "phase0_call": "contaminant",
+           "phase0_basis": "E5 fails: present at a similar level in other isolates"}]
+    meta = {"made": "2026-12-29 03:00 UTC", "minimap2": "2.31-r1256", "refs_md5": "a2788e50", "t": 0.00094,
+            "m": 0.0014, "reused": 2}
+    written = RS.write_outputs(out, [{"unit": "U1"}, {"unit": "U2"}], lv, cl, meta, log=lambda *_: None)
+
+    head = (out / "levels.tsv").read_text().split("\n")[0].split("\t")
+    ok(head == RS.T.LEVEL_COLS, "levels.tsv uses Phase 0's own LEVEL_COLS, in its order")
+    phase0_head = (ROOT / "phase0" / "t1" / "levels_entry10.tsv").read_text().split("\n")[0].split("\t")
+    ok(head == phase0_head,
+       f"its header matches Phase 0's committed levels_entry10.tsv, so stage 1b can compare row for row")
+    body = (out / "levels.tsv").read_text().split("\n")[1].split("\t")
+    row = dict(zip(head, body))
+    ok(row["informative"] == "yes" and row["cross_talk"] == "no", "booleans are written as yes and no")
+    ok(row["fungal_reads"] == "500000", "fungal is written under Phase 0's fungal_reads name")
+    ok(row["sylph_ani"] == "98.77" and row["spread"] == "0.75", "sylph_ani and spread keep Phase 0's 2 places")
+
+    chead = (out / "calls.tsv").read_text().split("\n")[0].split("\t")
+    ok(chead[:len(RS.T.CALL_COLS)] == list(RS.T.CALL_COLS),
+       "calls.tsv starts with Phase 0's own CALL_COLS, in its order")
+    ok(chead[len(RS.T.CALL_COLS):] == ["e5_changed", "phase0_call", "phase0_basis"],
+       "and adds only the three the survey needs for 4.3")
+    crow = dict(zip(chead, (out / "calls.tsv").read_text().split("\n")[1].split("\t")))
+    ok(crow["e1"] == "yes" and crow["signal"] == "yes", "the call's booleans are yes and no too")
+
+    md = (out / "SURVEY.md").read_text()
+
+    def section(name):
+        """The lines under one heading, so a claim about it cannot be satisfied by another section."""
+        body = md.split(f"## {name}", 1)
+        return body[1].split("\n## ", 1)[0] if len(body) > 1 else ""
+
+    res = section("Called resident")
+    ok("U1 - CaGg" in res and "E1 and E2" in res,
+       "the resident section lists what was called resident, with its basis")
+    e5 = section("Where E5's lab part mattered (4.3)")
+    ok("would call it contaminant" in e5,
+       "the E5 section gives Phase 0's answer beside the survey's")
+    ok("resident" in section("Calls"), "the counts table names each call")
+    ok(not list(out.glob("*.part")), "no .part file is left behind")
+    ok(set(written) == {"levels.tsv", "calls.tsv", "SURVEY.md"}, "it writes exactly the three tables")
+
 print()
 if fails:
     print(f"{len(fails)} FAILED")
