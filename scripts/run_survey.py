@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""The survey's per-run pipeline (PROTOCOL.md 4.1), run through Phase 0's own functions.
+
+The survey applies Phase 0's method to 704 runs, so it does not reimplement that method: it calls
+`run_t1`'s functions, in `run_t1`'s order, on a runs table of `run_t1`'s shape (2.6). What is the
+survey's own is only what 4.1 says is: where each reused run's inputs come from (2.5,
+`survey/reuse_sources.tsv`), that the read-file check is conditional (`scripts/survey_assign.py`), and
+that the calls come from the survey's caller rather than T1's (4.3, `scripts/survey_caller.py`).
+
+What is deliberately left out of T1's step: its controls (`controls.tsv`, `k1`), its B+/B-/plant arms,
+and its own `calls`. T1's `build` is still used, for the levels, because 4.1 step 5 asks for cross-talk
+within a BioProject over the survey's runs and `build` judges it over exactly the runs it is given.
+
+  python3 scripts/run_survey.py --work ~/phase1-data --phase0 ~/phase0-data [--runs SRR... ] [--dry-run]
+
+The stage 1b check (`scripts/run_stage1b.py`) runs this on three Phase 0 runs and compares the levels
+with Phase 0's own. Those three are reused, so that check fetches nothing.
+"""
+import argparse
+import csv
+import json
+import os
+import shutil
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "phase0" / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import assign_reads as AR            # noqa: E402  step 1's reader and rule
+import call_lineages as C            # noqa: E402  labels, levels and calls
+import get_marker_databases as DB    # noqa: E402  tool versions
+import get_silva as GS               # noqa: E402  VSEARCH version
+import rescore_stage0a_m as R        # noqa: E402  entry 8's VSEARCH command, SSU pieces
+import run_stage0a_m as M2           # noqa: E402  step 2's route functions
+import run_t1 as T                   # noqa: E402  Phase 0's step, whose functions this calls
+import survey_assign as SA           # noqa: E402  assigned() with the conditional read-file check
+import survey_caller as SC           # noqa: E402  4.3's caller
+
+__version__ = "0.1"
+
+# t and m exactly as stage 0a settled them, in Phase 0's committed `stage0a/fractions_entry10.tsv` and
+# `stage0a/marker_share_entry10.tsv`. They are read from those files every run and checked against these,
+# so a survey run can never quietly use a different pair. Written out in full, not rounded: the check is
+# exact, and a rounded constant would reject the right numbers.
+T_PINNED, M_PINNED = 0.0009395525, 0.001403233296
+SUBDIRS = ("reads", "assign", "route", "split", "organelle", "sylph", "place")
+
+
+def read_sources(path):
+    """{run: row} from survey/reuse_sources.tsv (2.5)."""
+    with open(path, newline="") as fh:
+        return {r["run"]: r for r in csv.DictReader(fh, delimiter="\t")}
+
+
+def setup(args):
+    """Phase 0's own checks and `ctx`, as `run_t1.main` builds them.
+
+    This mirrors run_t1.py's setup rather than calling it, because that code is inside its `main` and
+    Phase 0 is locked. `tests/check_run_survey.py` reads run_t1.py and checks that the keys built here
+    are still exactly the keys it builds, so the two cannot drift apart unnoticed.
+    """
+    info, lineage_of, _, hosts = AR.load_index(args.index)
+    if info.get("set") != "full":
+        raise RuntimeError(f"{args.index} is the {info.get('set')} index; the survey uses the full references")
+    if not (args.index / "organelles.fna").exists():
+        raise RuntimeError(f"{args.index} has no organelles.fna: it was built before entry 10")
+    overlaps = Path(args.refdir) / "overlaps.tsv"
+    mm2 = subprocess.run([args.minimap2, "--version"], capture_output=True, text=True, check=True).stdout.strip()
+    if mm2 != info["minimap2"]:
+        raise RuntimeError(f"minimap2 here is {mm2}, but the index was built with {info['minimap2']}")
+    sylph_v = DB.tool_output([args.sylph, "--version"]).strip().splitlines()[0]
+    if sylph_v != info["sylph"]:
+        raise RuntimeError(f"sylph here is '{sylph_v}', but the index was built with '{info['sylph']}'")
+    silva = json.loads((args.phase0 / "db" / "silva" / "manifest.json").read_text())
+    vsearch = GS.vsearch_version(args.vsearch)
+    if vsearch != silva["vsearch"]:
+        raise RuntimeError(f"VSEARCH {vsearch} is not the {silva['vsearch']} get_silva.py checked")
+    args.silva_fasta = silva["fasta"]
+    db = json.loads((args.phase0 / "db" / "manifest.json").read_text())
+    lin_rows = M2.read_tsv(Path(args.refdir) / "lineages.tsv")
+
+    bact_kinds = {x["lineage"]: x["kind"] for x in lin_rows if x["kind"] in ("endosymbiont", "contaminant")}
+    order = [x for x in ("CaGg", "CaMg/MRE", "Mycoavidus") if x in bact_kinds] + \
+        sorted(x for x in bact_kinds if x not in ("CaGg", "CaMg/MRE", "Mycoavidus"))
+    ctx = {"mmi": args.index / AR.INDEX_FILE["short"], "lineage_of": lineage_of, "hosts": hosts,
+           "mask": AR.load_mask(overlaps), "minimap2": mm2, "refs_md5": info["refs_md5"],
+           "overlaps_md5": AR.md5_of(overlaps), "bacterial": set(bact_kinds), "bacterial_order": order,
+           "syldb": args.index / "bacteria.syldb", "acc_lineage": {x["accession"]: x["lineage"] for x in lin_rows},
+           "organelles": args.index / "organelles.fna"}
+    return ctx, db, silva
+
+
+def stage_values(args):
+    """t and m, read from Phase 0's repository and checked against the pinned pair.
+
+    They come from Phase 0's committed outputs, not from its work directory: `stage0a/fractions_entry10.tsv`
+    is a file of the repository, which is why `run_t1` takes `--stage0a-dir` as a path relative to the
+    repository root.
+    """
+    t, m = T.stage_values(args.phase0_repo / "stage0a")
+    if (t, m) != (T_PINNED, M_PINNED):
+        raise RuntimeError(f"stage 0a gives t={t!r}, m={m!r}, not the pinned t={T_PINNED!r}, m={M_PINNED!r}")
+    return t, m
+
+
+def sylph_source(src, phase0, work, run):
+    """Link a reused run's sylph profile into the survey's own tree. False when it has none (2.5)."""
+    out = work / "sylph" / f"{run}.tsv"
+    if out.exists():
+        return True
+    if not src or not src.get("sylph_dir"):
+        return False
+    p = phase0 / src["sylph_dir"] / "sylph" / f"{run}.tsv"
+    if not p.is_file():
+        return False
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.symlink_to(p.resolve())
+    return True
+
+
+def prepare(runs, sources, args, ctx, db, log=print):
+    """files, counts, adirs and rdirs for every run, reusing what 2.5 says to reuse.
+
+    A reused run is never fetched: its counts come from the assign directory the table names, and its
+    route from the route directory it names, whose tool outputs `route_view` links in. A run that is
+    not reused is fetched and assigned as T1 does.
+    """
+    work, phase0 = args.work, args.phase0
+    files, counts, adirs, rdirs, failed = {}, {}, {}, {}, []
+
+    new = [r for r in runs if r["run"] not in sources]
+    if new and not args.dry_run:
+        log(f"fetching {len(new)} runs, {args.jobs} at a time ({len(runs) - len(new)} reused)")
+        with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+            def one(r):
+                try:
+                    T.fetch(r["run"], work / "reads", T.SPOTS[r["platform"]], args)
+                    return r["run"], None
+                except (OSError, RuntimeError) as e:
+                    return r["run"], str(e)
+            for run, err in pool.map(one, new):
+                if err:
+                    failed.append(f"{run}: {err}")
+                    log(f"FAILED: {run}: {err}")
+
+    for r in runs:
+        run = r["run"]
+        src = sources.get(run)
+        try:
+            if src:
+                adirs[run] = phase0 / src["assign_dir"] / "assign" / run
+                rsrc = phase0 / src["route_dir"] / "route" / run if src["route_dir"] else None
+                files[run], counts[run] = SA.assigned(adirs[run], r["platform"], ctx, rsrc,
+                                                      dna=r["route"] == "ssu+singlem",
+                                                      route_none=r["route"] == "none")
+            else:
+                if not (work / "reads" / run / "fetch.json").exists():
+                    continue
+                fi = json.loads((work / "reads" / run / "fetch.json").read_text())
+                adirs[run] = work / "assign" / run
+                if not (adirs[run] / "counts.tsv").exists():
+                    log(f"assigning {run}")
+                if not args.dry_run:
+                    T.assign(run, [work / "reads" / run / f for f in fi["files"]], adirs[run], r["platform"], args)
+                files[run], counts[run] = SA.assigned(adirs[run], r["platform"], ctx)
+        except (OSError, KeyError, RuntimeError, json.JSONDecodeError) as e:
+            failed.append(f"{run}: {e}")
+            log(f"FAILED: {run}: {e}")
+
+    for r in runs:
+        run = r["run"]
+        if r["route"] == "none" or run not in files:
+            continue
+        src = sources.get(run)
+        rsrc = phase0 / src["route_dir"] / "route" / run if src and src["route_dir"] else work / "route" / run
+        rdirs[run] = work / "route" / run
+        try:
+            if src and not (rsrc / "route.json").exists():
+                raise RuntimeError(f"{rsrc} has no finished route, though reuse_sources.tsv names it")
+            if not (rdirs[run] / "route.json").exists():
+                log(f"route: {run}" + (" (the tools' outputs used again)" if (rsrc / "route.json").exists() else ""))
+            if not args.dry_run:
+                T.route_view(r, files[run], rsrc, rdirs[run], args, db, ctx)
+        except (OSError, KeyError, ValueError, RuntimeError) as e:
+            failed.append(f"{run}: {e}")
+            log(f"FAILED: {run}: {e}")
+            rdirs.pop(run, None)
+    return files, counts, adirs, rdirs, failed
+
+
+def collect(runs, rdirs):
+    """found, pieces and sm_tax per run, as T1's step does."""
+    found, pieces, sm_tax = {}, {}, {}
+    for r in runs:
+        run = r["run"]
+        if run not in rdirs:
+            continue
+        found[run] = T.routed_found(r, rdirs[run])
+        pieces[run] = R.ssu_sequences(rdirs[run], {k for k, v in found[run].items() if v[1]})
+        sm_tax[run] = T.singlem_taxonomies(rdirs[run], {k for k, v in found[run].items() if v[2]})
+    return found, pieces, sm_tax
+
+
+def make_data(runs, counts, adirs, rdirs, files, found, pieces, sm_tax, hits, tax, sources, args, ctx,
+              log=print):
+    """The per-run dict `build` takes, exactly as T1 fills it (run_t1.py, the block after `place`)."""
+    work = args.work
+    data = {}
+    for r in runs:
+        run = r["run"]
+        if run not in counts:
+            continue
+        c = counts[run]
+        d = data[run] = {"reads": c[("total", "reads in input")], "fungal": c[("fungal", "fungal reads for E2")],
+                         "mapped": {lin: c.get(("lineage", lin), 0) for lin in ctx["bacterial"]},
+                         "spread": AR.read_spread(adirs[run] / "spread.tsv") if r["kind"] == "DNA" else None,
+                         "route": None, "split": Counter(), "placements": defaultdict(Counter), "stats": Counter()}
+        if run in rdirs:
+            organelle = T.organelle_check(found[run], rdirs[run], work / "organelle" / f"{run}.json", args, ctx)
+            split = T.split_check(found[run], rdirs[run], work / "split" / f"{run}.json", args, ctx)
+            d["route"], st = Counter(), d["stats"]
+            for key, (pos, a, b) in found[run].items():
+                st["found"] += 1
+                piece = pieces[run][key] if a else None
+                ssu = C.ssu_label(hits.get(R.seq_id(piece), []), tax, len(piece)) if a else None
+                sml = C.singlem_label(sm_tax[run][key]) if b else None
+                if ssu:
+                    if ssu[0] == C.UNPLACED:
+                        st["ssu_several" if ssu[2] == C.SEVERAL_GENERA else "ssu_short"] += 1
+                    else:
+                        st["ssu_kept" if ssu[0] == "kept" else "ssu_" + ssu[0].split()[0]] += 1
+                if sml and sml[0] == "kept":
+                    st["sm_kept"] += 1
+                label = C.read_label(ssu, sml)
+                if label is None:
+                    continue
+                if (key[0], pos) in organelle:                  # entry 10
+                    st["organelle_dna"] += 1
+                    continue
+                if (key[0], pos) in split:
+                    lin = split[(key[0], pos)]
+                    st["split_bact" if lin else "split_host"] += 1
+                    if lin:
+                        d["split"][lin] += 1
+                    continue
+                d["route"][label] += 1
+                if label[0] == "novel":
+                    lname = C.NOVEL_SSU if label[1] == "SSU" else C.NOVEL_SINGLEM
+                    d["placements"][lname][(ssu if ssu and ssu[0] == "kept" else sml)[2]] += 1
+        # sylph: a reused profile is linked into the survey's tree, and `sylph` then reads it without
+        # touching a read file. A run with no profile and no reads keeps an empty one, which changes no
+        # call (2.5, and Phase 0's section 10). A fetched run profiles its reads as T1 does.
+        out = work / "sylph" / f"{run}.tsv"
+        cached = sylph_source(sources.get(run), args.phase0, work, run)
+        have_reads = all(p.is_file() for p, _ in files.get(run, [])) and bool(files.get(run))
+        if cached or have_reads:
+            d["sylph"] = T.sylph(files.get(run, []), out, args, ctx)
+        else:
+            log(f"sylph: {run} has no cached profile and no reads; sylph_ani stays empty")
+            d["sylph"] = {}
+    return data
+
+
+def survey_calls(levels, runs, joiner, data):
+    """4.3's calls: `build`'s own loop over lineages and units, with the survey's caller in place of
+    Phase 0's. Returns a row per unit and lineage, with Phase 0's call beside the survey's so that a
+    difference from dropping E5's lab part is on the record rather than silent."""
+    units = []
+    for r in runs:
+        if r["unit"] not in [u for u, _ in units]:
+            units.append((r["unit"], r))
+    lineages, seen = [], set()
+    for x in levels:
+        key = (x["lineage"], x["source"])
+        if key not in seen:
+            seen.add(key)
+            lineages.append(key)
+    out = []
+    for lin, source in lineages:
+        recs = [x for x in levels if x["lineage"] == lin]
+        members = ", ".join(joiner.members[lin]) if lin in getattr(joiner, "members", {}) else ""
+        category = SC.category_of(lin, source, members)
+        for unit, first in units:
+            mine = [x for x in recs if x["unit"] == unit]
+            if not mine:
+                continue
+            survey, phase0 = SC.call_unit(mine, recs, category, first["isolate"])
+            places = ""
+            if category == "novel":
+                pc = Counter()
+                for x in mine:
+                    pc.update(data[x["run"]]["placements"].get(lin, {}))
+                places = "; ".join(f"{p} ({n})" for p, n in pc.most_common(5))
+            out.append({"unit": unit, "scored": first["scored"], "lineage": lin, "source": source,
+                        "members": members, "placements": places, "category": category,
+                        "e5_changed": "yes" if SC.e5_changed(survey, phase0) else "no",
+                        "phase0_call": phase0["call"], "phase0_basis": phase0["basis"], **survey})
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--work", type=Path, required=True, help="the survey's own work directory")
+    ap.add_argument("--phase0", type=Path, required=True, help="Phase 0's work directory")
+    ap.add_argument("--index", type=Path, default=None, help="[PHASE0/index/full]")
+    ap.add_argument("--phase0-repo", type=Path, default=ROOT / "phase0",
+                    help="Phase 0's repository, which holds its committed outputs [REPO/phase0]")
+    ap.add_argument("--refdir", default=None, help="[PHASE0_REPO/references]")
+    ap.add_argument("--survey", type=Path, default=ROOT / "survey")
+    ap.add_argument("--runs", nargs="*", default=None, help="only these runs")
+    ap.add_argument("--dry-run", action="store_true", help="resolve and check, run no tool")
+    ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--fastq-dump", default="fastq-dump")
+    ap.add_argument("--minimap2", default="minimap2")
+    ap.add_argument("--ssuplex", default="ssuplex")
+    ap.add_argument("--conda", default=os.environ.get("CONDA_EXE") or shutil.which("conda"))
+    ap.add_argument("--singlem-env", default="phase0-markers")
+    ap.add_argument("--vsearch", default="vsearch")
+    ap.add_argument("--sylph", default="sylph")
+    a = ap.parse_args(argv)
+    a.work, a.phase0 = a.work.expanduser(), a.phase0.expanduser()
+    a.phase0_repo = a.phase0_repo.expanduser()
+    a.refdir = a.refdir or str(a.phase0_repo / "references")
+    a.index = (a.index or a.phase0 / "index" / "full").expanduser()
+    for sub in SUBDIRS:
+        (a.work / sub).mkdir(parents=True, exist_ok=True)
+
+    runs = T.read_runs(a.survey / "phase0_runs.tsv")
+    sources = read_sources(a.survey / "reuse_sources.tsv")
+    if a.runs:
+        runs = [r for r in runs if r["run"] in set(a.runs)]
+        if not runs:
+            raise SystemExit(f"none of {a.runs} is in phase0_runs.tsv")
+    print(f"{len(runs)} runs, {sum(1 for r in runs if r['run'] in sources)} of them reused")
+
+    ctx, db, silva = setup(a)
+    t, m = stage_values(a)
+    print(f"t={t}, m={m}; index {ctx['refs_md5'][:8]}")
+
+    files, counts, adirs, rdirs, failed = prepare(runs, sources, a, ctx, db)
+    if failed:
+        print(f"\n{len(failed)} run(s) not ready, so nothing was written:\n" + "\n".join(failed), file=sys.stderr)
+        return 1
+    if a.dry_run:
+        print(f"dry run: {len(counts)} runs assigned, {len(rdirs)} with a route. No tool was run.")
+        return 0
+
+    found, pieces, sm_tax = collect(runs, rdirs)
+    queries = {}
+    for run in pieces:
+        for s in pieces[run].values():
+            queries.setdefault(R.seq_id(s), s)
+    hits = T.place(queries, a.work / "place" / "batches", a, a.work / "place" / "vsearch.log")
+    tax = {k: [x.strip() for x in v.split(";")]
+           for k, v in R.load_taxonomy(silva["taxonomy"],
+                                       {t_ for q in queries for t_, _ in hits.get(q, [])}).items()}
+
+    data = make_data(runs, counts, adirs, rdirs, files, found, pieces, sm_tax, hits, tax, sources, a, ctx)
+    levels, _, joiner = T.build(runs, data, t, m, ctx)
+    calls = survey_calls(levels, runs, joiner, data)
+    changed = [c for c in calls if c["e5_changed"] == "yes"]
+    print(f"{len(levels)} level rows, {len(calls)} calls, {len(changed)} where E5's lab part mattered")
+    return levels, calls
+
+
+if __name__ == "__main__":
+    res = main()
+    sys.exit(res if isinstance(res, int) else 0)
