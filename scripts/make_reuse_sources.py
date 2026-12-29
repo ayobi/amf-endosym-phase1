@@ -92,6 +92,11 @@ def scan_route(base):
     """{run: [dir]} for every finished route directory under base."""
     out = {}
     for p in sorted(base.glob("*/route/*/route.json")):
+        # A route built from Logan unitigs is out for the same reason its assign is: the reads SSUplex
+        # and SingleM were given are pieces, so the found reads and their positions are not the run's.
+        # T4 and T5 both have such directories. Recognised by their files, not by the directory's name.
+        if any("_pieces" in f.name for f in p.parent.iterdir()):
+            continue
         out.setdefault(p.parent.name, []).append(p.parts[-4])
     return out
 

@@ -48,10 +48,12 @@ def put_assign(base, d, run, md5, iset="full", finished="2026-11-25 17:54 UTC", 
         (p / "weighted_counts.tsv").write_text("lineage\tn\n")
 
 
-def put_route(base, d, run):
+def put_route(base, d, run, pieces=False):
     p = base / d / "route" / run
     p.mkdir(parents=True, exist_ok=True)
     (p / "route.json").write_text(json.dumps({"made_by": "run_t1.py", "singlem": False}))
+    stem = f"{run}_pieces" if pieces else f"{run}_1"
+    (p / f"{stem}.ssuplex.json").write_text("{}")
 
 
 runs = M.reused_runs(SURVEY)
@@ -125,6 +127,15 @@ with tempfile.TemporaryDirectory() as d:
        f"weighted_counts.tsv ({len(got)} of 3)")
     for run in sole:                                   # put them back for the checks below
         put_assign(base, "t1_entry10", run, E10)
+
+    # A route built from unitigs is no route: its found reads are pieces, not the run's reads.
+    pv = [r["run"] for r in runs if r["route"] != "none"][12]
+    import shutil as _sh
+    _sh.rmtree(base / "t1_entry10" / "route" / pv)
+    put_route(base, "t4", pv, pieces=True)
+    _, badp = M.resolve(runs, M.scan_assign(base), M.scan_route(base), E10)
+    ok(pv in {b[0] for b in badp}, "a run whose only route is from Logan unitigs is refused")
+    put_route(base, "t1_entry10", pv)
 
     # a run with a good assign but no route at all is unusable too, not silently route-less
     victim = [r["run"] for r in runs if r["route"] != "none"][5]
