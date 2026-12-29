@@ -48,6 +48,12 @@ def put_assign(base, d, run, md5, iset="full", finished="2026-11-25 17:54 UTC", 
         (p / "weighted_counts.tsv").write_text("lineage\tn\n")
 
 
+def put_sylph(base, d, run):
+    p = base / d / "sylph"
+    p.mkdir(parents=True, exist_ok=True)
+    (p / f"{run}.tsv").write_text("Genome_file\tAdjusted_ANI\n")
+
+
 def put_route(base, d, run, pieces=False):
     p = base / d / "route" / run
     p.mkdir(parents=True, exist_ok=True)
@@ -77,10 +83,14 @@ with tempfile.TemporaryDirectory() as d:
         put_assign(base, "t4", r["run"], E10, finished="2026-12-01 04:47 UTC", pieces=True, weighted=True)
         if r["route"] != "none":
             put_route(base, home, r["run"])
+        if i % 11:                      # most have a cached sylph profile; some do not
+            put_sylph(base, home, r["run"])
+        put_sylph(base, "t1", r["run"])  # a pre-entry-10 profile, which must not be taken
 
     assign, route = M.scan_assign(base), M.scan_route(base)
+    sylph = M.scan_sylph(base)
     ok(M.canonical_md5(assign) == E10, "the index comes from t1_entry10 when none is given")
-    rows, bad = M.resolve(runs, assign, route, E10)
+    rows, bad = M.resolve(runs, assign, route, E10, sylph)
     ok(not bad and len(rows) == 143, f"all 143 resolve ({len(rows)} rows, {len(bad)} bad)")
     ok(all(r["assign_md5"] == E10 for r in rows), "every chosen assign is entry 10's index")
     ok(not any(r["assign_dir"] in ("t1", "t2", "stage0a") for r in rows),
@@ -88,6 +98,14 @@ with tempfile.TemporaryDirectory() as d:
     ok(not any(r["assign_dir"] == "t4" for r in rows),
        "none is taken from t4, though its entry-10 assign is the newest of all")
     ok(all(r["inputs_present"] == "no" for r in rows), "it records that the reads are gone")
+    withs = [r for r in rows if r["sylph_dir"]]
+    ok(all(r["sylph_dir"] == r["assign_dir"] for r in withs),
+       "a sylph profile is taken from the run's own assign directory")
+    ok(not any(r["sylph_dir"] == "t1" for r in rows), "a pre-entry-10 sylph profile is never taken")
+    nosyl = [r for r in rows if not r["sylph_dir"]]
+    ok(len(nosyl) == len([i for i in range(len(runs)) if not i % 11]) and
+       all("sylph_ani stays empty" in r["note"] for r in nosyl),
+       f"a run with no profile still resolves, with the reason recorded ({len(nosyl)} of them)")
     h = [r for r in rows if r["run"] == hifi[0]["run"]][0]
     ok(h["route_dir"] == "" and "HiFi" in h["note"], "the HiFi run takes no route directory and says why")
     ok(all(r["route_dir"] for r in rows if r["run"] != h["run"]), "every other run has a route directory")

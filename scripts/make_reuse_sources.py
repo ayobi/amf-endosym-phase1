@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 __version__ = "0.1"
 
 COLS = ["run", "kind", "platform", "assign_dir", "assign_md5", "assign_finished", "inputs_present",
-        "route_dir", "note"]
+        "route_dir", "sylph_dir", "note"]
 CANON = "t1_entry10"          # entry 10's own directory, which defines the index when none is given
 # Which directory to take when a run has more than one source that qualifies. They are equivalent
 # (same index, same reads, and v0.2 to v0.4 of assign_reads.py count the same; PROTOCOL.md 10, entries
@@ -101,6 +101,23 @@ def scan_route(base):
     return out
 
 
+def scan_sylph(base):
+    """{run: [dir]} for every cached sylph profile under base.
+
+    `sylph()` runs on the run's reads unless its tsv is already there, so a reused run needs the tsv or
+    it needs reads that no longer exist. Unlike an assign, a sylph tsv does not record the database it
+    was profiled against, and the syldb path was the same across index versions, so there is nothing in
+    the artefact to check: only directories that qualified for an assign are taken, and which one is
+    recorded. A run with none keeps an empty `sylph_ani`, as T4's runs do (`run_t4.py`), which changes no
+    call -- Phase 0's PROTOCOL.md section 10 lists sylph as "reported as a cross-check, does not change
+    calls", and `call_lineages.py` never reads it.
+    """
+    out = {}
+    for p in sorted(base.glob("*/sylph/*.tsv")):
+        out.setdefault(p.stem, []).append(p.parts[-3])
+    return out
+
+
 def canonical_md5(assign, want=None):
     """Entry 10's index. Given one, use it; otherwise take the one t1_entry10's own runs were built with."""
     if want:
@@ -114,8 +131,9 @@ def canonical_md5(assign, want=None):
     raise SystemExit(f"{CANON}/ has more than one index ({sorted(seen)}); give --index-md5")
 
 
-def resolve(runs, assign, route, md5):
+def resolve(runs, assign, route, md5, sylph=None):
     """A source for each run, and the runs that have none."""
+    sylph = sylph or {}
     rows, bad = [], []
     for r in runs:
         good = [a for a in assign.get(r["run"], [])
@@ -136,9 +154,17 @@ def resolve(runs, assign, route, md5):
         else:
             rdir = a["dir"] if a["dir"] in dirs else dirs[0]
             note = "" if rdir == a["dir"] else f"route from {rdir}, assign from {a['dir']}"
+        # sylph: the run's own assign directory first, then PREFER's order; nothing else is taken, and
+        # nothing is required, since an absent profile only empties a reported column.
+        cand = [d for d in sylph.get(r["run"], []) if d == a["dir"] or d in PREFER]
+        cand.sort(key=lambda d: (d != a["dir"], PREFER.index(d) if d in PREFER else len(PREFER)))
+        sdir = cand[0] if cand else ""
+        if not sdir:
+            note = "; ".join(x for x in (note, "no sylph profile: sylph_ani stays empty, as in T4") if x)
         rows.append({"run": r["run"], "kind": r["kind"], "platform": r["platform"], "assign_dir": a["dir"],
                      "assign_md5": a["md5"], "assign_finished": a["finished"],
-                     "inputs_present": "yes" if a["present"] else "no", "route_dir": rdir, "note": note})
+                     "inputs_present": "yes" if a["present"] else "no", "route_dir": rdir,
+                     "sylph_dir": sdir, "note": note})
     return rows, bad
 
 
@@ -154,10 +180,10 @@ def main(argv=None):
     if not a.base.is_dir():
         raise SystemExit(f"{a.base} is not there; give --base")
     runs = reused_runs(a.survey)
-    assign, route = scan_assign(a.base), scan_route(a.base)
+    assign, route, sylph = scan_assign(a.base), scan_route(a.base), scan_sylph(a.base)
     md5 = canonical_md5(assign, a.index_md5)
     print(f"entry 10's index: {md5}")
-    rows, bad = resolve(runs, assign, route, md5)
+    rows, bad = resolve(runs, assign, route, md5, sylph)
 
     by_dir = {}
     for r in rows:
@@ -170,6 +196,10 @@ def main(argv=None):
     skipped = sorted({a["dir"] for v in assign.values() for a in v if a["pieces"]})
     if skipped:
         print(f"  (not used, assigned from Logan unitigs and not from the run's reads: {', '.join(skipped)})")
+    nosyl = [r for r in rows if not r["sylph_dir"]]
+    if nosyl:
+        print(f"  ({len(nosyl)} have no cached sylph profile; their sylph_ani stays empty, which changes "
+              f"no call -- Phase 0 section 10)")
     gone = [r for r in rows if r["inputs_present"] == "no"]
     if gone:
         print(f"\n{len(gone)} of {len(rows)} no longer have the reads they were assigned from. Phase 0's "
