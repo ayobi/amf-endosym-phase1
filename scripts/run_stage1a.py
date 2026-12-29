@@ -47,6 +47,7 @@ import subprocess
 import sys
 import time
 import types
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -85,6 +86,50 @@ def read_tsv(path):
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
+def tag_pieces(text, mate, seen):
+    """Name each piece for the mate it came from, so both mates' pieces can go in one file. fastq-dump's
+    --split-files gives both mates of a spot the same first word, so SSUplex names a piece of mate 1 and a
+    piece of mate 2 alike, and the concatenation held the same name twice (found on SRR15311779 in stage
+    1a's trial, 2026-12-17; Phase 0 never hit it because it kept the mates apart). A name still repeated
+    inside one mate, if SSUplex ever cuts two pieces from one read, gets .2, .3 and so on. Only the names
+    change; the pieces and their counts do not. `seen` carries across the mates of one run."""
+    out = []
+    for line in text.splitlines(True):
+        if line.startswith(">"):
+            name = line[1:].split(None, 1)[0]
+            new, k = f"{name}/{mate}", 2
+            while new in seen:
+                new, k = f"{name}/{mate}.{k}", k + 1
+            seen.add(new)
+            out.append(">" + new + "\n")
+        else:
+            out.append(line)
+    return "".join(out)
+
+
+def repair_pieces(path):
+    """Give an already-written pieces file unique names, for a file the old code left with the same name
+    twice. The pieces keep their order and their sequences, so nothing has to be fetched again. Returns how
+    many names changed."""
+    seen, changed, out = set(), 0, []
+    for line in Path(path).read_text().splitlines(True):
+        if line.startswith(">"):
+            name = line[1:].split(None, 1)[0]
+            new, k = name, 2
+            while new in seen:
+                new, k = f"{name}/{k}", k + 1
+            changed += new != name
+            seen.add(new)
+            out.append(">" + new + "\n")
+        else:
+            out.append(line)
+    if changed:
+        tmp = Path(str(path) + ".part")
+        tmp.write_text("".join(out))
+        os.replace(tmp, path)
+    return changed
+
+
 def write_fasta(fq, fa, p0):
     """One mate file as FASTA for SSUplex, with Phase 0's reader and its rule for a read's name. Reads of
     length 0 are left out, as Phase 0 leaves them out. Returns the reads read, zero-length ones included."""
@@ -120,7 +165,7 @@ def pieces_of(run, want, args, p0):
     rdir = args.work / "pieces" / f"{run}.work"
     shutil.rmtree(rdir, ignore_errors=True)
     rdir.mkdir(parents=True)
-    per_origin, total, parts = {}, 0, []
+    per_origin, total, parts, seen = {}, 0, [], set()
     spent = {"fetch": time.time() - t_fetch, "fasta": 0.0, "ssuplex": 0.0}
     try:
         for name in info["files"]:
@@ -150,7 +195,7 @@ def pieces_of(run, want, args, p0):
                 per_origin[k] = per_origin.get(k, 0) + v
             got = rdir / f"{stem}.{PIECES}.fasta"
             if got.exists():
-                parts.append(got.read_text())
+                parts.append(tag_pieces(got.read_text(), stem[len(run):].strip("_") or "1", seen))
         tmp = Path(str(out) + ".part")
         tmp.write_text("".join(parts))
         os.replace(tmp, out)
@@ -168,6 +213,27 @@ def pieces_of(run, want, args, p0):
     return json.loads(summary.read_text())
 
 
+def already_done(run, args):
+    """Whether a run's pieces and its SSUplex counts are both written, so it needs no reads."""
+    w = args.work / "pieces"
+    return (w / f"{run}.fasta").exists() and (w / f"{run}.ssuplex.json").exists()
+
+
+def prefetch(run, want, args, p0):
+    """Fetch one run's reads, for the pool that runs a run ahead of the loop. It only warms the cache:
+    `pieces_of` calls Phase 0's fetch as usual and that returns at once when `fetch.json` is there, so a
+    failure here costs nothing but the overlap -- the loop then fetches the run itself, as before."""
+    if already_done(run, args):
+        return "done"
+    try:
+        p0.T.fetch(run, args.work / "reads", p0.T.SPOTS[want["platform"]], args)
+        return "fetched"
+    except Exception as exc:                          # noqa: BLE001 - never fatal, the loop refetches
+        print(f"  {run}: fetching ahead failed ({exc.__class__.__name__}: {exc}); the run will fetch it "
+              "itself", flush=True)
+        return "failed"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--work", type=Path, required=True, help="where the reads and the pieces go")
@@ -177,6 +243,24 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, default=ROOT / "survey", help="where the table and the report go")
     ap.add_argument("--only", nargs="+", default=None, help="only these runs; writes no report")
     ap.add_argument("--keep-reads", action="store_true", help="do not delete each run's reads")
+    ap.add_argument("--retry-passes", type=int, default=2,
+                    help="after the main pass, retry the runs that failed this many times, waiting "
+                         "longer each time (0 to not retry). NCBI goes down for minutes at a time and "
+                         "Phase 0's fetch retries only three times in a row, so a blip costs a run")
+    ap.add_argument("--retry-wait", type=float, default=30.0,
+                    help="minutes to wait before the first retry pass; doubled for each pass after")
+    ap.add_argument("--no-fetch-ahead", dest="fetch_ahead", action="store_false",
+                    help="fetch each run only when its turn comes, instead of fetching the next run while "
+                         "this one is turned into pieces and placed")
+    ap.add_argument("--sample", type=int, default=None,
+                    help=f"pieces to place in the first pass, {H.SAMPLE} by default; a run whose sample "
+                         "leaves it near a threshold is placed in full anyway. 0 places every run in full")
+    ap.add_argument("--keep-batches", action="store_true",
+                    help="do not delete a run's VSEARCH batch files once its row is written (1.2 GB a "
+                         "batch, so 82 GB for a run of 33,691 pieces placed in full)")
+    ap.add_argument("--repair-pieces", action="store_true",
+                    help="first give every written pieces file unique names (for files the old "
+                         "code left with a name twice), then carry on as usual")
     ap.add_argument("--fastq-dump", dest="fastq_dump", default="fastq-dump")
     ap.add_argument("--ssuplex", default="ssuplex")
     ap.add_argument("--vsearch", default="vsearch")
@@ -196,6 +280,12 @@ def main(argv=None):
         if not p.exists():
             raise SystemExit(f"{p}, which db/silva/manifest.json names, is not there")
 
+    if a.repair_pieces:
+        for f in sorted((a.work / "pieces").glob("*.fasta")) if (a.work / "pieces").exists() else []:
+            n = repair_pieces(f)
+            print(f"  {f.name}: {n} names made unique" if n else f"  {f.name}: names already unique",
+                  flush=True)
+
     want = read_tsv(a.survey / EXPECTED)
     if a.only:
         chosen = set(a.only)
@@ -205,31 +295,96 @@ def main(argv=None):
             raise SystemExit(f"not in {EXPECTED}: {', '.join(sorted(missing))}")
     (a.work / "pieces").mkdir(parents=True, exist_ok=True)
     place = types.SimpleNamespace(out=a.work, silva=a.silva, taxonomy=a.taxonomy, vsearch=a.vsearch,
-                                  threads=a.threads)
+                                  threads=a.threads, sample=a.sample, keep_batches=a.keep_batches)
     (a.work / "host").mkdir(exist_ok=True)
 
-    rows, clock, t0 = [], {}, time.time()
-    for i, w in enumerate(want, 1):
-        run, t1 = w["run"], time.time()
-        s = pieces_of(run, w, a, p0)
-        t_place = time.time()
-        print(f"  {run}: placing {s['per_origin'].get(PIECES, 0):,} eukaryotic pieces against SILVA",
-              flush=True)
-        row = H.check_run(run, a.work / "pieces" / f"{run}.fasta", place)
-        t = dict(s.get("seconds") or {}, place=round(time.time() - t_place, 1))
-        print(f"[{i}/{len(want)}] {run}: {row['verdict']} (a {row['amf']}, f {row['fungal']}, e "
-              f"{row['placed']}; {s['per_origin'].get(PIECES, 0):,} eukaryotic pieces of {s['reads']:,} "
-              f"reads) {time.time() - t1:.0f}s total: "
-              + ", ".join(f"{k} {v:.0f}s" for k, v in t.items() if v), flush=True)
-        rows.append(row)
-        for k, v in t.items():
-            clock[k] = clock.get(k, 0.0) + v
+    # The fetch uses the network and no CPU, the rest uses the CPU and no network, so one run's reads come
+    # down while the run before it is turned into pieces and placed. One run ahead, so at most two runs'
+    # reads are on disk at once. Measured over the survey: about 11 days of fetching beside 16 of compute,
+    # which run one after the other without this.
+    pool, ahead = None, {}
 
+    def start(k):
+        if pool and 0 <= k < len(todo) and todo[k]["run"] not in ahead:
+            ahead[todo[k]["run"]] = pool.submit(prefetch, todo[k]["run"], todo[k], a, p0)
+
+    rows, clock, failed, t0 = [], {}, [], time.time()
+    todo = list(want)
+
+    # NCBI goes down for minutes at a time, and Phase 0's fetch gives up after three tries in a row, so a
+    # blip costs a run. The runs that failed are simply tried again, after a wait that doubles each pass.
+    for attempt in range(max(0, a.retry_passes) + 1):
+        if attempt:
+            wait = a.retry_wait * 2 ** (attempt - 1)
+            print(f"\n{len(todo)} runs failed. Waiting {wait:.0f} min, then retry pass {attempt} of "
+                  f"{a.retry_passes}.", flush=True)
+            time.sleep(wait * 60)
+        failed, ahead = [], {}
+        pool = ThreadPoolExecutor(max_workers=1) if a.fetch_ahead and not a.repair_pieces else None
+        try:
+            start(0)
+            for i, w in enumerate(todo, 1):
+                run, t1 = w["run"], time.time()
+                start(i)                                  # i is the next run, `want` being 0-based here
+                if run in ahead:
+                    ahead.pop(run).result()               # usually finished while the run before was placed
+                try:
+                    s = pieces_of(run, w, a, p0)
+                    t_place = time.time()
+                    total = s["per_origin"].get(PIECES, 0)
+                    n = a.sample if a.sample is not None else H.SAMPLE
+                    of = f"{min(n, total):,} of {total:,}" if n and total > n else f"{total:,}"
+                    # A run placed in an earlier pass already has its row, so say so rather than
+                    # printing "placing" and then spending no time on it, which read as work being done.
+                    replay = (a.work / "host" / f"{run}.json").exists()
+                    if not replay:
+                        print(f"  {run}: placing {of} eukaryotic pieces against SILVA", flush=True)
+                    row = H.check_run(run, a.work / "pieces" / f"{run}.fasta", place)
+                except Exception as exc:                  # noqa: BLE001
+                    # One run that will not fetch, or will not place, must not end the other 132. It is
+                    # recorded as an error and the loop goes on; no row is written for it, so the next pass
+                    # tries it again. Without this a single bad accession killed a job 40 runs in
+                    # (SRR9002096, 2026-12-22).
+                    failed.append((run, f"{exc.__class__.__name__}: {exc}"))
+                    print(f"[{i}/{len(todo)}] {run}: ERROR, going on -- "
+                          f"{exc.__class__.__name__}: {exc}", flush=True)
+                    continue
+                t = dict(s.get("seconds") or {}, place=round(time.time() - t_place, 1))
+                if replay:
+                    print(f"[{i}/{len(todo)}] {run}: {row['verdict']} (row from an earlier pass)",
+                          flush=True)
+                    rows.append(row)
+                    continue
+                print(f"[{i}/{len(todo)}] {run}: {row['verdict']} (a {row['amf']}, f {row['fungal']}, e "
+                      f"{row['placed']}; {total:,} eukaryotic pieces of {s['reads']:,} reads) "
+                      f"{time.time() - t1:.0f}s total: "
+                      + ", ".join(f"{k} {v:.0f}s" for k, v in t.items() if v), flush=True)
+                rows.append(row)
+                for k, v in t.items():
+                    clock[k] = clock.get(k, 0.0) + v
+        finally:
+            if pool:
+                for f in ahead.values():                  # a run fetched ahead that the loop never reached
+                    f.cancel()
+                pool.shutdown(wait=False, cancel_futures=True)
+
+        if not failed:
+            break
+        bad = {r for r, _ in failed}
+        todo = [w for w in want if w["run"] in bad]
     rows.sort(key=lambda r: r["run"])
+    if failed:
+        print(f"\n{len(failed)} runs failed and were skipped:")
+        for run, why in failed:
+            print(f"  {run}: {why}")
+        print("  No row was written for any of them, so the next pass tries them again.")
     if a.only:
         print(f"\n{len(rows)} runs in {(time.time() - t0) / 60:.0f} min. No report: --only cannot say "
               f"whether stage 1a passes. Their rows are in {a.work / 'host'}.")
         return rows
+    if failed:
+        raise SystemExit(f"stage 1a: {len(rows)} runs done, {len(failed)} failed. No report until every "
+                         f"run has a row; fix or exclude the failures and run again.")
     with open(a.out / "host_check.tsv", "w", newline="") as fh:
         wr = csv.DictWriter(fh, H.COLS, delimiter="\t", lineterminator="\n")
         wr.writeheader()

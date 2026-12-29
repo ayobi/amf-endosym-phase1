@@ -11,12 +11,15 @@ VSEARCH is never called: placement is passed in, as the script takes it. Run it 
   python tests/check_host_check.py
 """
 import csv
+import json
 import importlib.util
 import io
 import contextlib
 import shutil
 import sys
 import tempfile
+import threading
+import time
 import types
 from pathlib import Path
 
@@ -140,8 +143,112 @@ try:
           f"the three AMF names are counted one record at a time ({dict(names)})")
     check(genera["Rhizophagus"] == 1 and genera["Gigaspora"] == 1 and "Glomus" not in genera,
           "the genera counted are those whose organism name begins with them")
+    # why_unchecked: the two quite different things that "unchecked" covers, from the counts alone
+    short_only = {"verdict": "unchecked", "pieces": 0, "short": 625, "unplaced": 0, "placed": 0}
+    check(str(H.MIN_PIECE_BP) in H.why_unchecked(short_only) and "too short" in H.why_unchecked(short_only),
+          f"a run whose pieces are all under the floor says so ({H.why_unchecked(short_only)})")
+    thin = {"verdict": "unchecked", "pieces": 40, "short": 10, "unplaced": 35, "placed": 5}
+    check("5 pieces placed" in H.why_unchecked(thin) and str(H.FAIL_PLACED) in H.why_unchecked(thin),
+          f"a run with pieces placed but too few says that instead ({H.why_unchecked(thin)})")
+    check(H.why_unchecked({"verdict": "pass", "pieces": 0, "short": 9}) == "",
+          "and a run that was checked has no reason to give")
+    check(H.why_unchecked({"verdict": "unchecked", "pieces": 0, "short": 0, "placed": 0})
+          == "no eukaryotic SSU pieces at all",
+          "a run with no pieces at all is distinguished from one whose pieces were too short")
+    # the real rows that prompted this: all short, none placed, none unplaced
+    for pieces, short in ((0, 625), (0, 34)):
+        r = {"verdict": "unchecked", "pieces": pieces, "short": short, "unplaced": 0, "placed": 0}
+        check("too short" in H.why_unchecked(r), f"the Ottawa-style row ({short} short) reads as too short")
+
     tax = H.load_taxonomy(t / "taxonomy.tsv", {"AMF1", "FUN1"})
     check(tax["AMF1"] == TAX["AMF1"], "load_taxonomy splits a path into its names")
+
+    # place_labels() must give exactly what place() + score() gave, batch for batch. Written batches are
+    # reused as they are, so hand-made ones stand in for VSEARCH and nothing is run.
+    pieces = {f"q{i:04d}": "A" * 120 for i in range(H.BATCH + 7)}       # two batches, the second a part
+    pieces["short"] = "A" * (H.MIN_PIECE_BP - 1)
+    names = sorted(pieces)
+    last_q = sorted(n for n in pieces if n.startswith("q"))[-1]           # in the second batch
+    rows = {"q0000": [("AMF1", 99.0), ("AMF2", 99.0)], "q0001": [("FUN1", 99.0)],
+            "q0002": [("AMF1", 80.0)], "q0003": [("AMF1", 99.0), ("PLANT", 99.0)],
+            last_q: [("AMF2", 96.0)]}
+    pw = t / "place"
+    pw.mkdir()
+    for k in range(0, len(names), H.BATCH):
+        lines = [f"{n}\t{tgt}\t{idy}\n" for n in names[k:k + H.BATCH] for tgt, idy in rows.get(n, [])]
+        (pw / f"{k // H.BATCH:05d}.tsv").write_text("".join(lines))
+    pargs = types.SimpleNamespace(taxonomy=t / "taxonomy.tsv", vsearch="false", threads=1,
+                                  silva=t / "nope.fasta")
+    log = t / "vsearch.log"
+    hits = H.place(pieces, pw, pargs, log)
+    old = H.score(pieces, hits, H.load_taxonomy(pargs.taxonomy, {x for v in hits.values() for x, _ in v}))
+    labels = H.place_labels(pieces, pw, pargs, log)
+    new = H.score_labels(pieces, labels)
+    check(old == new, f"place_labels and score_labels give exactly place and score's row\n   {old}\n   {new}")
+    check(new["placed"] == 5 and new["unplaced"] == H.BATCH + 2 and new["short"] == 1,
+          f"over two batches, with a placed piece in each ({new['placed']} placed, {new['short']} short)")
+    tax_all = H.load_taxonomy(pargs.taxonomy, {x for v in rows.values() for x, _ in v})
+    check(all(labels[q] == H.piece_label(hs, tax_all) for q, hs in rows.items()),
+          "and label every placed piece exactly as piece_label does on the same hits")
+    check(labels["q0000"] == ("amf", None) and labels["q0003"] == ("other", None)
+          and labels[last_q] == ("amf", "Gigaspora"),
+          f"across genera no genus is named, a mixed piece is other, one genus is named ({labels[last_q]})")
+    check(not log.exists(), "with every batch already written, VSEARCH is never run")
+
+    # Sampling (section 5, choice 5): the same pieces every time, and a verdict only where it is decisive
+    many = {f"p{i:05d}": "A" * 120 for i in range(10_000)}
+    s1 = H.sample_of(many, "SRR1", 3000)
+    check(len(s1) == 3000 and s1 == H.sample_of(many, "SRR1", 3000),
+          "sample_of draws the asked-for number, and the same pieces on a rerun")
+    check(H.sample_of(many, "SRR2", 3000) != s1, "a different run draws different pieces")
+    check(set(s1) <= set(many) and all(many[k] == v for k, v in s1.items()),
+          "and the pieces it draws are the run's own")
+    check(H.sample_of({"a": "AC"}, "SRR1", 3000) == {"a": "AC"}, "a run with fewer pieces than asked keeps all")
+
+    # sample_stands: clear of both thresholds either way, or the run is placed in full
+    check(H.sample_stands({"amf": 1, "fungal": 1, "placed": 2930}),
+          "an estimate far past the fail floor stands (SRR15311779's own numbers)")
+    check(not H.sample_stands({"amf": 1, "fungal": 1, "placed": 120}),
+          "one just past the fail floor does not: halved it would read unchecked")
+    check(not H.sample_stands({"amf": 12, "fungal": 20, "placed": 400}),
+          "nor one just past the pass floor of 10 AMF pieces")
+    check(H.sample_stands({"amf": 60, "fungal": 100, "placed": 400}),
+          "a comfortable pass stands, and the share test cannot be moved by scaling")
+    check(H.sample_stands({"amf": 1, "fungal": 2, "placed": 9}),
+          "and so does a run with almost nothing placed, which is unchecked either way")
+    for bad in ({"amf": 1, "fungal": 1, "placed": 100}, {"amf": 10, "fungal": 10, "placed": 400}):
+        check(not H.sample_stands(bad), f"a count sitting exactly on a threshold is never decisive ({bad})")
+
+    # check_run end to end: the sample alone where it is decisive, the whole run where it is not
+    def batches_for(names, folder, rows):
+        folder.mkdir(parents=True, exist_ok=True)
+        for k in range(0, len(names), H.BATCH):
+            folder.joinpath(f"{k // H.BATCH:05d}.tsv").write_text(
+                "".join(f"{n}\t{tgt}\t{idy}\n" for n in names[k:k + H.BATCH] for tgt, idy in rows.get(n, [])))
+
+    for case, hit, want_full in (("decisive", [("PLANT", 99.0)], False),
+                                 ("borderline", [("PLANT", 99.0)], True)):
+        d = t / f"run_{case}"
+        d.mkdir()
+        run, size, n = f"SRR{case}", 1000, 100
+        pieces = {f"p{i:05d}": "A" * 120 for i in range(size)}
+        (d / f"{run}.fasta").write_text("".join(f">{k}\n{v}\n" for k, v in sorted(pieces.items())))
+        drawn = sorted(H.sample_of(pieces, run, n))
+        # decisive: every sampled piece placed -> est 1,000, ten times the floor. borderline: ten placed
+        # -> est 100, exactly the floor, so the run must be placed in full.
+        rows2 = {q: hit for q in (drawn if case == "decisive" else drawn[:10])}
+        batches_for(drawn, d / "host" / "place" / run / "sample", rows2)
+        batches_for(sorted(pieces), d / "host" / "place" / run / "all", {q: hit for q in sorted(pieces)[:97]})
+        cargs = types.SimpleNamespace(out=d, taxonomy=t / "taxonomy.tsv", vsearch="false",
+                                      threads=1, silva=t / "nope.fasta", sample=n, keep_batches=True)
+        got = H.check_run(run, d / f"{run}.fasta", cargs)
+        check(got["of_pieces"] == size, f"{case}: the row carries the run's own piece count")
+        check((got["sampled"] == size) is want_full,
+              f"{case}: sampled is {got['sampled']} of {size}, and the run was "
+              f"{'placed in full' if want_full else 'settled on the sample'}")
+        check(got["verdict"] == ("unchecked" if want_full else "fail"),
+              f"{case}: the verdict is {got['verdict']}")
+        check((d / "host" / f"{run}.json").exists(), f"{case}: the row is written for the rerun")
     try:
         H.load_taxonomy(t / "taxonomy.tsv", {"AMF1", "NOPE"})
         fails.append("refusal, a target missing from taxonomy.tsv: the script went on")
@@ -326,17 +433,194 @@ if (root / "phase0" / "scripts" / "run_t1.py").exists():
                                                       ssuplex="sh", threads=1), good)
             check(got["per_origin"] == {"eukaryota": 1} and got["reads"] == 1,
                   f"pieces_of returns SSUplex's counts (--keep-reads {keep})")
-            check((w / "pieces" / "SRRZ.fasta").read_text() == ">p\nACGT\n",
-                  f"and writes the run's pieces (--keep-reads {keep})")
+            check((w / "pieces" / "SRRZ.fasta").read_text() == ">p/1\nACGT\n",
+                  f"and writes the run's pieces, named for the mate (--keep-reads {keep})")
             check((r / "fetch.json").exists() is keep,
                   f"the reads are {'kept' if keep else 'deleted'} with --keep-reads {keep}")
+
+        # Both mates of a spot carry the same first word, so the pieces are named for their mate
+        seen = set()
+        one = R1A.tag_pieces(">SRR1.2913 len=100\nACGT\n>SRR1.5 x\nTTTT\n", "1", seen)
+        two = R1A.tag_pieces(">SRR1.2913 len=90\nGGGG\n", "2", seen)
+        check(one + two == ">SRR1.2913/1\nACGT\n>SRR1.5/1\nTTTT\n>SRR1.2913/2\nGGGG\n",
+              "tag_pieces names each piece for its mate, so the two mates can go in one file")
+        check(R1A.tag_pieces(">SRR1.7\nAA\n>SRR1.7\nCC\n", "1", set())
+              == ">SRR1.7/1\nAA\n>SRR1.7/1.2\nCC\n",
+              "and a name repeated inside one mate still comes out unique")
+        pf = t / "pieces_both_mates.fasta"
+        pf.write_text(one + two)
+        check(len(H.read_fasta(pf)) == 3, "and the host check reads all three pieces")
+
+        # repair_pieces rescues a file the old code wrote, so nothing has to be fetched again
+        bad = t / "bad.fasta"
+        bad.write_text(">SRR1.2913 a\nACGT\n>SRR1.5\nTTTT\n>SRR1.2913 b\nGGGG\n>SRR1.2913 c\nCCCC\n")
+        n = R1A.repair_pieces(bad)
+        got = H.read_fasta(bad)
+        check(n == 2 and len(got) == 4 and sorted(got.values()) == ["ACGT", "CCCC", "GGGG", "TTTT"],
+              f"repair_pieces makes a written file's names unique and keeps every piece ({n} changed)")
+        check(R1A.repair_pieces(bad) == 0, "and changes nothing the second time")
+        good = t / "good.fasta"
+        good.write_text(">a\nAC\n>b\nGT\n")
+        check(R1A.repair_pieces(good) == 0 and good.read_text() == ">a\nAC\n>b\nGT\n",
+              "and leaves a file whose names are already unique exactly as it is")
     finally:
         shutil.rmtree(t, ignore_errors=True)
 else:
     print("part 3 skipped: no phase0/ checkout", file=sys.stderr)
 
 # ==============================================================================
+
+# ================================================================== part 4 ===
+def part4():
+    """The fetch-ahead: one run's reads come down while the run before it is placed, and the loop never
+    starts a run whose fetch is still running."""
+    print("part 4: fetching a run ahead")
+    t = Path(tempfile.mkdtemp())
+    try:
+        work, db, survey = t / "work", t / "db", t / "survey"
+        for d in (work, db / "silva", survey):
+            d.mkdir(parents=True)
+        (db / "manifest.json").write_text("{}")
+        (db / "silva" / "fasta.fa").write_text(">x\nACGT\n")
+        (db / "silva" / "tax.tsv").write_text("accession\tpath\n")
+        (db / "silva" / "manifest.json").write_text(json.dumps(
+            {"fasta": str(db / "silva" / "fasta.fa"), "taxonomy": str(db / "silva" / "tax.tsv")}))
+        runs = [f"SRR{i}" for i in range(4)]
+        done_run = "SRRdone"                          # already placed in an earlier pass: never fetch it
+        runs.insert(2, done_run)
+        (work / "pieces").mkdir(parents=True, exist_ok=True)
+        (work / "pieces" / f"{done_run}.fasta").write_text(">p/1\nACGT\n")
+        (work / "pieces" / f"{done_run}.ssuplex.json").write_text('{"per_origin": {}, "reads": 1}')
+        (survey / "expected_hosts.tsv").write_text(
+            "run\texpect\tplatform\twhy\n" + "".join(f"{r}\tpass\tshort\ttest\n" for r in runs))
+
+        events, lock = [], threading.Lock()
+
+        def note(what, run):
+            with lock:
+                events.append((what, run))
+
+        def fake_fetch(run, reads, spots, args):
+            note("fetch starts", run)
+            time.sleep(0.25)                          # the download
+            note("fetch ends", run)
+            (reads / run).mkdir(parents=True, exist_ok=True)
+            (reads / run / "fetch.json").write_text("{}")
+            return {"run": run, "spots": 1}, True
+
+        def fake_pieces(run, want, args, p0):
+            note("run starts", run)
+            if (args.work / "pieces" / f"{run}.fasta").exists() \
+                    and (args.work / "pieces" / f"{run}.ssuplex.json").exists():
+                note("run ends", run)                 # as the real pieces_of returns early
+                return {"per_origin": {R1A.PIECES: 1}, "reads": 1, "seconds": {}}
+            if not (args.work / "reads" / run / "fetch.json").exists():
+                raise AssertionError(f"{run} was processed before its reads were fetched")
+            time.sleep(0.25)                          # fasta and SSUplex
+            (args.work / "pieces" / f"{run}.fasta").write_text(">p/1\nACGT\n")
+            note("run ends", run)
+            return {"per_origin": {R1A.PIECES: 1}, "reads": 1, "seconds": {"fetch": 0.25}}
+
+        real_modules, real_pieces = R1A.phase0_modules, R1A.pieces_of
+        real_check = R1A.H.check_run          # run_stage1a holds its own host_check module
+        try:
+            R1A.phase0_modules = lambda _: types.SimpleNamespace(
+                T=types.SimpleNamespace(SPOTS={"short": 1}, fetch=fake_fetch), AR=None, DB=None, M=None)
+            R1A.pieces_of = fake_pieces
+            R1A.H.check_run = lambda run, fasta, args: {"run": run, "verdict": "pass", "amf": 1, "fungal": 1,
+                                                    "placed": 1}
+            R1A.main(["--work", str(work), "--db", str(db), "--survey", str(survey),
+                      "--phase0", str(root / "phase0"), "--fastq-dump", "sh", "--ssuplex", "sh",
+                      "--vsearch", "sh", "--retry-passes", "0", "--only"] + runs)
+        finally:
+            R1A.phase0_modules, R1A.pieces_of = real_modules, real_pieces
+            R1A.H.check_run = real_check
+
+        order = [f"{w}:{r}" for w, r in events]
+        check([r for w, r in events if w == "run starts"] == runs,
+              f"the runs are processed in order ({len(events)} events)")
+        # the proof of overlap: SRR1's fetch starts before SRR0 has finished being processed
+        check(order.index("fetch starts:SRR1") < order.index("run ends:SRR0"),
+              "the next run's fetch starts while this one is still being processed")
+        for r in runs:
+            if r == done_run:
+                continue                              # never fetched, so there is nothing to wait for
+            check(order.index("fetch ends:" + r) < order.index("run starts:" + r),
+                  f"{r} is not processed until its own fetch has finished")
+        check(sum(1 for w, r in events if w == "fetch starts") == len(runs) - 1,
+              "every run is fetched exactly once")
+        check("fetch starts:" + done_run not in order,
+              "a run whose pieces are already written is never fetched, so a restart costs no download")
+
+        # A run that will not fetch must not end the others (one killed a job 40 runs in, 2026-12-22)
+        bad = "SRRbad"
+        runs2 = runs[:2] + [bad] + runs[2:]
+        (survey / "expected_hosts.tsv").write_text(
+            "run\texpect\tplatform\twhy\n" + "".join(f"{r}\tpass\tshort\ttest\n" for r in runs2))
+        w2 = t / "work_bad"
+        (w2 / "pieces").mkdir(parents=True)
+
+        def pieces_or_die(run, want, args, p0):
+            if run == bad:
+                raise RuntimeError(f"{run}: fastq-dump failed 3 times")
+            return fake_pieces(run, want, args, p0)
+
+        def fetch2(run, reads, spots, args):
+            if run == bad:
+                raise RuntimeError(f"{run}: fastq-dump failed 3 times")
+            return fake_fetch(run, reads, spots, args)
+
+        real2, real_check2 = R1A.pieces_of, R1A.H.check_run
+        try:
+            R1A.pieces_of = pieces_or_die
+            R1A.H.check_run = lambda run, fasta, args: {"run": run, "verdict": "pass", "amf": 1,
+                                                        "fungal": 1, "placed": 1}
+            R1A.phase0_modules = lambda _: types.SimpleNamespace(
+                T=types.SimpleNamespace(SPOTS={"short": 1}, fetch=fetch2), AR=None, DB=None, M=None)
+            got2 = R1A.main(["--work", str(w2), "--db", str(db), "--survey", str(survey),
+                             "--phase0", str(root / "phase0"), "--fastq-dump", "sh", "--ssuplex", "sh",
+                             "--vsearch", "sh", "--retry-passes", "0", "--only"] + runs2)
+            done2 = [r["run"] for r in got2]
+            check(len(done2) == len(runs), f"the other {len(runs)} runs finish when one cannot be fetched "
+                                           f"({len(done2)} done)")
+            check(bad not in done2, "and the one that failed has no row, so the next pass tries it again")
+
+            # and a retry pass picks up a run that failed only because the network was briefly down
+            tries = {"n": 0}
+
+            def flaky(run, want_, args, p0):
+                if run == bad:
+                    tries["n"] += 1
+                    if tries["n"] < 2:                # fails the first pass, works on the retry
+                        raise RuntimeError(f"{run}: fastq-dump failed 3 times")
+                return fake_pieces(run, want_, args, p0)
+
+            R1A.pieces_of = flaky
+            R1A.phase0_modules = lambda _: types.SimpleNamespace(   # the fetch works; only the run fails
+                T=types.SimpleNamespace(SPOTS={"short": 1}, fetch=fake_fetch), AR=None, DB=None, M=None)
+            w3 = t / "work_retry"
+            (w3 / "pieces").mkdir(parents=True)
+            got3 = R1A.main(["--work", str(w3), "--db", str(db), "--survey", str(survey),
+                             "--phase0", str(root / "phase0"), "--fastq-dump", "sh", "--ssuplex", "sh",
+                             "--vsearch", "sh", "--retry-passes", "1", "--retry-wait", "0",
+                             "--only"] + runs2)
+            check(bad in [r["run"] for r in got3],
+                  f"a retry pass recovers a run that failed on a blip ({tries['n']} attempts)")
+            check(len(got3) == len(runs2), f"and every run then has a row ({len(got3)} of {len(runs2)})")
+        except SystemExit as e:
+            check(False, f"one failed run ended the whole pass: {e}")
+        finally:
+            R1A.pieces_of, R1A.H.check_run = real2, real_check2
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
+if R1A is not None:
+    part4()
+
 print("\n".join(f"FAIL: {x}" for x in fails) if fails else
-      "PASS: check_host_check (the rule at every edge, the genus, the SILVA names, stage 1a scoring; "
+      "PASS: check_host_check (the rule at every edge, the genus, the SILVA names, stage 1a scoring, the fetch-ahead; "
       "the committed expected list against Phase 0; and run_stage1a's read handling)")
 sys.exit(1 if fails else 0)
+
+

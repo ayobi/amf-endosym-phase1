@@ -35,7 +35,9 @@ import argparse
 import csv
 import json
 import os
+import random
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -56,8 +58,10 @@ EUKARYOTA_NAME = "Eukaryota"
 PASS_PIECES = 10            # the power rule's N >= 10
 PASS_SHARE = 10             # E2's and E5's ten-fold
 FAIL_PLACED = 100           # below this there is too little eukaryotic SSU to tell
-COLS = ["run", "verdict", "amf", "fungal", "placed", "pieces", "short", "unplaced", "other",
-        "amf_genus", "amf_genus_pieces", "top_genus", "top_genus_pieces"]
+SAMPLE = 3000               # pieces placed in the first pass (section 5, choice 5)
+SAMPLE_MARGIN = 2           # how far clear of a threshold an estimate must be to stand on the sample
+COLS = ["run", "verdict", "why", "amf", "fungal", "placed", "pieces", "short", "unplaced", "other",
+        "amf_genus", "amf_genus_pieces", "top_genus", "top_genus_pieces", "sampled", "of_pieces"]
 NOT_A_NAME = re.compile(r"^(uncultured|unidentified|metagenome|environmental|incertae)", re.IGNORECASE)
 
 
@@ -116,6 +120,22 @@ def piece_label(hits, tax):
     return group, genus
 
 
+def why_unchecked(row):
+    """Why a run came out unchecked, in a few words. Two quite different things are called unchecked and
+    the word alone hides which: a run whose pieces are all under the 60 bp floor cannot be checked at all,
+    while a run with pieces placed but too few of them has simply shown too little. Worked out from the
+    counts the row already holds, so a row written before this column existed can be filled in without
+    placing anything again (stage 1a, 2026-12-28)."""
+    if row.get("verdict") != "unchecked":
+        return ""
+    pieces, short = int(row.get("pieces") or 0), int(row.get("short") or 0)
+    if pieces == 0 and short > 0:
+        return f"no piece reached {MIN_PIECE_BP} bp; the reads are too short to place"
+    if pieces == 0:
+        return "no eukaryotic SSU pieces at all"
+    return f"only {row.get('placed', 0)} pieces placed, under the {FAIL_PLACED} a verdict needs"
+
+
 def verdict(counts):
     """The run's verdict from its counts, by the rule of section 5."""
     a, f, e = counts["amf"], counts["fungal"], counts["placed"]
@@ -126,10 +146,31 @@ def verdict(counts):
     return "unchecked"
 
 
-def score(pieces, hits, tax):
+def sample_of(pieces, run, n):
+    """n of a run's pieces, drawn at random but the same every time: the run's own accession is the seed, so
+    a rerun places the same pieces and gives the same row. Fewer than n pieces: all of them."""
+    names = sorted(pieces)
+    if len(names) <= n:
+        return pieces
+    return {k: pieces[k] for k in random.Random(run).sample(names, n)}
+
+
+def sample_stands(counts, factor=SAMPLE_MARGIN):
+    """Whether a sample settles the verdict: the same verdict when its estimate is `factor` too high and
+    `factor` too low. The share test (a * 10 >= f) is a ratio, so scaling cannot move it; what this really
+    asks is whether the estimate is clear of the two count thresholds. A run that is not clear is placed in
+    full, so sampling never changes a verdict, only how long an easy run takes."""
+    lo = {k: v / factor for k, v in counts.items()}
+    hi = {k: v * factor for k, v in counts.items()}
+    return verdict(lo) == verdict(hi) == verdict(counts)
+
+
+def score(pieces, hits, tax, labels=None):
     """One run's row of COLS, without its name: the counts, the verdict and the genus to report.
-    pieces: {name: sequence}; hits: {name: [(target, identity)]}; tax: {target: path as a list}.
-    A fungal piece counts an AMF piece too, as the rule's a >= f / 10 reads."""
+    pieces: {name: sequence}; hits: {name: [(target, identity)]}; tax: {target: path as a list}. With
+    labels, {name: (group, genus)} is used instead of hits and tax, which place_labels() works out batch by
+    batch so a run's hits are never all in memory at once. A fungal piece counts an AMF piece too, as the
+    rule's a >= f / 10 reads."""
     counts = Counter()
     genera, all_genera = Counter(), Counter()
     for name, seq in pieces.items():
@@ -137,7 +178,8 @@ def score(pieces, hits, tax):
             counts["short"] += 1
             continue
         counts["pieces"] += 1
-        group, genus = piece_label(hits.get(name, []), tax)
+        group, genus = labels.get(name, ("unplaced", None)) if labels is not None \
+            else piece_label(hits.get(name, []), tax)
         if group == "unplaced":
             counts["unplaced"] += 1
             continue
@@ -160,6 +202,7 @@ def score(pieces, hits, tax):
     row["amf_genus_pieces"] = top[0][1] if top else 0
     row["top_genus"] = top_any[0][0] if top_any else ""
     row["top_genus_pieces"] = top_any[0][1] if top_any else 0
+    row["why"] = why_unchecked(row)
     return row
 
 
@@ -179,12 +222,14 @@ def load_taxonomy(path, targets):
     return tax
 
 
-def place(queries, work, args, log):
+def place(queries, work, args, log, collect=True):
     """{name: [(target, identity)]} for every query placed, from VSEARCH with entry 8's command, in batches
-    of BATCH. A finished batch is kept, so an interrupted run goes on where it stopped."""
+    of BATCH. A finished batch is kept, so an interrupted run goes on where it stopped. With collect=False
+    the hits are not held: the batch files are written and their paths returned, for place_labels()."""
     work.mkdir(parents=True, exist_ok=True)
     names = sorted(queries)
-    hits = {}
+    done = []
+    hits = {} if collect else None
     for k in range(0, len(names), BATCH):
         part = names[k:k + BATCH]
         out = work / f"{k // BATCH:05d}.tsv"
@@ -204,24 +249,84 @@ def place(queries, work, args, log):
                 raise RuntimeError(f"VSEARCH failed on batch {k // BATCH} (exit {p.returncode}); see {log}")
             os.replace(tmp, out)
             fa.unlink(missing_ok=True)
+        done.append(out)
+        if hits is None:
+            continue
         for line in open(out):
             q, t, i = line.rstrip("\n").split("\t")
             hits.setdefault(q, []).append((t, float(i)))
-    return hits
+    return done if hits is None else hits
+
+
+def place_labels(queries, work, args, log):
+    """{name: (group, genus)} for every query, placed batch by batch. Entry 19's problem, met again in
+    Phase 1: VSEARCH keeps every tied top hit and short SSU pieces tie with thousands of SILVA sequences,
+    about 10,500 a piece, so holding every hit of a whole run at once is tens of gigabytes and the kernel
+    kills it (SRR15311779, 33,691 pieces, 2026-12-17). Only each piece's (group, genus) is needed, so a
+    batch is read, labelled and dropped. The hits and the labels are exactly place()'s, batch for batch."""
+    files = place(queries, work, args, log, collect=False)
+    targets = set()
+    for f in files:                                   # the distinct SILVA records, names only
+        for line in open(f):
+            targets.add(line.split("\t", 2)[1])
+    tax = load_taxonomy(args.taxonomy, targets) if targets else {}
+    labels, keep = {}, {}
+    for f in files:
+        batch = {}
+        for line in open(f):
+            q, t, i = line.rstrip("\n").split("\t")
+            batch.setdefault(q, []).append((keep.setdefault(t, t), float(i)))
+        for q, hs in batch.items():
+            labels[q] = piece_label(hs, tax)
+    return labels
+
+
+def score_labels(pieces, labels):
+    """score() from each piece's (group, genus) instead of its hits."""
+    return score(pieces, None, None, labels=labels)
 
 
 def check_run(run, fasta, args):
     """One run's row, placing its pieces unless <out>/host/<run>.json is already there."""
     done = args.out / "host" / f"{run}.json"
     if done.exists():
-        return json.loads(done.read_text())
+        row = json.loads(done.read_text())
+        for c in COLS:                                # a row written before a column existed
+            row.setdefault(c, "")
+        if not row["why"]:
+            row["why"] = why_unchecked(row)           # from the counts, so nothing is placed again
+        return row
     pieces = read_fasta(fasta)
     work = args.out / "host" / "place" / run
-    hits = place(pieces, work, args, args.out / "host" / "vsearch.log") if pieces else {}
-    tax = load_taxonomy(args.taxonomy, {t for v in hits.values() for t, _ in v}) if hits else {}
-    row = {"run": run, **score(pieces, hits, tax)}
+    log = args.out / "host" / "vsearch.log"
+    n = getattr(args, "sample", None)
+    n = SAMPLE if n is None else n                    # --sample 0 places every run in full
+
+    # First pass: a sample. Placing every piece of an RNA run takes hours (SRR15311779: 33,691 pieces,
+    # 8,500 s), and the verdict rarely needs them all, so the run is placed in full only where the sample
+    # leaves it close to a threshold. Section 5, choice 5.
+    taken = sample_of(pieces, run, n) if n else pieces
+    labels = place_labels(taken, work / "sample", args, log) if taken else {}
+    row = score(taken, None, None, labels=labels)
+    row["sampled"], row["of_pieces"] = len(taken), len(pieces)
+    if len(taken) < len(pieces):
+        scale = len(pieces) / len(taken)
+        est = {k: row[k] * scale for k in ("amf", "fungal", "placed")}
+        row["verdict"] = verdict(est)
+        row["why"] = why_unchecked(row)
+        if not sample_stands(est):
+            labels = place_labels(pieces, work / "all", args, log)
+            row = score(pieces, None, None, labels=labels)
+            row["sampled"], row["of_pieces"] = len(pieces), len(pieces)
+    row = {"run": run, **row}
     done.parent.mkdir(parents=True, exist_ok=True)
     write_atomic(done, json.dumps(row, indent=1) + "\n")
+    if not getattr(args, "keep_batches", False):
+        # A run's batch files are its hits on disk: 1.2 GB a batch, measured, so 82 GB for a run of 33,691
+        # pieces placed in full. They exist so an interrupted placement resumes; once the row is written
+        # they are spent, and 616 RNA runs of them would fill the disk many times over. The row itself is
+        # what resumes the run (the <run>.json above).
+        shutil.rmtree(work, ignore_errors=True)
     return row
 
 
@@ -253,6 +358,13 @@ def report(rows, expected, names, genera, inputs):
     counts = Counter(r["verdict"] for r in rows)
     for v in ("pass", "fail", "unchecked"):
         out.append(f"| {v} | {counts[v]:,} |")
+    why = Counter(r["why"] for r in rows if r["verdict"] == "unchecked" and r.get("why"))
+    if why:
+        out += ["", "Unchecked is not one thing. A run whose pieces are all under the "
+                f"{MIN_PIECE_BP} bp floor cannot be checked at all; one with pieces placed but too few of "
+                "them has shown too little.", "", "| Why unchecked | Runs |", "|---|---:|"]
+        for reason, k in why.most_common():
+            out.append(f"| {reason} | {k:,} |")
     out += ["", "## The AMF names in SILVA", "",
             "The check rests on these names being in the SILVA file it searches.", "",
             "| Name | Records |", "|---|---:|"]
@@ -283,7 +395,8 @@ def report(rows, expected, names, genera, inputs):
     out += ["## Every run", "", "| " + " | ".join(COLS) + " |",
             "|" + "---|" * len(COLS)]
     for r in sorted(rows, key=lambda r: r["run"]):
-        out.append("| " + " | ".join(f"{r[c]:,}" if isinstance(r[c], int) else str(r[c]) for c in COLS) + " |")
+        out.append("| " + " | ".join(f"{r[c]:,}" if isinstance(r.get(c), int) else str(r.get(c, ""))
+                                     for c in COLS) + " |")
     out += ["", "## Inputs", ""] + [f"- `{x}`" for x in inputs] + [""]
     return "\n".join(out)
 
