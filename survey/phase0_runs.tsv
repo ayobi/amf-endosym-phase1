@@ -1,0 +1,705 @@
+run	unit	control_id	scored	kind	platform	prep	layout	bioproject	year	lab	isolate	route	reuse	note
+DRR063509	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJDB4945		NIBB	Rhizophagus DAOM 197198	ssu+singlem		
+DRR063510	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJDB4945		NIBB	Rhizophagus DAOM 197198	ssu+singlem		
+DRR121632	R. clarus HR1		yes	DNA	short	dna	PAIRED	PRJDB6444	2000	NIBB	Rhizophagus HR1	ssu+singlem		
+DRR121633	R. clarus HR1		yes	DNA	short	dna	PAIRED	PRJDB6444	2000	NIBB	Rhizophagus HR1	ssu+singlem		
+ERR5162029	Glomus sp. acp3		yes	DNA	short	dna	PAIRED	PRJEB19799		WELLCOME SANGER INSTITUTE	Glomus acp3	ssu+singlem		
+SRR34342159	SAMN49764231 (Funneliformis mosseae)		yes	DNA	short	dna	PAIRED	PRJNA1285418	2024	HEBEI UNIVERSITY	none	ssu+singlem		
+SRR34342160	SAMN49764230 (Funneliformis mosseae)		yes	DNA	short	dna	PAIRED	PRJNA1285418	2024	HEBEI UNIVERSITY	none	ssu+singlem		
+SRR34342161	SAMN49764229 (Funneliformis mosseae)		yes	DNA	short	dna	PAIRED	PRJNA1285418	2024	HEBEI UNIVERSITY	none	ssu+singlem		
+SRR36098601	BEG34 B+		yes	DNA	short	dna	PAIRED	PRJNA1364746		Ottawa	Gigaspora BEG34	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR36103000	BEG34 B-		yes	DNA	short	dna	PAIRED	PRJNA1364746		Ottawa	Gigaspora BEG34	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR567416	R. irregularis DAOM 197198		yes	DNA	short	dna	SINGLE	PRJNA174749		UDEM	Rhizophagus DAOM 197198	ssu+singlem		
+SRR567417	Rhizophagus sp. MUCL 46240		yes	DNA	short	dna	SINGLE	PRJNA174749		UDEM	Rhizophagus MUCL 46240	ssu+singlem		
+SRR567418	Rhizophagus sp. MUCL 46240		yes	DNA	short	dna	SINGLE	PRJNA174749		UDEM	Rhizophagus MUCL 46240	ssu+singlem		
+SRR567419	SAMN01163694 (Oehlia diaphana)		yes	DNA	short	dna	SINGLE	PRJNA174749		UDEM	none	ssu+singlem		
+SRR627505	R. irregularis DAOM 197198		yes	DNA	short	dna	SINGLE	PRJNA174749		UDEM	Rhizophagus DAOM 197198	ssu+singlem		
+SRR1046100	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJNA230015		BGI	Rhizophagus DAOM 197198	ssu+singlem		
+SRR1046109	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJNA230015		BGI	Rhizophagus DAOM 197198	ssu+singlem		
+SRR1046110	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJNA230015		BGI	Rhizophagus DAOM 197198	ssu+singlem		
+SRR1046111	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJNA230015		BGI	Rhizophagus DAOM 197198	ssu+singlem		
+SRR1046112	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJNA230015		BGI	Rhizophagus DAOM 197198	ssu+singlem		
+SRR1046113	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJNA230015		BGI	Rhizophagus DAOM 197198	ssu+singlem		
+SRR2046220	SAMN03702692 (Rhizophagus irregularis)		yes	DNA	short	dna	PAIRED	PRJNA268659	2001	Lausanne	none	ssu+singlem		
+SRR3176717	SAMN03702692 (Rhizophagus irregularis)		yes	DNA	short	dna	PAIRED	PRJNA268659	2001	Lausanne	none	ssu+singlem		
+SRR2725260	R. irregularis A1		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2725843	R. irregularis A1		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2725844	R. irregularis A1		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2725845	R. irregularis A4		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A4	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726137	R. irregularis A4		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A4	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726139	R. irregularis A4		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A4	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726140	R. irregularis A4		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A4	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726673	R. irregularis A5		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A5	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726676	R. irregularis A5		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A5	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726677	R. irregularis A5		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus A5	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726679	R. irregularis B3		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus B3	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726836	R. irregularis B3		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus B3	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2726914	R. irregularis B3		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus B3	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2727626	R. irregularis C2		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus C2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2727640	R. irregularis C2		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus C2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2727641	R. irregularis C2		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus C2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR2727643	R. irregularis C2		yes	DNA	short	dna	PAIRED	PRJNA287285	1999	Ottawa	Rhizophagus C2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR5097622	SAMN06130971 (Rhizophagus irregularis)		yes	DNA	short	dna	PAIRED	PRJNA357003	2014	Lausanne	none	ssu+singlem		
+SRR5097623	SAMN06130970 (Rhizophagus irregularis)		yes	DNA	short	dna	PAIRED	PRJNA357003	2014	Lausanne	none	ssu+singlem		
+SRR5097624	SAMN06130968 (Rhizophagus irregularis)		yes	DNA	short	dna	PAIRED	PRJNA357003	2014	Lausanne	none	ssu+singlem		
+SRR5097625	SAMN06130969 (Rhizophagus irregularis)		yes	DNA	short	dna	PAIRED	PRJNA357003	2014	Lausanne	none	ssu+singlem		
+SRR6039993	D. epigaea S1		yes	DNA	short	dna	PAIRED	PRJNA407335	2013	Ithaca	Diversispora S1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR6039994	D. epigaea S1		yes	DNA	short	dna	PAIRED	PRJNA407335	2013	Ithaca	Diversispora S1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR6039995	D. epigaea S1		yes	DNA	short	dna	PAIRED	PRJNA407335	2013	Ithaca	Diversispora S1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR6039996	D. epigaea S1		yes	DNA	short	dna	PAIRED	PRJNA407335	2013	Ithaca	Diversispora S1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR6039997	D. epigaea S1		yes	DNA	short	dna	PAIRED	PRJNA407335	2013	Ithaca	Diversispora S1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR6039998	D. epigaea S1		yes	DNA	short	dna	PAIRED	PRJNA407335	2013	Ithaca	Diversispora S1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR7418134	G. cerebriforme JS1		yes	DNA	short	dna	PAIRED	PRJNA477348	1999	Ottawa	Glomus JS1	ssu+singlem		
+SRR7418135	G. cerebriforme JS1		yes	DNA	short	dna	PAIRED	PRJNA477348	1999	Ottawa	Glomus JS1	ssu+singlem		
+SRR7418169	O. diaphana SD1		yes	DNA	short	dna	PAIRED	PRJNA477348	1998	Ottawa	Oehlia SD1	ssu+singlem		
+SRR7418170	O. diaphana SD1		yes	DNA	short	dna	PAIRED	PRJNA477348	1998	Ottawa	Oehlia SD1	ssu+singlem		
+SRR7418171	R. irregularis SL1		yes	DNA	short	dna	PAIRED	PRJNA477348		Ottawa	Rhizophagus SL1	ssu+singlem		
+SRR7418172	R. irregularis SL1		yes	DNA	short	dna	PAIRED	PRJNA477348		Ottawa	Rhizophagus SL1	ssu+singlem		
+SRR10215375	BEG34 B+		yes	DNA	short	dna	PAIRED	PRJNA575165	2015	Torino	Gigaspora BEG34	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR10215376	BEG34 B+		yes	DNA	short	dna	PAIRED	PRJNA575165	2015	Torino	Gigaspora BEG34	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR10215377	BEG34 B+		yes	DNA	short	dna	PAIRED	PRJNA575165	2015	Torino	Gigaspora BEG34	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR11466073	G. pyriformis uo1		yes	DNA	short	dna	PAIRED	PRJNA610605	2018	Ottawa	Geosiphon uo1	ssu+singlem		
+SRR12881897	Rhizophagus sp. LPA8		yes	DNA	short	dna	PAIRED	PRJNA670049	2017	Lausanne	Rhizophagus LPA8	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR12881898	Rhizophagus sp. LPA8		yes	DNA	short	dna	PAIRED	PRJNA670049	2017	Lausanne	Rhizophagus LPA8	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR12881899	Rhizophagus sp. LPA8		yes	DNA	short	dna	PAIRED	PRJNA670049	2017	Lausanne	Rhizophagus LPA8	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR12881900	R. irregularis A2		yes	DNA	short	dna	PAIRED	PRJNA670049	2017	Lausanne	Rhizophagus A2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR12881901	R. irregularis A2		yes	DNA	short	dna	PAIRED	PRJNA670049	2017	Lausanne	Rhizophagus A2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR12881902	R. irregularis A2		yes	DNA	short	dna	PAIRED	PRJNA670049	2017	Lausanne	Rhizophagus A2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR12881903	R. irregularis A2		yes	DNA	short	dna	PAIRED	PRJNA670049	2017	Lausanne	Rhizophagus A2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR15179499	R. irregularis C3		yes	DNA	short	dna	PAIRED	PRJNA747641	2020	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu+singlem		
+SRR15461854	R. irregularis 4401		yes	DNA	short	dna	PAIRED	PRJNA754762	2020	Ottawa	Rhizophagus 4401	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR15461855	R. irregularis DAOM 197198		yes	DNA	short	dna	PAIRED	PRJNA754762	2020	Ottawa	Rhizophagus DAOM 197198	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR15461856	R. irregularis 4401		yes	DNA	short	dna	PAIRED	PRJNA754762	2020	Ottawa	Rhizophagus 4401	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR15461857	R. irregularis B3		yes	DNA	short	dna	PAIRED	PRJNA754762	2020	Ottawa	Rhizophagus B3	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR15461858	R. irregularis C2		yes	DNA	short	dna	PAIRED	PRJNA754762	2020	Ottawa	Rhizophagus C2	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR15461859	R. irregularis A1		yes	DNA	short	dna	PAIRED	PRJNA754762	2020	Ottawa	Rhizophagus A1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR16133645	P. occultum Uo1		yes	DNA	short	dna	PAIRED	PRJNA767608	2017	Ottawa	Paraglomus Uo1	ssu+singlem		
+SRR23080409	R. irregularis SL1		yes	DNA	short	dna	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080410	R. irregularis A5		yes	DNA	short	dna	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080411	R. irregularis A4		yes	DNA	short	dna	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080414	R. irregularis G1		yes	DNA	short	dna	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu+singlem		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR36031820	BEG34 HiFi		yes	DNA	hifi	dna	SINGLE	PRJNA1364746		Ottawa	Gigaspora BEG34	none		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080412	R. irregularis SL1		yes	DNA	hifi	dna	SINGLE	PRJNA922099	2021	Ottawa	Rhizophagus SL1	none		
+SRR23080413	R. irregularis G1		yes	DNA	hifi	dna	SINGLE	PRJNA922099	2021	Ottawa	Rhizophagus G1	none		
+SRR23080426	R. irregularis A5		yes	DNA	hifi	dna	SINGLE	PRJNA922099	2021	Ottawa	Rhizophagus A5	none		
+SRR23080427	R. irregularis A4		yes	DNA	hifi	dna	SINGLE	PRJNA922099	2021	Ottawa	Rhizophagus A4	none		
+SRR23499416	R. irregularis SL1		yes	DNA	hifi	dna	SINGLE	PRJNA922099	2021	Ottawa	Rhizophagus SL1	none		
+SRR25740178	R. irregularis G1		yes	DNA	hifi	dna	SINGLE	PRJNA922099	2021	Ottawa	Rhizophagus G1	none		
+SRR25740179	R. irregularis A4		yes	DNA	hifi	dna	SINGLE	PRJNA922099	2021	Ottawa	Rhizophagus A4	none		
+SRR25740180	R. irregularis A5		yes	DNA	hifi	dna	SINGLE	PRJNA922099	2021	Ottawa	Rhizophagus A5	none		
+DRR023818	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023819	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023820	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023821	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023822	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023823	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023824	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023825	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023826	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023827	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023828	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023829	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023830	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023831	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023832	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023833	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023834	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023835	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023836	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023837	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023838	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023839	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023840	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR023841	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB3195		NIBB	Rhizophagus DAOM 197198	ssu		
+SRR34069958	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA1279835	2025	LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR34069959	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA1279835	2025	LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR34069960	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA1279835	2025	LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR34069961	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA1279835	2025	LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR34069962	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA1279835	2025	LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR34069963	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA1279835	2025	LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR17349072	F. mosseae BR221		yes	RNA	short	unstated	PAIRED	PRJNA792808	2020	TERI	Funneliformis BR221	ssu		
+DRR121634	R. clarus HR1		yes	RNA	short	unstated	PAIRED	PRJDB6444		NIBB	Rhizophagus HR1	ssu		
+SRR1786056	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786057	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786058	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786059	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786060	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786061	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786062	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786063	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786064	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786065	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786066	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786067	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786068	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786069	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786070	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786071	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786072	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786073	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786074	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786075	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1786076	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA274445		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR6249699	BEG34 JGI MT		yes	RNA	short	unstated	PAIRED	PRJNA368422	1990	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+SRR9002094	BEG34 JGI MT		yes	RNA	short	unstated	PAIRED	PRJNA368422	1990	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+SRR23080407	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080408	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080415	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080416	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080417	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080418	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080419	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080420	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080421	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080422	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080423	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080424	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23080425	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619574	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619575	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619576	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619577	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619578	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619579	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619580	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619581	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619582	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619583	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619584	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619585	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619586	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619587	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619588	R. irregularis SL1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus SL1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619589	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619590	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619591	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619592	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619593	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619594	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619595	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619596	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619597	R. irregularis G1		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus G1	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619598	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619599	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619600	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619601	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619602	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619603	R. irregularis A4		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A4	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619604	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR29619605	R. irregularis A5		yes	RNA	short	unstated	PAIRED	PRJNA922099	2021	Ottawa	Rhizophagus A5	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+DRR075746	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB4945		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099680	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4945		NIBB	Rhizophagus DAOM 197198	ssu		
+SRR15179494	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179495	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179496	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179501	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179502	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179503	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179505	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179506	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179507	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179508	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179509	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR15179510	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA747641	2019	WAGENINGEN UNIVERSITY AND RESEARCH	Rhizophagus C3	ssu		
+SRR31872295	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872296	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872297	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872298	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872299	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872300	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872301	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872302	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872303	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872304	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872305	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872306	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872307	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872308	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872309	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR31872310	MUCL 43194 added bacterium		yes	RNA	short	unstated	PAIRED	PRJNA1203428	2023	UCLouvain	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+ERR4314409	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314410	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314411	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314412	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314413	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314414	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314415	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314416	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314417	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314418	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314419	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314420	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314421	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314422	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314423	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314424	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314425	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314426	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314427	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314428	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314429	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314430	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314431	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314432	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314433	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314434	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314435	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314436	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314437	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314438	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314439	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314440	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314441	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314442	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314443	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314444	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314445	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314446	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314447	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314448	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314449	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314450	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314451	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314452	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314453	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314454	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314455	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314456	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314457	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314458	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314459	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314460	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314461	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314462	R. irregularis Sc2 b		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314463	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314464	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314465	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314466	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314467	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314468	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314469	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314470	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314471	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314472	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314473	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314474	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314475	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314476	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314477	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314478	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314479	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314480	R. irregularis Sc2 c		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314481	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314482	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314483	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314484	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314485	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314486	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314487	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314488	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314489	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314490	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314491	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314492	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314493	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314494	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314495	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314496	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314497	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314498	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314499	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314500	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314501	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314502	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314503	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314504	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314505	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314506	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314507	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314508	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314509	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314510	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314511	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314512	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314513	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314514	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314515	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+ERR4314516	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB39188		Lausanne	Rhizophagus Sc2	ssu		
+SRR6363035	G. pyriformis v. Wettstein		yes	RNA	short	unstated	PAIRED	PRJNA420619	2005	LMU MUNICH	Geosiphon v. Wettstein	ssu		
+SRR35108315	SAMN08776983 (fungus metagenome)		yes	RNA	short	unstated	PAIRED	PRJNA445058	2003	JGI	none	ssu		
+SRR6249698	BEG34 JGI MT		yes	RNA	short	unstated	PAIRED	PRJNA368395	1990	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+SRR23819456	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819457	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819458	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819459	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819460	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819461	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819550	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819551	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819553	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819554	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819555	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819556	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819557	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819558	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819559	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819560	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819561	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR23819562	MUCL 43194 hyphosphere		yes	RNA	short	unstated	PAIRED	PRJNA943439	2020	China Agricultural University	Rhizophagus MUCL 43194	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1027885	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285884	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285885	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285886	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285887	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285888	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285889	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285890	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285891	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285892	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285893	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285894	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285895	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285896	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285897	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285898	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285899	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285900	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285901	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285902	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285903	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285904	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285905	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285906	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285907	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285908	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285909	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285910	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285911	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285912	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285913	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285914	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285915	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285916	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285917	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285918	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR3285919	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA209330		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR9002096	BEG34 JGI EM		yes	RNA	short	unstated	PAIRED	PRJNA535322	2015	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+SRR9002097	BEG34 JGI EM		yes	RNA	short	unstated	PAIRED	PRJNA535319	2015	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+ERR9697264	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697265	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697266	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697267	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697268	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697269	R. irregularis Sc2 a		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697270	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697271	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697272	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697273	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697274	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697275	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697276	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697277	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697278	R. irregularis Sc2 d		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697279	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697280	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697281	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697282	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697283	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697284	R. irregularis Sc2 e		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697285	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697286	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697287	R. irregularis Sc2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus Sc2	ssu		
+ERR9697288	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus C2	ssu		
+ERR9697289	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus C2	ssu		
+ERR9697290	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus C2	ssu		
+ERR9697291	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus C2	ssu		
+ERR9697292	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus C2	ssu		
+ERR9697293	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus C2	ssu		
+ERR9697294	R. irregularis X35		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X35	ssu		
+ERR9697295	R. irregularis X35		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X35	ssu		
+ERR9697296	R. irregularis X35		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X35	ssu		
+ERR9697297	R. irregularis X35		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X35	ssu		
+ERR9697298	R. irregularis X35		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X35	ssu		
+ERR9697299	R. irregularis X35		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X35	ssu		
+ERR9697300	R. irregularis X36		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X36	ssu		
+ERR9697301	R. irregularis X36		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X36	ssu		
+ERR9697302	R. irregularis X36		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X36	ssu		
+ERR9697303	R. irregularis X36		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X36	ssu		
+ERR9697304	R. irregularis X36		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X36	ssu		
+ERR9697305	R. irregularis X36		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X36	ssu		
+ERR9697306	R. irregularis X39		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X39	ssu		
+ERR9697307	R. irregularis X39		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X39	ssu		
+ERR9697308	R. irregularis X39		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X39	ssu		
+ERR9697309	R. irregularis X39		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X39	ssu		
+ERR9697310	R. irregularis X39		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X39	ssu		
+ERR9697311	R. irregularis X39		yes	RNA	short	unstated	PAIRED	PRJEB52540		Lausanne	Rhizophagus X39	ssu		
+SRR1979246	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979247	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979248	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979249	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979250	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979251	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979252	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979253	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979254	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979255	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979256	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR1979257	G. rosea DAOM 194757		yes	RNA	short	poly-A	PAIRED	PRJNA281451		LRSV Toulouse	Gigaspora DAOM 194757	ssu		
+SRR8378651	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus DAOM 197198	ssu		
+SRR8378652	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus C2	ssu		
+SRR8378653	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus DAOM 197198	ssu		
+SRR8378654	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus DAOM 197198	ssu		
+SRR8378655	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus C2	ssu		
+SRR8378656	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus C3	ssu		
+SRR8378657	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus C2	ssu		
+SRR8378658	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus C2	ssu		
+SRR8378659	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus C3	ssu		
+SRR8378660	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus C3	ssu		
+SRR8378661	R. irregularis C3		yes	RNA	short	unstated	PAIRED	PRJNA509102	2014	Lausanne	Rhizophagus C3	ssu		
+SRR1659836	BEG34 B+		yes	RNA	short	poly-A	PAIRED	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659837	BEG34 B+		yes	RNA	short	poly-A	PAIRED	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659838	BEG34 B+		yes	RNA	short	poly-A	PAIRED	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659839	BEG34 B+		yes	RNA	short	poly-A	PAIRED	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659840	BEG34 B+		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659841	BEG34 B+		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659842	BEG34 B+		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659843	BEG34 B-		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659844	BEG34 B-		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659845	BEG34 B-		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659846	BEG34 B+		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659847	BEG34 B+		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659848	BEG34 B-		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659849	BEG34 B-		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659850	BEG34 B+		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659851	BEG34 B+		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659852	BEG34 B-		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR1659853	BEG34 B-		yes	RNA	short	poly-A	SINGLE	PRJNA267628		Torino	Gigaspora BEG34	ssu		Phase 0 processed this run under entry 10; its outputs are reused (2.5)
+SRR11050426	R. irregularis CMCC ROC7		yes	RNA	short	unstated	PAIRED	PRJNA604881	2018	TERI	Rhizophagus CMCC ROC7	ssu		
+SRR11050427	R. irregularis CMCC ROC7		yes	RNA	short	unstated	PAIRED	PRJNA604881	2018	TERI	Rhizophagus CMCC ROC7	ssu		
+SRR11050428	R. irregularis CMCC ROC7		yes	RNA	short	unstated	PAIRED	PRJNA604881	2018	TERI	Rhizophagus CMCC ROC7	ssu		
+SRR11050429	R. irregularis CMCC ROC7		yes	RNA	short	unstated	PAIRED	PRJNA604881	2018	TERI	Rhizophagus CMCC ROC7	ssu		
+SRR11050430	R. irregularis CMCC ROC7		yes	RNA	short	unstated	PAIRED	PRJNA604881	2018	TERI	Rhizophagus CMCC ROC7	ssu		
+SRR11050431	R. irregularis CMCC ROC7		yes	RNA	short	unstated	PAIRED	PRJNA604881	2018	TERI	Rhizophagus CMCC ROC7	ssu		
+SRR35108316	SAMN08777524 (fungus metagenome)		yes	RNA	short	unstated	PAIRED	PRJNA445059	2003	JGI	none	ssu		
+SRR35108317	SAMN08779111 (fungus metagenome)		yes	RNA	short	unstated	PAIRED	PRJNA445057	2003	JGI	none	ssu		
+ERR047204	R. irregularis DAOM 197198		yes	RNA	short	unstated	SINGLE	PRJEB2696		GSC	Rhizophagus DAOM 197198	ssu		
+ERR047205	R. irregularis DAOM 197198		yes	RNA	short	unstated	SINGLE	PRJEB2696		GSC	Rhizophagus DAOM 197198	ssu		
+ERR047206	R. irregularis DAOM 197198		yes	RNA	short	unstated	SINGLE	PRJEB2696		GSC	Rhizophagus DAOM 197198	ssu		
+ERR047207	R. irregularis DAOM 197198		yes	RNA	short	unstated	SINGLE	PRJEB2696		GSC	Rhizophagus DAOM 197198	ssu		
+ERR047208	R. irregularis DAOM 197198		yes	RNA	short	unstated	SINGLE	PRJEB2696		GSC	Rhizophagus DAOM 197198	ssu		
+DRR041155	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041156	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041157	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041158	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041159	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041160	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041161	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041162	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041163	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041164	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041165	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041166	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041167	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041168	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041169	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041170	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041171	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041172	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041173	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041174	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041175	R. clarus RF1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Rhizophagus RF1	ssu		
+DRR041176	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041177	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+DRR041178	E. etunicata H1-1		yes	RNA	short	unstated	PAIRED	PRJDB4082	2014	HU_AGRI	Entrophospora H1-1	ssu		
+SRR916888	SAMN02209644 (Oehlia diaphana)		yes	RNA	short	unstated	PAIRED	PRJNA209039		Ottawa	none	ssu		
+SRR14294959	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA722386		UNIVERSITY OF CAMBRIDGE	Rhizophagus DAOM 197198	ssu		
+SRR14294960	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA722386		UNIVERSITY OF CAMBRIDGE	Rhizophagus DAOM 197198	ssu		
+SRR14294961	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJNA722386		UNIVERSITY OF CAMBRIDGE	Rhizophagus DAOM 197198	ssu		
+SRR1979264	SAMN03490168 (Gigaspora rosea)		yes	RNA	short	poly-A	PAIRED	PRJNA281454		LRSV Toulouse	none	ssu		
+SRR1979265	SAMN03490169 (Gigaspora rosea)		yes	RNA	short	poly-A	PAIRED	PRJNA281454		LRSV Toulouse	none	ssu		
+SRR1979266	SAMN03490170 (Gigaspora rosea)		yes	RNA	short	poly-A	PAIRED	PRJNA281454		LRSV Toulouse	none	ssu		
+SRR1979312	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281452		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979313	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281452		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979314	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281452		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR915897	R. irregularis C2		yes	RNA	short	unstated	PAIRED	PRJNA209037		Ottawa	Rhizophagus C2	ssu		
+SRR12018968	G. pyriformis uo1		yes	RNA	short	unstated	PAIRED	PRJNA610605	2018	Ottawa	Geosiphon uo1	ssu		
+SRR12018969	G. pyriformis uo1		yes	RNA	short	unstated	PAIRED	PRJNA610605	2018	Ottawa	Geosiphon uo1	ssu		
+SRR12018970	G. pyriformis uo1		yes	RNA	short	unstated	PAIRED	PRJNA610605	2018	Ottawa	Geosiphon uo1	ssu		
+DRR445968	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+DRR445969	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+DRR445970	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+DRR445971	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+DRR445972	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+DRR445973	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+DRR445974	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+DRR445975	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+DRR445976	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB15348	2022	TOTTORI	Rhizophagus DAOM 197198	ssu		
+SRR6249700	BEG34 JGI MT		yes	RNA	short	unstated	PAIRED	PRJNA368420	1990	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+SRR9002098	BEG34 JGI MT		yes	RNA	short	unstated	PAIRED	PRJNA368420	1990	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+SRR9002099	BEG34 JGI EM		yes	RNA	short	unstated	PAIRED	PRJNA535324	2015	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+DRR017626	SAMD00013967 (Rhizophagus)		yes	RNA	short	unstated	PAIRED	PRJDB2721		NIBB	none	ssu		
+DRR017627	SAMD00013967 (Rhizophagus)		yes	RNA	short	unstated	PAIRED	PRJDB2721		NIBB	none	ssu		
+DRR017628	SAMD00013967 (Rhizophagus)		yes	RNA	short	unstated	PAIRED	PRJDB2721		NIBB	none	ssu		
+DRR017629	SAMD00013968 (Rhizophagus)		yes	RNA	short	unstated	PAIRED	PRJDB2721		NIBB	none	ssu		
+DRR017630	SAMD00013968 (Rhizophagus)		yes	RNA	short	unstated	PAIRED	PRJDB2721		NIBB	none	ssu		
+DRR017631	SAMD00013968 (Rhizophagus)		yes	RNA	short	unstated	PAIRED	PRJDB2721		NIBB	none	ssu		
+SRR14251153	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251154	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251155	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251156	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251157	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251158	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251159	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251160	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251161	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251162	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251163	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251164	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251165	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251166	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251167	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251168	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251169	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251170	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251171	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+SRR14251172	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA722321		University of Cambridge (Miska and Paszkowski labs)	Rhizophagus DAOM 197198	ssu		
+DRR099650	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6134		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099651	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6134		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099652	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6134		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099653	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6134		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099654	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6134		NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099655	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6134		NIBB	Rhizophagus DAOM 197198	ssu		
+SRR28594497	SAMN40889971 (Rhizophagus irregularis)		yes	RNA	short	total RNA	PAIRED	PRJNA1097788	2020	SICHUAN AGRICULTURAL UNIVERSITY	none	ssu		
+SRR1979273	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979274	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979275	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979276	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979277	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979278	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979279	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979280	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979281	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979282	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979283	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979284	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979285	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979286	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979287	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979288	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979289	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979290	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979291	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979292	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979293	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979294	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979295	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979296	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979297	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979298	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979299	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979300	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979301	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR1979302	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA281453		LRSV Toulouse	Rhizophagus DAOM 197198	ssu		
+SRR10225155	R. irregularis BEG75		yes	RNA	short	unstated	PAIRED	PRJNA575690		University of Basel	Rhizophagus BEG75	ssu		
+SRR10225156	R. irregularis BEG75		yes	RNA	short	unstated	PAIRED	PRJNA575690		University of Basel	Rhizophagus BEG75	ssu		
+SRR10225157	R. irregularis BEG75		yes	RNA	short	unstated	PAIRED	PRJNA575690		University of Basel	Rhizophagus BEG75	ssu		
+SRR10225158	R. irregularis BEG75		yes	RNA	short	unstated	PAIRED	PRJNA575690		University of Basel	Rhizophagus BEG75	ssu		
+SRR10225159	R. irregularis BEG75		yes	RNA	short	unstated	PAIRED	PRJNA575690		University of Basel	Rhizophagus BEG75	ssu		
+SRR10225160	R. irregularis BEG75		yes	RNA	short	unstated	PAIRED	PRJNA575690		University of Basel	Rhizophagus BEG75	ssu		
+SRR5279405	F. mosseae YR-2		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Funneliformis YR-2	ssu		
+SRR5279407	E. claroidea DAOM-234280		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Entrophospora DAOM-234280	ssu		
+SRR5279409	A. leptoticha INVAM-JA116		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Ambispora INVAM-JA116	ssu		
+SRR5279411	P. brasilianum DAOM-240472		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Paraglomus DAOM-240472	ssu		
+SRR5279413	R. castanea BEG-1		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Racocetra BEG-1	ssu		
+SRR5279415	S. calospora INVAM-IL209		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Scutellospora INVAM-IL209	ssu		
+SRR5279417	D. versiformis W475-40		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Diversispora W475-40	ssu		
+SRR5279419	A. morrowiae INVAM-CR315B		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Acaulospora INVAM-CR315B	ssu		
+SRR5279421	R. irregularis DAOM-234181		yes	RNA	short	unstated	PAIRED	PRJNA376430	2015	Ottawa	Rhizophagus DAOM-234181	ssu		
+SRR6249701	BEG34 JGI MT		yes	RNA	short	unstated	PAIRED	PRJNA368421	1990	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+SRR9002095	BEG34 JGI MT		yes	RNA	short	unstated	PAIRED	PRJNA368421	1990	JGI	Gigaspora BEG34	ssu		JGI metatranscriptome; Phase 0 only mapped it, so the survey processes it in full (2.5)
+SRR5644313	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644314	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644315	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644316	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644317	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644318	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644319	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644320	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644321	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644322	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644323	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644324	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644325	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644326	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644327	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644328	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644329	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644330	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644331	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644332	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644333	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644334	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644335	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644336	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644337	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644338	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+SRR5644339	R. irregularis DAOM 197198 w		yes	RNA	short	unstated	PAIRED	PRJNA389248		Wageningen (Laboratory of Molecular Biology)	Rhizophagus DAOM 197198	ssu		
+DRR099638	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099639	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099640	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099641	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099642	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099643	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099644	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099645	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099646	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099647	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099648	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099649	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2016	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162743	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162744	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162745	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162746	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162747	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162748	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162749	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162750	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162751	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162752	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162753	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR162754	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6135	2018	NIBB	Rhizophagus DAOM 197198	ssu		
+SRR34862851	SAMN50446995 (Rhizophagus irregularis)		yes	RNA	short	total RNA	PAIRED	PRJNA1301529	2020	SICHUAN AGRICULTURAL UNIVERSITY	none	ssu		
+DRR059003	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4730		SHINSHU	Rhizophagus DAOM 197198	ssu		
+DRR059004	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4730		SHINSHU	Rhizophagus DAOM 197198	ssu		
+DRR059005	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4730		SHINSHU	Rhizophagus DAOM 197198	ssu		
+DRR059006	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4730		SHINSHU	Rhizophagus DAOM 197198	ssu		
+DRR059007	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4730		SHINSHU	Rhizophagus DAOM 197198	ssu		
+DRR059008	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4730		SHINSHU	Rhizophagus DAOM 197198	ssu		
+DRR059009	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4730		SHINSHU	Rhizophagus DAOM 197198	ssu		
+DRR059010	R. irregularis DAOM 197198		yes	RNA	short	unstated	PAIRED	PRJDB4730		SHINSHU	Rhizophagus DAOM 197198	ssu		
+SRR21968699	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJNA885267		ROYAL BOTANIC GARDENS KEW	Rhizophagus DAOM 197198	ssu		
+SRR7828199	R. irregularis 09		yes	RNA	short	unstated	PAIRED	PRJNA486540	2017	SOUTH DAKOTA STATE UNIVERSITY	Rhizophagus 09	ssu		
+DRR099656	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099657	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099658	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR099659	R. irregularis DAOM 197198		yes	RNA	short	poly-A	PAIRED	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254148	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254149	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254150	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254151	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254152	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254153	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254154	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254155	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254156	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254157	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254158	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254159	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254160	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254161	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254162	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254163	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254164	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254165	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254166	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		
+DRR254167	R. irregularis DAOM 197198		yes	RNA	short	poly-A	SINGLE	PRJDB6136	2015	NIBB	Rhizophagus DAOM 197198	ssu		

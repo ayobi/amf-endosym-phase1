@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Resolve where each reused run's Phase 0 outputs come from (`survey/reuse_sources.tsv`).
+
+PROTOCOL.md 2.5: 143 survey runs reuse Phase 0's per-run outputs. There are two of those per run and
+they do not have the same rule.
+
+- `assign/<run>/assign.json` holds the mapping against the index, which becomes `d["mapped"]`. It is
+  index-dependent, so it may only be reused from a directory built with entry 10's full index. Phase 0
+  records the index in the file, so this is checked per run rather than guessed from the directory's
+  name: `index.set` must be "full" and `index.refs_md5` must match. (Phase 0's `t2` is not an older full
+  index but a different set, and `t1`/`stage0a` predate entry 10; none of the three may be used.)
+- `route/<run>/` holds SSUplex's and SingleM's outputs. Those search their own databases, not the index,
+  and `route_view` aligns the found reads again with the current index anyway, so any directory will do.
+  A run whose route is "none" (HiFi) has no route directory and does not need one.
+
+Reusing both is what lets a run skip its fetch: with them in place neither the mapping nor the tools
+open the FASTQ. A run missing a valid assign source cannot be reused and has to be fetched, so this
+script refuses to write a table rather than quietly dropping it.
+
+The table is committed before any survey reads are fetched, as `survey/units.tsv` was (2.2), so the
+survey records where each reused run came from instead of rediscovering it at run time.
+
+  python3 scripts/make_reuse_sources.py --base ~/phase0-data [--index-md5 MD5] [--out survey/reuse_sources.tsv]
+"""
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+__version__ = "0.1"
+
+COLS = ["run", "kind", "platform", "assign_dir", "assign_md5", "assign_finished", "route_dir", "note"]
+CANON = "t1_entry10"          # entry 10's own directory, which defines the index when none is given
+
+
+def read_tsv(path):
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def reused_runs(survey):
+    """The runs 2.5 reuses, with the kind and platform units.tsv gives them."""
+    units = {u["run"]: u for u in read_tsv(survey / "units.tsv")}
+    out = []
+    for r in read_tsv(survey / "runs.tsv"):
+        if r.get("in_survey") == "yes" and r.get("reuse") == "full":
+            u = units.get(r["run"])
+            if u is None:
+                raise SystemExit(f"{r['run']} is reused but is not in units.tsv")
+            out.append({"run": r["run"], "kind": u["kind"], "platform": u["platform"], "route": u["route"]})
+    return out
+
+
+def scan_assign(base):
+    """{run: [{dir, md5, set, finished}]} for every assign.json under base, newest first."""
+    out = {}
+    for p in sorted(base.glob("*/assign/*/assign.json")):
+        run = p.parent.name
+        try:
+            a = json.loads(p.read_text())
+        except (OSError, ValueError) as e:
+            print(f"  skipped {p}: {e}", file=sys.stderr)
+            continue
+        ix = a.get("index") or {}
+        out.setdefault(run, []).append({"dir": p.parts[-4], "md5": ix.get("refs_md5", ""),
+                                        "set": ix.get("set", ""), "finished": a.get("finished", "")})
+    for v in out.values():
+        v.sort(key=lambda x: x["finished"], reverse=True)
+    return out
+
+
+def scan_route(base):
+    """{run: [dir]} for every finished route directory under base."""
+    out = {}
+    for p in sorted(base.glob("*/route/*/route.json")):
+        out.setdefault(p.parent.name, []).append(p.parts[-4])
+    return out
+
+
+def canonical_md5(assign, want=None):
+    """Entry 10's index. Given one, use it; otherwise take the one t1_entry10's own runs were built with."""
+    if want:
+        return want
+    seen = {a["md5"] for v in assign.values() for a in v if a["dir"] == CANON and a["set"] == "full" and a["md5"]}
+    if len(seen) == 1:
+        return seen.pop()
+    if not seen:
+        raise SystemExit(f"no full-index assign.json under {CANON}/; give --index-md5")
+    raise SystemExit(f"{CANON}/ has more than one index ({sorted(seen)}); give --index-md5")
+
+
+def resolve(runs, assign, route, md5):
+    """A source for each run, and the runs that have none."""
+    rows, bad = [], []
+    for r in runs:
+        good = [a for a in assign.get(r["run"], []) if a["md5"] == md5 and a["set"] == "full"]
+        if not good:
+            had = {(a["dir"], a["set"], a["md5"][:8]) for a in assign.get(r["run"], [])}
+            bad.append((r["run"], sorted(had) or "nothing"))
+            continue
+        a = good[0]
+        dirs = route.get(r["run"], [])
+        if r["route"] == "none":
+            rdir, note = "", "no route: HiFi is mapped lineages only (4.1)"
+        elif not dirs:
+            rdir, note = "", "NO ROUTE DIRECTORY"
+            bad.append((r["run"], "assign but no route"))
+            continue
+        else:
+            rdir = a["dir"] if a["dir"] in dirs else dirs[0]
+            note = "" if rdir == a["dir"] else f"route from {rdir}, assign from {a['dir']}"
+        rows.append({"run": r["run"], "kind": r["kind"], "platform": r["platform"], "assign_dir": a["dir"],
+                     "assign_md5": a["md5"], "assign_finished": a["finished"], "route_dir": rdir, "note": note})
+    return rows, bad
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--base", type=Path, default=Path.home() / "phase0-data",
+                    help="Phase 0's work directory (default ~/phase0-data)")
+    ap.add_argument("--survey", type=Path, default=ROOT / "survey")
+    ap.add_argument("--out", type=Path, default=ROOT / "survey" / "reuse_sources.tsv")
+    ap.add_argument("--index-md5", default=None, help="entry 10's refs_md5; taken from t1_entry10 if not given")
+    a = ap.parse_args(argv)
+
+    if not a.base.is_dir():
+        raise SystemExit(f"{a.base} is not there; give --base")
+    runs = reused_runs(a.survey)
+    assign, route = scan_assign(a.base), scan_route(a.base)
+    md5 = canonical_md5(assign, a.index_md5)
+    print(f"entry 10's index: {md5}")
+    rows, bad = resolve(runs, assign, route, md5)
+
+    by_dir = {}
+    for r in rows:
+        by_dir[r["assign_dir"]] = by_dir.get(r["assign_dir"], 0) + 1
+    for d, n in sorted(by_dir.items()):
+        print(f"  {d:20} {n}")
+    split = [r for r in rows if r["note"].startswith("route from")]
+    if split:
+        print(f"  ({len(split)} take their route and assign from different directories)")
+
+    if bad:
+        print(f"\n{len(bad)} of {len(runs)} runs cannot be reused and would have to be fetched:", file=sys.stderr)
+        for run, had in bad[:10]:
+            print(f"  {run}: {had}", file=sys.stderr)
+        raise SystemExit("no table written")
+
+    tmp = a.out.with_suffix(a.out.suffix + ".part")
+    with open(tmp, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    tmp.replace(a.out)
+    print(f"\n{len(rows)} of {len(runs)} reusable -> {a.out}")
+    return rows
+
+
+if __name__ == "__main__":
+    main()
