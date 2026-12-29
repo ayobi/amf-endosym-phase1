@@ -109,7 +109,7 @@ def part1():
 
 
 def part2():
-    """The numbers half catches a changed count, a changed level and a missing lineage."""
+    """The numbers check: it catches a wrong count, and passes a table that is only a smaller run set."""
     print("part 2: the numbers check")
     phase0 = ROOT / "phase0"
     src = phase0 / "t1" / "levels_entry10.tsv"
@@ -117,14 +117,26 @@ def part2():
     cols = head[0].split("\t")
     want = [r for r in head[1:] if r.split("\t")[0] == "SRR36098601"]
     assert want, "SRR36098601 is not in t1/levels_entry10.tsv"
+    ni = cols.index("n")
+    counted = [r for r in want if r.split("\t")[ni].strip() not in ("", "0")]
+    zeros = [r for r in want if r not in counted]
+    assert counted and zeros, (len(counted), len(zeros))
 
     with tempfile.TemporaryDirectory() as d:
         good = Path(d) / "levels.tsv"
         good.write_text("\n".join([head[0]] + want) + "\n")
-        rows, problems = B.check_numbers(phase0, good, {"SRR36098601"})
+        rows, problems, skipped = B.check_numbers(phase0, good, {"SRR36098601"})
         assert not problems, problems[:3]
-        assert len(rows) == len(want)
-        ok(f"the same table passes, {len(rows)} lineages of SRR36098601")
+        assert len(rows) == len(want) and skipped == 0, (len(rows), len(want), skipped)
+        ok(f"the identical table passes with all {len(rows)} lineages compared and none passed over")
+
+        # The real case: the survey runs a subset, so `build` never makes the zero rows at all.
+        sub = Path(d) / "subset.tsv"
+        sub.write_text("\n".join([head[0]] + counted) + "\n")
+        rows2, problems2, skipped2 = B.check_numbers(phase0, sub, {"SRR36098601"})
+        assert not problems2, problems2[:3]
+        assert skipped2 == len(zeros), (skipped2, len(zeros))
+        ok(f"a table with only the counted lineages passes too, {skipped2} passed over")
 
         for col, change, what in (("n", lambda v: "0", "a changed count"),
                                   ("level", lambda v: "present", "a changed level"),
@@ -136,25 +148,60 @@ def part2():
                 f = r.split("\t")
                 f[i] = change(f[i])
                 lines.append("\t".join(f))
-            p = Path(d) / "bad.tsv"
-            p.write_text("\n".join([head[0]] + lines) + "\n")
-            _, problems = B.check_numbers(phase0, p, {"SRR36098601"})
+            bad = Path(d) / "bad.tsv"
+            bad.write_text("\n".join([head[0]] + lines) + "\n")
+            _, problems, _ = B.check_numbers(phase0, bad, {"SRR36098601"})
             assert problems, what
             ok(f"{what} is caught ({len(problems)} rows)")
 
-        p = Path(d) / "short.tsv"
-        p.write_text("\n".join([head[0]] + want[:-1]) + "\n")
-        _, problems = B.check_numbers(phase0, p, {"SRR36098601"})
+        # A lineage with a count that the survey has lost, which no amount of zero rows can excuse.
+        short = Path(d) / "short.tsv"
+        short.write_text("\n".join([head[0]] + [r for r in want if r != counted[0]]) + "\n")
+        _, problems, _ = B.check_numbers(phase0, short, {"SRR36098601"})
         assert len(problems) == 1 and "the survey does not" in problems[0], problems
-        ok("a missing lineage is caught")
+        ok("a lineage Phase 0 counted and the survey lost is caught")
 
-        p = Path(d) / "extra.tsv"
-        f = want[0].split("\t")
+        # Losing a zero row is not a problem: that is what a smaller run set looks like.
+        nozero = Path(d) / "nozero.tsv"
+        nozero.write_text("\n".join([head[0]] + [r for r in want if r != zeros[0]]) + "\n")
+        _, problems, _ = B.check_numbers(phase0, nozero, {"SRR36098601"})
+        assert not problems, problems[:3]
+        ok("a lineage Phase 0 has only as a zero row is not a problem")
+
+        # A zero row both tables carry is still compared: only an absent one is excused.
+        both = Path(d) / "bothzero.tsv"
+        i = cols.index("level")
+        lines = []
+        for r in want:
+            f = r.split("\t")
+            if r in zeros:
+                f[i] = "present"
+            lines.append("\t".join(f))
+        both.write_text("\n".join([head[0]] + lines) + "\n")
+        _, problems, _ = B.check_numbers(phase0, both, {"SRR36098601"})
+        assert problems and any("level is present" in p for p in problems), problems[:3]
+        ok(f"a zero row both tables carry is still compared ({len(problems)} caught)")
+
+        extra = Path(d) / "extra.tsv"
+        f = counted[0].split("\t")
         f[cols.index("lineage")] = "Nocardia-not-in-phase0"
-        p.write_text("\n".join([head[0]] + want + ["\t".join(f)]) + "\n")
-        _, problems = B.check_numbers(phase0, p, {"SRR36098601"})
+        extra.write_text("\n".join([head[0]] + want + ["\t".join(f)]) + "\n")
+        _, problems, _ = B.check_numbers(phase0, extra, {"SRR36098601"})
         assert len(problems) == 1 and "Phase 0 does not" in problems[0], problems
-        ok("a lineage Phase 0 does not have is caught")
+        ok("a counted lineage Phase 0 does not have is caught")
+
+        # The per-run totals are compared on their own, so they cannot hide behind the lineage set.
+        tot = Path(d) / "totals.tsv"
+        i = cols.index("reads")
+        lines = []
+        for r in want:
+            f = r.split("\t")
+            f[i] = str(int(f[i]) + 1)
+            lines.append("\t".join(f))
+        tot.write_text("\n".join([head[0]] + lines) + "\n")
+        _, problems, _ = B.check_numbers(phase0, tot, {"SRR36098601"})
+        assert any(p.startswith("SRR36098601: reads") for p in problems), problems[:3]
+        ok("a changed per-run read total is caught on its own")
 
 
 def part3():

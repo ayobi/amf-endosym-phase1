@@ -14,5 +14,7 @@ What that means, and it is worth being plain about it: this check gives **no evi
 
 ## The numbers
 
-Not run in this pass (`--part calls`).
+Every one of the 105 lineages compared, of SRR36098601, SRR1659836, SRR36031820, has Phase 0's counts and levels: n, level, informative, reads, fungal reads and cross-talk. The per-run totals match too. Compared means every lineage either table carries for these runs, zero rows included, apart from those passed over below.
+
+732 lineages were passed over, having no count on either side. `build` writes a row for every lineage and every run with a route, and the lineage set is the union over the runs it was given, so Phase 0's table carries the route lineages of its other T1 runs as zero rows for these three. Comparing those would compare the run sets, not the method. A lineage with a count on either side is compared.
 

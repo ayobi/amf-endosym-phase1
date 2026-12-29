@@ -167,8 +167,25 @@ def check_calls(phase0, out):
     return rows, changed, problems
 
 
+def has_count(row):
+    """Whether a levels row records a count at all."""
+    return row is not None and (row.get("n") or "0").strip() not in ("", "0")
+
+
 def check_numbers(phase0, levels_path, runs):
-    """The survey's per-run counts and levels against Phase 0's committed ones."""
+    """The survey's per-run counts and levels against Phase 0's committed ones.
+
+    Only lineages where one side or the other records a count are compared. `build` writes a row for
+    every lineage and every run with a route, n = 0 included, and the lineage set is the union over the
+    runs it was given: Phase 0's T1 contributes 403 route lineages to SRR1659836 of which 15 have a
+    count, because the other 388 came from its other runs. Stage 1b runs on three runs, so the union is
+    smaller by construction, and comparing the unions compares the run sets rather than the method. A
+    lineage with a count on either side is still compared, and so is one both tables carry whatever its
+    count, so a count the survey loses, invents or gets wrong is caught. Only a lineage missing from one
+    table and uncounted in the other is passed over, and the number passed over is reported.
+
+    The per-run totals are compared separately, since they do not depend on the lineage set at all.
+    """
     want = {}
     for lev in ("t1/levels_entry10.tsv", "t3/levels.tsv"):
         if (phase0 / lev).exists():
@@ -176,23 +193,40 @@ def check_numbers(phase0, levels_path, runs):
                 if x["run"] in runs:
                     want[(x["run"], x["lineage"], x["source"])] = x
     if not want:
-        return [], [f"none of {', '.join(runs)} is in Phase 0's committed levels tables"]
+        return [], [f"none of {', '.join(runs)} is in Phase 0's committed levels tables"], 0
     got = {(x["run"], x["lineage"], x["source"]): x for x in read_tsv(levels_path) if x["run"] in runs}
     problems = []
+
+    for run in sorted(runs):
+        a = next((v for k, v in want.items() if k[0] == run), None)
+        b = next((v for k, v in got.items() if k[0] == run), None)
+        if a is None or b is None:
+            continue
+        for col in ("reads", "fungal_reads"):
+            if a[col] != b.get(col):
+                problems.append(f"{run}: {col} is {b.get(col)}, Phase 0 has {a[col]}")
+
+    compared, skipped = [], 0
     for key in sorted(set(want) | set(got)):
         a, b = want.get(key), got.get(key)
+        # Only a row that one side does not have at all can be a smaller run set: where both tables
+        # carry the lineage, the other columns are still compared, zero count or not.
+        if (a is None or b is None) and not has_count(a) and not has_count(b):
+            skipped += 1
+            continue
+        compared.append(key)
         if a is None:
-            problems.append(f"{' / '.join(key)}: the survey has this lineage, Phase 0 does not")
+            problems.append(f"{' / '.join(key)}: the survey has a count for this lineage, Phase 0 does not")
         elif b is None:
-            problems.append(f"{' / '.join(key)}: Phase 0 has this lineage, the survey does not")
+            problems.append(f"{' / '.join(key)}: Phase 0 has a count for this lineage, the survey does not")
         else:
             for col in ("n", "level", "informative", "reads", "fungal_reads", "cross_talk"):
                 if a[col] != b.get(col):
                     problems.append(f"{' / '.join(key)}: {col} is {b.get(col)}, Phase 0 has {a[col]}")
-    return sorted(want), problems
+    return compared, problems, skipped
 
 
-def report(args, calls, changed, call_problems, number_rows, number_problems):
+def report(args, calls, changed, call_problems, number_rows, number_problems, skipped=0):
     n = len(calls)
     lines = [f"# Stage 1b: the same numbers as Phase 0 (`run_stage1b.py` v{__version__})", "",
              "PROTOCOL.md section 7. The survey must run Phase 0's method and nothing else.", ""]
@@ -230,13 +264,21 @@ def report(args, calls, changed, call_problems, number_rows, number_problems):
         lines += ["**Not run.** The survey's per-run runner has not been written, so nothing has produced "
                   "the numbers to compare. Give its levels table with `--levels` once it has.", ""]
     elif number_problems:
-        lines += [f"**{len(number_problems)} problems**, over {len(number_rows)} lineages of "
+        lines += [f"**{len(number_problems)} problems**, over {len(number_rows)} lineages compared, of "
                   f"{', '.join(args.runs)}:", ""]
         lines += [f"- {p}" for p in number_problems[:40]]
         lines += ([f"- ... and {len(number_problems) - 40} more"] if len(number_problems) > 40 else []) + [""]
     else:
-        lines += [f"Every one of the {len(number_rows)} lineages of {', '.join(args.runs)} has Phase 0's "
-                  "counts and levels: n, level, informative, reads, fungal reads and cross-talk.", ""]
+        lines += [f"Every one of the {len(number_rows)} lineages compared, of {', '.join(args.runs)}, has "
+                  "Phase 0's counts and levels: n, level, informative, reads, fungal reads and cross-talk. "
+                  "The per-run totals match too. Compared means every lineage either table carries for "
+                  "these runs, zero rows included, apart from those passed over below.", ""]
+    if args.part != "calls" and args.levels is not None and skipped:
+        lines += [f"{skipped} lineages were passed over, having no count on either side. `build` writes a "
+                  "row for every lineage and every run with a route, and the lineage set is the union over "
+                  "the runs it was given, so Phase 0's table carries the route lineages of its other T1 "
+                  "runs as zero rows for these three. Comparing those would compare the run sets, not the "
+                  "method. A lineage with a count on either side is compared.", ""]
     return "\n".join(lines) + "\n"
 
 
@@ -255,11 +297,11 @@ def main(argv=None):
     calls, changed, call_problems = [], [], []
     if a.part in ("calls", "both"):
         calls, changed, call_problems = check_calls(a.phase0, a.out)
-    number_rows, number_problems = [], []
+    number_rows, number_problems, skipped = [], [], 0
     if a.part in ("numbers", "both") and a.levels is not None:
-        number_rows, number_problems = check_numbers(a.phase0, a.levels, set(a.runs))
+        number_rows, number_problems, skipped = check_numbers(a.phase0, a.levels, set(a.runs))
 
-    text = report(a, calls, changed, call_problems, number_rows, number_problems)
+    text = report(a, calls, changed, call_problems, number_rows, number_problems, skipped)
     write_atomic(a.out / "STAGE1B.md", text)
     print(text)
     bad = call_problems + number_problems + (["E5's lab part changes a Phase 0 call"] if changed else [])
