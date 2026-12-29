@@ -257,7 +257,7 @@ def per_run(runs, sources, args, ctx, db, log=print):
                     if src and not (rsrc / "route.json").exists():
                         raise RuntimeError(f"{rsrc} has no finished route, though reuse_sources.tsv names it")
                     rdirs[run] = work / "route" / run
-                    if not (rdirs[run] / "route.json").exists():
+                    if not (rdirs[run] / "route.json").exists() and not args.dry_run:
                         log(f"{run}: route" + (" (the tools' outputs used again)" if src else ""))
                     if not args.dry_run:
                         T.route_view(r, files[run], rsrc, rdirs[run], args, db, ctx)
@@ -427,7 +427,15 @@ def main(argv=None):
         print(f"\n{len(failed)} run(s) not ready, so nothing was written:\n" + "\n".join(failed), file=sys.stderr)
         return 1
     if a.dry_run:
-        print(f"dry run: {len(counts)} runs assigned, {len(rdirs)} with a route. No tool was run.")
+        reused = [r for r in runs if r["run"] in sources]
+        unfetched = [r for r in runs if r["run"] not in sources and
+                     not (a.work / "reads" / r["run"] / "fetch.json").exists()]
+        print(f"dry run: {len(counts)} of the {len(reused)} reused runs resolved, {len(rdirs)} of them with "
+              f"a route; {len(unfetched)} runs have no reads yet and were passed over, since a dry run "
+              f"fetches nothing. No tool was run.")
+        if len(counts) < len(reused):
+            print(f"  {len(reused) - len(counts)} reused run(s) did NOT resolve", file=sys.stderr)
+            return 1
         return 0
 
     queries = {}
