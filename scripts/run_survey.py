@@ -186,91 +186,113 @@ def sylph_source(src, phase0, work, run):
     return True
 
 
-def prepare(runs, sources, args, ctx, db, log=print):
-    """files, counts, adirs and rdirs for every run, reusing what 2.5 says to reuse.
+def per_run(runs, sources, args, ctx, db, log=print):
+    """Everything that needs a run's reads, one run at a time, and then the reads go.
 
-    A reused run is never fetched: its counts come from the assign directory the table names, and its
-    route from the route directory it names, whose tool outputs `route_view` links in. A run that is
-    not reused is fetched and assigned as T1 does.
+    The survey fetches 561 runs, about 0.89 Tbytes of them (2.4), which is more than the disk holds, so
+    they cannot all be fetched and then processed: each run is fetched, assigned, routed and profiled,
+    its SSU pieces are kept, and its reads are deleted before the next run is fetched. This is the shape
+    stage 1a used, for the same reason. The next run is fetched while the current one is processed,
+    since fetching is the slow part.
+
+    What survives a run is small: its route directory, its SSU pieces, its sylph profile and its counts.
+    Placing the pieces is a pooled step over every run (4.1 step 3), so it waits until this is done, and
+    the organelle and split checks after it read the route directory rather than the reads.
+
+    A reused run (2.5) is never fetched and its reads are never looked for, so nothing here deletes
+    anything of Phase 0's.
     """
     work, phase0 = args.work, args.phase0
-    files, counts, adirs, rdirs, failed = {}, {}, {}, {}, []
+    files, counts, adirs, rdirs = {}, {}, {}, {}
+    found, pieces, sm_tax, sylph = {}, {}, {}, {}
+    failed = []
+    todo = [r for r in runs]
+    new = [r["run"] for r in runs if r["run"] not in sources]
+    log(f"{len(todo)} runs: {len(new)} to fetch, {len(todo) - len(new)} reusing Phase 0's outputs")
 
-    new = [r for r in runs if r["run"] not in sources]
-    if new and not args.dry_run:
-        log(f"fetching {len(new)} runs, {args.jobs} at a time ({len(runs) - len(new)} reused)")
-        with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            def one(r):
-                try:
-                    T.fetch(r["run"], work / "reads", T.SPOTS[r["platform"]], args)
-                    return r["run"], None
-                except (OSError, RuntimeError) as e:
-                    return r["run"], str(e)
-            for run, err in pool.map(one, new):
-                if err:
-                    failed.append(f"{run}: {err}")
-                    log(f"FAILED: {run}: {err}")
+    pool = ThreadPoolExecutor(max_workers=1)
+    pending = {}
 
-    for r in runs:
-        run = r["run"]
-        src = sources.get(run)
-        try:
-            if src:
-                adirs[run] = phase0 / src["assign_dir"] / "assign" / run
-                rsrc = phase0 / src["route_dir"] / "route" / run if src["route_dir"] else None
-                files[run], counts[run] = SA.assigned(adirs[run], r["platform"], ctx, rsrc,
-                                                      dna=r["route"] == "ssu+singlem",
-                                                      route_none=r["route"] == "none")
-            else:
-                if not (work / "reads" / run / "fetch.json").exists():
-                    continue
-                fi = json.loads((work / "reads" / run / "fetch.json").read_text())
-                adirs[run] = work / "assign" / run
-                if not (adirs[run] / "counts.tsv").exists():
-                    log(f"assigning {run}")
+    def start(k):
+        """Fetch runs[k] in the background, if it is one that needs fetching."""
+        if k >= len(todo) or args.dry_run:
+            return
+        r = todo[k]
+        if r["run"] in sources or r["run"] in pending:
+            return
+        if (work / "reads" / r["run"] / "fetch.json").exists():
+            return
+        pending[r["run"]] = pool.submit(T.fetch, r["run"], work / "reads", T.SPOTS[r["platform"]], args)
+
+    try:
+        start(0)
+        for k, r in enumerate(todo):
+            run = r["run"]
+            src = sources.get(run)
+            start(k + 1)
+            try:
+                if src:
+                    adirs[run] = phase0 / src["assign_dir"] / "assign" / run
+                    rsrc = phase0 / src["route_dir"] / "route" / run if src["route_dir"] else None
+                    files[run], counts[run] = SA.assigned(adirs[run], r["platform"], ctx, rsrc,
+                                                          dna=r["route"] == "ssu+singlem",
+                                                          route_none=r["route"] == "none")
+                else:
+                    if run in pending:
+                        pending.pop(run).result()
+                    fj = work / "reads" / run / "fetch.json"
+                    if not fj.exists():
+                        if args.dry_run:
+                            continue
+                        raise RuntimeError("no reads were fetched")
+                    fi = json.loads(fj.read_text())
+                    adirs[run] = work / "assign" / run
+                    rsrc = work / "route" / run
+                    if not args.dry_run:
+                        T.assign(run, [work / "reads" / run / f for f in fi["files"]], adirs[run],
+                                 r["platform"], args)
+                    files[run], counts[run] = SA.assigned(adirs[run], r["platform"], ctx)
+
+                if r["route"] != "none":
+                    if src and not (rsrc / "route.json").exists():
+                        raise RuntimeError(f"{rsrc} has no finished route, though reuse_sources.tsv names it")
+                    rdirs[run] = work / "route" / run
+                    if not (rdirs[run] / "route.json").exists():
+                        log(f"{run}: route" + (" (the tools' outputs used again)" if src else ""))
+                    if not args.dry_run:
+                        T.route_view(r, files[run], rsrc, rdirs[run], args, db, ctx)
+                        found[run] = T.routed_found(r, rdirs[run])
+                        pieces[run] = R.ssu_sequences(rdirs[run], {k_ for k_, v in found[run].items() if v[1]})
+                        sm_tax[run] = T.singlem_taxonomies(rdirs[run],
+                                                           {k_ for k_, v in found[run].items() if v[2]})
+
+                # sylph needs the reads when there is no cached profile, so it happens before they go.
                 if not args.dry_run:
-                    T.assign(run, [work / "reads" / run / f for f in fi["files"]], adirs[run], r["platform"], args)
-                files[run], counts[run] = SA.assigned(adirs[run], r["platform"], ctx)
-        except (OSError, KeyError, RuntimeError, json.JSONDecodeError) as e:
-            failed.append(f"{run}: {e}")
-            log(f"FAILED: {run}: {e}")
+                    out = work / "sylph" / f"{run}.tsv"
+                    # A reused run with no cached profile has file paths but no files: 2.5's 13 runs keep
+                    # an empty profile, so the reads must be there, not merely named.
+                    have_reads = bool(files.get(run)) and all(fq.is_file() for fq, _ in files[run])
+                    if sylph_source(src, phase0, work, run) or have_reads:
+                        sylph[run] = T.sylph(files.get(run, []), out, args, ctx)
+                    else:
+                        log(f"{run}: no sylph profile and no reads; sylph_ani stays empty")
+                        sylph[run] = {}
 
-    for r in runs:
-        run = r["run"]
-        if r["route"] == "none" or run not in files:
-            continue
-        src = sources.get(run)
-        rsrc = phase0 / src["route_dir"] / "route" / run if src and src["route_dir"] else work / "route" / run
-        rdirs[run] = work / "route" / run
-        try:
-            if src and not (rsrc / "route.json").exists():
-                raise RuntimeError(f"{rsrc} has no finished route, though reuse_sources.tsv names it")
-            if not (rdirs[run] / "route.json").exists():
-                log(f"route: {run}" + (" (the tools' outputs used again)" if (rsrc / "route.json").exists() else ""))
-            if not args.dry_run:
-                T.route_view(r, files[run], rsrc, rdirs[run], args, db, ctx)
-        except (OSError, KeyError, ValueError, RuntimeError) as e:
-            failed.append(f"{run}: {e}")
-            log(f"FAILED: {run}: {e}")
-            rdirs.pop(run, None)
-    return files, counts, adirs, rdirs, failed
+                if not src and not args.keep_reads and not args.dry_run:
+                    shutil.rmtree(work / "reads" / run, ignore_errors=True)
+                    log(f"{run}: reads deleted")
+            except (OSError, KeyError, ValueError, RuntimeError, json.JSONDecodeError) as e:
+                failed.append(f"{run}: {e}")
+                log(f"FAILED: {run}: {e}")
+                rdirs.pop(run, None)
+    finally:
+        for f in pending.values():
+            f.cancel()
+        pool.shutdown(wait=False)
+    return files, counts, adirs, rdirs, found, pieces, sm_tax, sylph, failed
 
 
-def collect(runs, rdirs):
-    """found, pieces and sm_tax per run, as T1's step does."""
-    found, pieces, sm_tax = {}, {}, {}
-    for r in runs:
-        run = r["run"]
-        if run not in rdirs:
-            continue
-        found[run] = T.routed_found(r, rdirs[run])
-        pieces[run] = R.ssu_sequences(rdirs[run], {k for k, v in found[run].items() if v[1]})
-        sm_tax[run] = T.singlem_taxonomies(rdirs[run], {k for k, v in found[run].items() if v[2]})
-    return found, pieces, sm_tax
-
-
-def make_data(runs, counts, adirs, rdirs, files, found, pieces, sm_tax, hits, tax, sources, args, ctx,
-              log=print):
+def make_data(runs, counts, adirs, rdirs, found, pieces, sm_tax, hits, tax, sylph, args, ctx, log=print):
     """The per-run dict `build` takes, exactly as T1 fills it (run_t1.py, the block after `place`)."""
     work = args.work
     data = {}
@@ -315,17 +337,8 @@ def make_data(runs, counts, adirs, rdirs, files, found, pieces, sm_tax, hits, ta
                 if label[0] == "novel":
                     lname = C.NOVEL_SSU if label[1] == "SSU" else C.NOVEL_SINGLEM
                     d["placements"][lname][(ssu if ssu and ssu[0] == "kept" else sml)[2]] += 1
-        # sylph: a reused profile is linked into the survey's tree, and `sylph` then reads it without
-        # touching a read file. A run with no profile and no reads keeps an empty one, which changes no
-        # call (2.5, and Phase 0's section 10). A fetched run profiles its reads as T1 does.
-        out = work / "sylph" / f"{run}.tsv"
-        cached = sylph_source(sources.get(run), args.phase0, work, run)
-        have_reads = all(p.is_file() for p, _ in files.get(run, [])) and bool(files.get(run))
-        if cached or have_reads:
-            d["sylph"] = T.sylph(files.get(run, []), out, args, ctx)
-        else:
-            log(f"sylph: {run} has no cached profile and no reads; sylph_ani stays empty")
-            d["sylph"] = {}
+        # sylph ran in the per-run pass, while the reads were still there.
+        d["sylph"] = sylph.get(run, {})
     return data
 
 
@@ -378,6 +391,8 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, default=ROOT / "survey", help="where the tables go [REPO/survey]")
     ap.add_argument("--runs", nargs="*", default=None, help="only these runs")
     ap.add_argument("--dry-run", action="store_true", help="resolve and check, run no tool")
+    ap.add_argument("--keep-reads", action="store_true",
+                    help="do not delete a fetched run's reads once it is routed (needs the full 0.89 Tbytes)")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--fastq-dump", default="fastq-dump")
@@ -407,7 +422,7 @@ def main(argv=None):
     t, m = stage_values(a)
     print(f"t={t}, m={m}; index {ctx['refs_md5'][:8]}")
 
-    files, counts, adirs, rdirs, failed = prepare(runs, sources, a, ctx, db)
+    files, counts, adirs, rdirs, found, pieces, sm_tax, sylph, failed = per_run(runs, sources, a, ctx, db)
     if failed:
         print(f"\n{len(failed)} run(s) not ready, so nothing was written:\n" + "\n".join(failed), file=sys.stderr)
         return 1
@@ -415,7 +430,6 @@ def main(argv=None):
         print(f"dry run: {len(counts)} runs assigned, {len(rdirs)} with a route. No tool was run.")
         return 0
 
-    found, pieces, sm_tax = collect(runs, rdirs)
     queries = {}
     for run in pieces:
         for s in pieces[run].values():
@@ -425,7 +439,7 @@ def main(argv=None):
            for k, v in R.load_taxonomy(silva["taxonomy"],
                                        {t_ for q in queries for t_, _ in hits.get(q, [])}).items()}
 
-    data = make_data(runs, counts, adirs, rdirs, files, found, pieces, sm_tax, hits, tax, sources, a, ctx)
+    data = make_data(runs, counts, adirs, rdirs, found, pieces, sm_tax, hits, tax, sylph, a, ctx)
     levels, _, joiner = T.build(runs, data, t, m, ctx)
     calls = survey_calls(levels, runs, joiner, data)
     changed = [c for c in calls if c["e5_changed"] == "yes"]

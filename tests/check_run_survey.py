@@ -13,6 +13,7 @@ The real check of the pipeline is stage 1b on three Phase 0 runs, which has to r
 """
 import ast
 import importlib.util
+import json
 import sys
 import tempfile
 from collections import Counter, defaultdict
@@ -208,6 +209,100 @@ with tempfile.TemporaryDirectory() as d:
     ok("resident" in section("Calls"), "the counts table names each call")
     ok(not list(out.glob("*.part")), "no .part file is left behind")
     ok(set(written) == {"levels.tsv", "calls.tsv", "SURVEY.md"}, "it writes exactly the three tables")
+
+print("\n8. one run at a time, and the reads go before the next fetch")
+
+
+class Args:
+    def __init__(self, work, phase0, **kw):
+        self.work, self.phase0 = work, phase0
+        self.dry_run, self.keep_reads, self.platform, self.threads = False, False, "short", 2
+        self.__dict__.update(kw)
+
+
+def streaming(keep_reads=False, fail_on=None, no_cached_sylph=False):
+    """Drive per_run over three runs -- two fetched, one reused -- with every tool stubbed out."""
+    d = tempfile.mkdtemp()
+    work, phase0 = Path(d) / "work", Path(d) / "phase0"
+    for sub in RS.SUBDIRS:
+        (work / sub).mkdir(parents=True, exist_ok=True)
+    (phase0 / "t3" / "sylph").mkdir(parents=True)
+    if not no_cached_sylph:
+        (phase0 / "t3" / "sylph" / "R3.tsv").write_text("x")
+    (phase0 / "t3" / "route" / "R3").mkdir(parents=True)
+    (phase0 / "t3" / "route" / "R3" / "route.json").write_text("{}")
+
+    runs = [{"run": "R1", "platform": "short", "route": "ssu", "kind": "RNA"},
+            {"run": "R2", "platform": "short", "route": "ssu", "kind": "RNA"},
+            {"run": "R3", "platform": "short", "route": "ssu", "kind": "RNA"}]
+    sources = {"R3": {"assign_dir": "t3", "route_dir": "t3", "sylph_dir": "t3"}}
+    events = []
+
+    def fake_fetch(run, reads, spots, args):
+        events.append(("fetch", run))
+        (reads / run).mkdir(parents=True, exist_ok=True)
+        (reads / run / f"{run}_1.fastq.gz").write_bytes(b"x" * 10)
+        (reads / run / "fetch.json").write_text(json.dumps({"files": [f"{run}_1.fastq.gz"]}))
+
+    def fake_route(r, files, src, view, args, db, ctx):
+        events.append(("route", r["run"]))
+        if fail_on == r["run"]:
+            raise RuntimeError("route blew up")
+        view.mkdir(parents=True, exist_ok=True)
+        (view / "route.json").write_text("{}")
+
+    saved = (RS.T.fetch, RS.T.assign, RS.T.route_view, RS.T.routed_found, RS.R.ssu_sequences,
+             RS.T.singlem_taxonomies, RS.T.sylph, RS.SA.assigned)
+    RS.T.fetch = fake_fetch
+    RS.T.assign = lambda run, f, adir, plat, args: events.append(("assign", run))
+    RS.T.route_view = fake_route
+    RS.T.routed_found = lambda r, rdir: {}
+    RS.R.ssu_sequences = lambda rdir, keys: {}
+    RS.T.singlem_taxonomies = lambda rdir, keys: {}
+    RS.T.sylph = lambda files, out, args, ctx: events.append(("sylph", out.stem)) or {}
+    def fake_assigned(adir, plat, ctx, rsrc=None, dna=False, route_none=False):
+        """A fetched run's mates exist; a reused run's are named but gone, as 2.5 describes."""
+        run = adir.name
+        if run in sources:
+            return [(work / "gone" / run / f"{run}_1.fastq.gz", 1000)], {}
+        return [(work / "reads" / run / f"{run}_1.fastq.gz", 1000)], {}
+
+    RS.SA.assigned = fake_assigned
+    try:
+        args = Args(work, phase0, keep_reads=keep_reads)
+        res = RS.per_run(runs, sources, args, {}, {}, log=lambda *_: None)
+    finally:
+        (RS.T.fetch, RS.T.assign, RS.T.route_view, RS.T.routed_found, RS.R.ssu_sequences,
+         RS.T.singlem_taxonomies, RS.T.sylph, RS.SA.assigned) = saved
+    return events, res, work
+
+
+events, res, work = streaming()
+fetched = [r for k, r in events if k == "fetch"]
+ok(fetched and "R3" not in fetched, f"the reused run is never fetched (fetched {fetched})")
+ok(sorted(fetched) == ["R1", "R2"], "both new runs are fetched")
+ok(not (work / "reads" / "R1").exists() and not (work / "reads" / "R2").exists(),
+   "each fetched run's reads are deleted once it is routed")
+ok([k for k, _ in events].count("sylph") >= 2, "sylph runs for the fetched runs, before their reads go")
+i_r2_fetch = events.index(("fetch", "R2"))
+i_r1_route = events.index(("route", "R1"))
+ok(i_r2_fetch < i_r1_route, "the next run is fetched while the current one is still being routed")
+ok(not res[-1], f"no failures ({res[-1]})")
+
+events, res, work = streaming(keep_reads=True)
+ok((work / "reads" / "R1").exists(), "--keep-reads keeps them")
+
+# The case the restructure nearly broke: a reused run whose reads are named but gone and which has no
+# cached profile keeps an empty one, rather than sylph being run on files that are not there.
+events, res, work = streaming(no_cached_sylph=True)
+ok(("sylph", "R3") not in events and ("sylph", "?") not in [e for e in events if e[1] == "R3"],
+   "a reused run with no cached profile does not have sylph run on its missing reads")
+ok(res[7].get("R3") == {}, "it keeps an empty profile instead")
+
+events, res, work = streaming(fail_on="R2")
+ok(any("R2" in f for f in res[-1]) and len(res[-1]) == 1, "a run that fails is reported, and only it")
+ok("R2" not in res[3], "a failed run is not left with a route directory in the result")
+ok(("route", "R3") in events, "the runs after it are still done")
 
 print()
 if fails:
