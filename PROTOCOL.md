@@ -1,6 +1,7 @@
 # Phase 1 protocol: a survey of bacterial endosymbionts in public AMF sequencing data
 
-**Status:** DRAFT v0.20 (2026-12-29). Not locked. No survey reads have been fetched.
+**Status:** LOCKED v1.0 (2026-12-29), as `protocol-v1-lock`. No survey reads were fetched before the lock. Phase 0 is pinned as the submodule `phase0/` at e188a24, its head at the lock.
+**Changes in v1.0 (the lock):** stages 1a and 1b passed and their reports are committed (section 11); Phase 0 is pinned as the submodule `phase0/` at e188a24. Nothing else changed: no rule, threshold, run set or reference moved at the lock. From here any change goes in the deviations log (section 12), with the date and the reason, before the step it affects runs.
 **Changes in v0.20:** the runner (`scripts/run_survey.py`) does the runs one at a time and deletes each fetched run's reads once it is routed and profiled, since 0.89 Tbytes will not fit on the disk at once (4.1); the pooled placement waits for the pieces, which are small. Stage 1b's numbers check compares the lineages either table carries rather than the union of both, because `build` writes a zero row for every lineage of every run it is given and the union is a function of the run set, not of the method (section 7). t and m are written out in full in 4.1, not rounded.
 **Changes in v0.19:** the survey enters Phase 0's code through a runs table of Phase 0's own shape, `survey/phase0_runs.tsv`, joined from `survey/units.tsv` by `scripts/make_phase0_runs.py` and accepted by Phase 0's `read_runs` (2.6). Where each reused run's Phase 0 outputs come from is resolved and committed before any fetch, in `survey/reuse_sources.tsv` by `scripts/make_reuse_sources.py` (2.5): 143 of 143, from `t3` (106), `stage0a_entry10` (28) and `t1_entry10` (9). T4 assigned the same runs from Logan unitigs, which stand for all of a run's reads and not the first 20,000,000 spots, so its assign and route directories are not sources, and neither are T5's; the test is the files themselves, not the directory's name. The reads those assigns were made from have since been deleted, so the survey has its own `assigned()` (`scripts/survey_assign.py`), which checks for them only when something will open them, and the cached sylph profiles are reused too, with the 13 runs that have none keeping an empty sylph_ani as T4 does (2.5).
 **Changes in v0.18:** stage 1a has run: 133 of 133, 120 pass, 5 fail, 8 unchecked, and it passes its criterion (no expected-pass run called fail, no expected-fail run called pass). Six of the eight abstentions turned out to be read length, not weak evidence, so section 5 gains the floor explicitly and every unchecked run now reports which of the two it was. The reason is worked out from counts the row already holds, so the existing 133 rows gain it without placing anything again.
@@ -210,14 +211,14 @@ Viruses (a later module; Phase 0, section 7). RAD runs (deferred, 2.4). Long rea
 - [x] The choices v0.1 left open settled (section 14), 2026-12-01
 - [x] `survey/runs.tsv` made by `scripts/make_survey_runs.py` v0.3 and committed with v0.5 (2026-12-16)
 - [x] Stage 1c: the unit tables committed (`survey/units.tsv` v0.2 made 2026-12-16), and `UNITS.md`'s list settled, 2026-12-16 (`survey/DECISIONS.md`)
-- [ ] Stage 1a passed; `survey/HOST_CHECK.md` committed (the script and its test are written, v0.6)
-- [ ] Stage 1b passed; its report committed
-- [ ] Phase 0 added as the git submodule `phase0/`, pinned at Phase 0's head at the lock (e188a24 as of 2026-12-17; it will move again if the manuscript's figure script is committed there first); its scripts, `env/*.lock.yml` and `references/DATABASES.md` used unchanged
+- [x] Stage 1a passed on all 133 runs; `survey/HOST_CHECK.md` committed 2026-12-28 (2f0f6f9). 120 pass, 5 fail, 8 unchecked; the 8 are runs whose reads are too short to place, which section 5 did not foresee and `survey/expected_hosts.tsv` now records.
+- [x] Stage 1b passed, both halves; `survey/STAGE1B.md` committed 2026-12-29 (3431dfe). All 679 calls with signal match entry 16, and all 105 lineages compared of SRR36098601, SRR1659836 and SRR36031820 have Phase 0's counts, levels and per-run totals.
+- [x] Phase 0 added as the git submodule `phase0/`, pinned at e188a24, its head at the lock. e188a24 changes only Phase 0's `PROTOCOL.md` and a description field of `controls.tsv` against 0d6a641, which the stages ran against; no script and no output Phase 1 reads differs, so the stages were not run again. Entry 20's four runs had already left the survey (2.1, `survey/regroup.tsv`).
 - [ ] Tag and Zenodo release
 
 ## 12. Deviations log
 
-(Empty until the lock.)
+(No deviations yet.)
 
 ## 13. Fixed numbers
 
