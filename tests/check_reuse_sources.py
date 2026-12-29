@@ -36,12 +36,16 @@ def ok(cond, what):
         fails.append(what)
 
 
-def put_assign(base, d, run, md5, iset="full", finished="2026-11-25 17:54 UTC"):
+def put_assign(base, d, run, md5, iset="full", finished="2026-11-25 17:54 UTC", pieces=False, weighted=False):
     p = base / d / "assign" / run
     p.mkdir(parents=True, exist_ok=True)
+    name = f"{run}_pieces.fastq.gz" if pieces else f"{run}_1.fastq.gz"
     (p / "assign.json").write_text(json.dumps(
         {"made_by": "assign_reads.py v0.3", "finished": finished,
+         "inputs": [{"path": f"/gone/{run}/{name}", "bytes": 1}],
          "index": {"dir": f"/x/index/{iset}", "set": iset, "refs_md5": md5, "bp": 1359069380}}))
+    if weighted:
+        (p / "weighted_counts.tsv").write_text("lineage\tn\n")
 
 
 def put_route(base, d, run):
@@ -62,11 +66,13 @@ with tempfile.TemporaryDirectory() as d:
     # Spread the runs over the directories the real one uses, every run also under a pre-entry-10 dir
     # where Phase 0 has one, so the script has to choose by the index and not by what it finds first.
     for i, r in enumerate(runs):
-        home = ["t3", "t4", "t1_entry10", "stage0a_entry10"][i % 4]
+        home = ["t3", "t1_entry10", "stage0a_entry10"][i % 3]
         put_assign(base, home, r["run"], E10)
         put_assign(base, "t1", r["run"], OLD, finished="2026-11-23 14:05 UTC")
         if i % 7 == 0:
             put_assign(base, "t2", r["run"], T2, iset="t2", finished="2026-11-25 23:06 UTC")
+        # T4 assigned the same runs from Logan unitigs, later than every other test. It must not win.
+        put_assign(base, "t4", r["run"], E10, finished="2026-12-01 04:47 UTC", pieces=True, weighted=True)
         if r["route"] != "none":
             put_route(base, home, r["run"])
 
@@ -77,6 +83,9 @@ with tempfile.TemporaryDirectory() as d:
     ok(all(r["assign_md5"] == E10 for r in rows), "every chosen assign is entry 10's index")
     ok(not any(r["assign_dir"] in ("t1", "t2", "stage0a") for r in rows),
        "none is taken from t1, t2 or stage0a, though every run has a t1 one")
+    ok(not any(r["assign_dir"] == "t4" for r in rows),
+       "none is taken from t4, though its entry-10 assign is the newest of all")
+    ok(all(r["inputs_present"] == "no" for r in rows), "it records that the reads are gone")
     h = [r for r in rows if r["run"] == hifi[0]["run"]][0]
     ok(h["route_dir"] == "" and "HiFi" in h["note"], "the HiFi run takes no route directory and says why")
     ok(all(r["route_dir"] for r in rows if r["run"] != h["run"]), "every other run has a route directory")
@@ -103,6 +112,20 @@ with tempfile.TemporaryDirectory() as d:
     ok(names == set(victims), f"all three unusable runs are reported, and only those ({len(names)} reported)")
     ok(len(rows) == 140, f"the other 140 still resolve (got {len(rows)})")
 
+    # A run whose only entry-10 assign is piece-derived is NOT reusable. This is the case the pieces
+    # filter exists for: where another source also qualifies, PREFER hides a missing filter.
+    sole = [r["run"] for r in runs if r["route"] != "none"][8:11]
+    for run, kw in zip(sole, ({"pieces": True}, {"weighted": True}, {"pieces": True, "weighted": True})):
+        (base / "t1_entry10" / "assign" / run / "assign.json").unlink()
+        put_assign(base, "t4", run, E10, finished="2026-12-01 04:47 UTC", **kw)
+    _, bad3 = M.resolve(runs, M.scan_assign(base), M.scan_route(base), E10)
+    got = {b[0] for b in bad3} & set(sole)
+    ok(got == set(sole),
+       f"a run whose only entry-10 assign is from Logan unitigs is refused, by name or by "
+       f"weighted_counts.tsv ({len(got)} of 3)")
+    for run in sole:                                   # put them back for the checks below
+        put_assign(base, "t1_entry10", run, E10)
+
     # a run with a good assign but no route at all is unusable too, not silently route-less
     victim = [r["run"] for r in runs if r["route"] != "none"][5]
     import shutil
@@ -110,7 +133,19 @@ with tempfile.TemporaryDirectory() as d:
     _, bad2 = M.resolve(runs, M.scan_assign(base), M.scan_route(base), E10)
     ok(victim in {b[0] for b in bad2}, "a run with assign but no route is reported, not written route-less")
 
-print("\n4. route and assign may come from different directories")
+print("\n4. the choice between equal sources is fixed, not whichever ran last")
+with tempfile.TemporaryDirectory() as d:
+    base = Path(d)
+    r0 = runs[1]
+    put_assign(base, "t3", r0["run"], E10, finished="2026-11-26 11:31 UTC")          # newer
+    put_assign(base, "t1_entry10", r0["run"], E10, finished="2026-11-25 17:54 UTC")  # older, preferred
+    put_route(base, "t3", r0["run"])
+    put_route(base, "t1_entry10", r0["run"])
+    rows, bad = M.resolve([r0], M.scan_assign(base), M.scan_route(base), E10)
+    ok(not bad and rows[0]["assign_dir"] == "t1_entry10",
+       f"it takes PREFER's first and not the newest (got {rows[0]['assign_dir'] if rows else 'nothing'})")
+
+print("\n5. route and assign may come from different directories")
 with tempfile.TemporaryDirectory() as d:
     base = Path(d)
     r0 = runs[0]
